@@ -9,6 +9,10 @@ export interface ButtonProps {
   onClick?: () => void;
   onSumbit?: () => void;
   onReset?: () => void;
+
+  // подразумевается, что leftIcon и rightIcon будут передаваться элементом <Icon />
+  // c заданными параметрами
+
   leftIcon?: ReactElement;
   rightIcon?: ReactElement;
   isLoading?: boolean;
