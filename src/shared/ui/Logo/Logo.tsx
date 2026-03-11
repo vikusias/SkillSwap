@@ -3,17 +3,7 @@ import clsx from "clsx";
 import { FC } from "react";
 
 import styles from "./Logo.module.css";
-
-type LogoSize = "s" | "m" | "l" | number;
-type LogoVariant = "default" | "monochrome" | "inverted";
-
-interface LogoProps {
-  size?: LogoSize;
-  fill?: string;
-  className?: string;
-  variant?: LogoVariant;
-  withText?: boolean;
-}
+import { LogoProps } from "./types";
 
 const DEFAULT_SIZE = 40;
 
