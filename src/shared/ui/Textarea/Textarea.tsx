@@ -1,4 +1,4 @@
-import editIcon from "@shared/assets/icons/edit.svg";
+import { Icon } from "@shared/ui/icon/Icon";
 import clsx from "clsx";
 import { forwardRef, useId, useState } from "react";
 import type { ChangeEvent } from "react";
@@ -102,9 +102,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           />
 
           {showEditIcon && (
-            <span className={styles.editIcon} aria-hidden="true">
-              <img src={editIcon} alt="" />
-            </span>
+            <Icon name="Edit" size="s" className={styles.editIcon} />
           )}
         </div>
 

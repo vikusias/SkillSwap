@@ -10,14 +10,14 @@ export interface TextareaProps extends Omit<
   helperText?: string;
   // Ошибка: boolean включает состояние, string задает текст ошибки.
   error?: boolean | string;
-  // Показать справа статичную иконку карандаша.
+  // Показать справа статичную иконку карандаша
   showEditIcon?: boolean;
-  // Controlled-значение.
+  // Controlled-значение
   value?: string;
-  // Стартовое значение для uncontrolled-режима.
+  // Стартовое значение для uncontrolled-режима
   defaultValue?: string;
-  // Нативный обработчик изменения.
+  // Нативный обработчик изменения
   onChange?: ChangeEventHandler<HTMLTextAreaElement>;
-  // Упрощенный колбэк только со строкой.
+  // Упрощенный колбэк только со строкой
   onValueChange?: (value: string) => void;
 }
