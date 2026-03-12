@@ -15,28 +15,18 @@
 }
 
 .icon {
-  width: 24px;
-  height: 24px;
   flex-shrink: 0;
-  background-image: url("@shared/assets/icons/checkbox-empty.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 24px 24px;
   transition:
     transform 0.2s ease,
     opacity 0.2s ease;
 }
 
-.input:checked + .icon {
-  background-image: url("@shared/assets/icons/checkbox-done.svg");
-}
-
-.checkbox_remove .input:checked + .icon {
-  background-image: url("@shared/assets/icons/checkbox-remove.svg");
+.checkbox:active .icon {
+  transform: scale(0.9);
 }
 
 .input:focus-visible + .icon {
-  border-radius: 6px;
+  border-radius: 4px;
   outline: 2px solid var(--color-brand-green-dark);
   outline-offset: 2px;
 }

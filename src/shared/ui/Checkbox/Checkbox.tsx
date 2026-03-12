@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import { ChangeEvent, forwardRef, useId, useState } from "react";
 
+import { Icon } from "../icon/Icon";
+
 import styles from "./checkbox.module.css";
 import { CheckboxProps } from "./type";
 
@@ -35,11 +37,21 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       onChange?.(nextChecked);
     };
 
+    const getIconName = ():
+      | "CheckboxEmpty"
+      | "CheckboxDone"
+      | "CheckboxRemove" => {
+      if (!checked) {
+        return "CheckboxEmpty";
+      }
+
+      return checkboxType === "remove" ? "CheckboxRemove" : "CheckboxDone";
+    };
+
     return (
       <label
         className={clsx(
           styles.checkbox,
-          checkboxType === "remove" && styles.checkbox_remove,
           disabled && styles.checkbox_disabled,
           className,
         )}
@@ -55,7 +67,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           disabled={disabled}
           onChange={handleChange}
         />
-        <span className={styles.icon} aria-hidden="true" />
+        <Icon name={getIconName()} size={24} className={styles.icon} />
         <span className={styles.text}>{label}</span>
       </label>
     );
