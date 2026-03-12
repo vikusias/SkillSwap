@@ -10,7 +10,6 @@
   color: #000000;
   margin-bottom: 20px;
   line-height: 24px;
-  letter-spacing: -1.1%;
 }
 
 .group {
@@ -36,41 +35,14 @@
   color: var(--color-neutral-text-primary, #253017);
 }
 
-/* работа с input */
 .input {
-  appearance: none;
-  -webkit-appearance: none;
-  
-  width: 20px;
-  height: 20px;
-  border: 1px solid #000000;
-  border-radius: 50%;
-  background-color: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  outline: none;
-  margin: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radioIcon {
   flex-shrink: 0;
-}
-
-/* Точка */
-.input::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--color-brand-green-dark, #508826);
-  transform: scale(0);
-  
-  transition: transform 0.2s ease-in-out;
-}
-
-.input:checked {
-  border-color: var(--color-brand-green-dark, #508826);
-}
-
-.input:checked::before {
-  transform: scale(1);
 }
