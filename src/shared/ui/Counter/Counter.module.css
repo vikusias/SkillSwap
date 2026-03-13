@@ -1,0 +1,17 @@
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-main);
+  font-size: 6px;
+  font-weight: 500;
+  color: var(--color-neutral-bg-subtle);
+  background-color: var(--color-status-alarm);
+  min-width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  padding: 0 4px;
+
+  /* стабильная ширина цифр */
+  font-variant-numeric: tabular-nums;
+}
