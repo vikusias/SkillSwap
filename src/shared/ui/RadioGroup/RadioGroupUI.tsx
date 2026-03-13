@@ -1,6 +1,8 @@
 import React from "react";
+
+import { Icon } from "../icon/Icon";
+
 import styles from "./RadioGroupUI.module.css";
-import { Icon } from '../icon/Icon';
 
 interface RadioGroupUIProps {
   name: string;
@@ -8,7 +10,7 @@ interface RadioGroupUIProps {
   selected: string;
   onChange: (value: string) => void;
   title?: string;
-};
+}
 
 export const RadioGroupUI: React.FC<RadioGroupUIProps> = ({
   name,
@@ -23,9 +25,9 @@ export const RadioGroupUI: React.FC<RadioGroupUIProps> = ({
     <div className={styles.group}>
       {options.map((option) => {
         const isSelected = selected === option;
-      
-      return (
-        <label key={option} className={styles.label}>
+
+        return (
+          <label key={option} className={styles.label}>
             <input
               type="radio"
               name={name}
@@ -39,7 +41,11 @@ export const RadioGroupUI: React.FC<RadioGroupUIProps> = ({
               name={isSelected ? "RadiobuttonActive" : "RadiobuttonEmpty"}
               size={24}
               className={styles.radioIcon}
-              color={isSelected ? "var(--color-brand-green-dark)" : "var(--color-neutral-text-secondary)"}
+              color={
+                isSelected
+                  ? "var(--color-brand-green-dark)"
+                  : "var(--color-neutral-text-secondary)"
+              }
             />
 
             <span className={styles.text}>{option}</span>

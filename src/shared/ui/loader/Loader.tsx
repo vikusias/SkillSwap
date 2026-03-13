@@ -1,4 +1,5 @@
 import LogoIcon from "@shared/assets/icons/Logo.svg?react";
+
 import styles from "./Loader.module.css";
 import type { LoaderProps, LoaderSize } from "./type";
 
