@@ -1,4 +1,4 @@
-import { type IconName } from "@shared/assets/icons";
+import { type IconName } from "@shared/ui/Icon";
 
 export type IconButtonSize = "s" | "m" | "l" | number;
 
