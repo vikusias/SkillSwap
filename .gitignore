@@ -25,3 +25,8 @@ vite.config.d.ts
 *.njsproj
 *.sln
 *.sw?
+
+# TypeScript / Vite generated artifacts
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
