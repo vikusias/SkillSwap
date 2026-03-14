@@ -21,21 +21,21 @@
 }
 
 .green {
-  background-color: var(--color-tag-health);/*Здоровье и лайфстайл*/
+  background-color: var(--color-tag-health); /*Здоровье и лайфстайл*/
 }
 
 .purple {
-  background-color: var(--color-tag-business);/*Бизнес и карьера*/
+  background-color: var(--color-tag-business); /*Бизнес и карьера*/
 }
 
 .pink {
-  background-color: var(--color-tag-creativity);/*Творчество и искусство*/
+  background-color: var(--color-tag-creativity); /*Творчество и искусство*/
 }
 
 .orange {
-  background-color: var(--color-tag-home);/*Дом и уют*/
+  background-color: var(--color-tag-home); /*Дом и уют*/
 }
 
 .gray {
-  background-color: var(--color-tag-other);/* + (другое)*/
+  background-color: var(--color-tag-other); /* + (другое)*/
 }
