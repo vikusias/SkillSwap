@@ -1,4 +1,4 @@
-import { type IconName } from "@shared/ui/Icon";
+import { type IconKey as IconName } from "@shared/ui/icon/types";
 
 export type IconButtonSize = "s" | "m" | "l" | number;
 

@@ -1,4 +1,4 @@
-import { Icon } from "@shared/ui/Icon/Icon";
+import { Icon } from "@shared/ui/icon/Icon";
 import clsx from "clsx";
 
 import styles from "./IconButton.module.css";
