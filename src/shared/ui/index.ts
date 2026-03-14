@@ -1,6 +1,13 @@
-export { Input } from "./Input/Input";
-export type { InputProps, InputVariant } from "./Input/types";
 export { Logo } from "./Logo/Logo";
 export { Textarea } from "./Textarea";
 export type { TextareaProps } from "./Textarea";
+export { Icon } from "./icon/Icon";
+export type { IconKey as IconName } from "./icon/types";
+export { IconButton } from "./icon-button";
+export type { IconButtonProps, IconButtonSize } from "./icon-button";
+export { Loader } from "./loader";
+export type { LoaderProps, LoaderSize } from "./loader";
+export { RadioGroupUI } from "./RadioGroup/RadioGroupUI";
 export { Typography } from "./Typography/Typography";
+export { ImageGallery } from "./image-gallery";
+export type { ImageGalleryImage, ImageGalleryProps } from "./image-gallery";

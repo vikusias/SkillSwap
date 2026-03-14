@@ -1,4 +1,4 @@
-import { Icon } from "@shared/ui/Icon";
+import { Icon } from "@shared/ui/icon/Icon";
 import clsx from "clsx";
 import { FC } from "react";
 
@@ -26,7 +26,7 @@ export const Logo: FC<LogoProps> = ({
       aria-label="Логотип SkillSwap"
       role="img"
     >
-      <Icon name="logo" size={size} fill={resolvedFill} aria-hidden />
+      <Icon name="Logo" size={size} color={resolvedFill} aria-hidden />
       {withText && <span className={styles.text}>SkillSwap</span>}
     </div>
   );
