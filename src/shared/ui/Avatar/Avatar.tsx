@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import iconImage from "../../assets/icons/user-circle.svg";
 
 import styles from "./Avatar.module.css";
-import { AvatarProps } from './Type';
+import { AvatarProps } from "./Type";
 
 // Объявление класса
 export const Avatar: React.FC<AvatarProps> = ({
@@ -25,20 +25,21 @@ export const Avatar: React.FC<AvatarProps> = ({
 
   return (
     <div
-    // Контейнер для аватара
+      // Контейнер для аватара
       className={`${styles.avatar} ${className || ""}`}
       style={styleAvatar}
       aria-label={alt}
-    > 
+    >
       {src && !iconError ? (
         <img
           src={src}
           alt={alt}
           className={styles.avatarImage}
           // Обработка ошибки
-          onError={() => setIconError(true)} 
+          onError={() => setIconError(true)}
         />
-      ) : ( // Ситуация, если произошла ошибка
+      ) : (
+        // Ситуация, если произошла ошибка
         <img src={iconImage} alt={alt} className={styles.avatarImage} />
       )}
     </div>
