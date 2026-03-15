@@ -6,6 +6,12 @@ export type TModalProps = {
   onClose: () => void;
   children?: React.ReactNode;
   noPadding?: boolean;
+
+  // Для того, чтобы работал компонент Modal, нужно передавать только его состояние,
+  // не применяя условного рендеринга.
+  // За рендеринг отвечает CSSTransition
+
+  isModalOpened: boolean;
 };
 
 export type TModalUiProps = {
@@ -16,4 +22,5 @@ export type TModalUiProps = {
   onClose: () => void;
   children?: React.ReactNode;
   noPadding?: boolean;
+  isModalOpened: boolean;
 };

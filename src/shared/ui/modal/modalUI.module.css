@@ -49,3 +49,23 @@
   align-items: center;
   gap: 1.25rem;
 }
+
+/* Стили для плавной анимации появления */
+
+.enter {
+  opacity: 0;
+}
+
+.enterActive {
+  opacity: 1;
+  transition: opacity 400ms;
+}
+
+.exit {
+  opacity: 1;
+}
+
+.exitActive {
+  opacity: 0;
+  transition: opacity 400ms;
+}

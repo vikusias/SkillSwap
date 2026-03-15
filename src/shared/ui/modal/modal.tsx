@@ -5,7 +5,16 @@ import { ModalUi } from "./modalUi";
 import { TModalProps } from "./type";
 
 export const Modal: FC<TModalProps> = memo(
-  ({ image, imageAlt, title, description, onClose, children, noPadding }) => {
+  ({
+    image,
+    imageAlt,
+    title,
+    description,
+    onClose,
+    children,
+    noPadding,
+    isModalOpened,
+  }) => {
     useEffect(() => {
       const handleEsc = (e: KeyboardEvent) => {
         if (e.key === "Escape") onClose();
@@ -34,6 +43,7 @@ export const Modal: FC<TModalProps> = memo(
         description={description}
         noPadding={noPadding}
         onClose={onClose}
+        isModalOpened={isModalOpened}
       >
         {children}
       </ModalUi>,

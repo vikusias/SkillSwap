@@ -20,6 +20,7 @@
     "react-dom": "^19.2.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.13.1",
+    "react-transition-group": "^4.4.5",
     "redux-persist": "^6.0.0"
   },
   "devDependencies": {
@@ -29,6 +30,7 @@
     "@types/react": "^19.2.7",
     "@types/react-datepicker": "^6.2.0",
     "@types/react-dom": "^19.2.3",
+    "@types/react-transition-group": "^4.4.12",
     "@vitejs/plugin-react": "^5.1.1",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
