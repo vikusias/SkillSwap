@@ -30,3 +30,8 @@ vite.config.d.ts
 *.tsbuildinfo
 vite.config.js
 vite.config.d.ts
+# TypeScript build info
+*.tsbuildinfo
+
+# Vite build/temp files
+vite.config.d.ts
