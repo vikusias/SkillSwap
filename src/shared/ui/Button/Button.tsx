@@ -6,28 +6,31 @@ import { ButtonProps } from "./types";
 
 export const Button: FC<ButtonProps> = ({
   children,
-  type,
+  type = "button",
   variant = "primary",
   size = "small",
-  disabled,
-  onClick,
-  onSumbit,
-  onReset,
+  disabled = false,
+  className,
   leftIcon,
   rightIcon,
   isLoading,
+  ...restProps
 }) => (
   <button
-    className={clsx(styles.button, styles[size], {
-      [styles.primary]: variant === "primary",
-      [styles.secondary]: variant === "secondary",
-      [styles.tertiary]: variant === "tertiary",
-      [styles.disabled]: disabled,
-    })}
+    className={clsx(
+      styles.button,
+      styles[size],
+      {
+        [styles.primary]: variant === "primary",
+        [styles.secondary]: variant === "secondary",
+        [styles.tertiary]: variant === "tertiary",
+        [styles.disabled]: disabled,
+      },
+      className,
+    )}
     type={type}
-    onClick={onClick}
-    onSubmit={onSumbit}
-    onReset={onReset}
+    disabled={disabled}
+    {...restProps}
   >
     {isLoading ? (
       <p>здесь должен быть лоадер</p>
