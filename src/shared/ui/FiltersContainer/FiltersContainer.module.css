@@ -1,0 +1,99 @@
+.filtersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 324px;
+  height: fit-content;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  flex: 1;
+}
+
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-brand-green-dark);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.resetButton:hover {
+  opacity: 0.75;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--color-neutral-bg-surface);
+  color: var(--color-neutral-text-primary);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.resetFilter {
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-brand-green-dark);
+}
+
+.filterAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.filterIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.filterIcon path {
+  fill: currentColor;
+}
+
+.filtersContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
