@@ -1,0 +1,99 @@
+.wrapper {
+  width: 100%;
+  position: relative;
+  border-radius: 12px !important;
+  border: 1px solid var(--color-neutral-text-secondary) !important;
+  background: var(--color-neutral-bg-surface) !important;
+
+  /* общие сбросы для всех элементов внутри */
+  & input,
+  & .option,
+  & .control,
+  & .menu {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+/* основное поле */
+.control {
+  min-height: 44px;
+  border: 1px solid var(--color-neutral-bg-disabled) !important;
+  border-radius: 12px !important;
+  background: var(--color-neutral-bg-surface) !important;
+  cursor: pointer;
+  padding: 12px 20px;
+}
+
+.valueContainer {
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  min-width: 80px;
+  font-size: 16px;
+  color: var(--color-neutral-text-primary);
+  background: transparent;
+  border: none;
+}
+
+.selectedCount,
+.singleValue,
+.placeholder {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-neutral-text-primary);
+}
+
+.placeholder {
+  color: var(--color-neutral-text-secondary);
+}
+
+/* выпадающее меню */
+.menu {
+  z-index: 100;
+  background: var(--color-neutral-bg-surface);
+  border-radius: 12px;
+}
+
+/* опция в меню */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+  color: var(--color-neutral-text-primary);
+  font-size: 16px;
+  background: transparent !important;
+  border: none;
+}
+
+.option:first-of-type {
+  padding-top: 0;
+}
+
+.option:last-of-type {
+  padding-bottom: 0;
+}
+
+/* выбранная опция */
+.optionSelected {
+  background: var(--color-neutral-bg-surface);
+  font-weight: 400;
+}
+
+.optionIcon {
+  display: flex;
+  align-items: center;
+  color: var(--color-neutral-text-primary);
+  margin: 2px;
+}
+
+.optionLabel {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
