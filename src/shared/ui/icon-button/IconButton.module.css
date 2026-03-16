@@ -1,0 +1,54 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-neutral-text-primary);
+  border-radius: 50%;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-brand-green);
+  outline-offset: 2px;
+}
+
+.withBg {
+  padding: 8px;
+  background-color: var(--color-neutral-bg-subtle);
+}
+
+.withBg:hover {
+  background-color: var(--color-neutral-bg-disabled);
+  opacity: 1;
+}
+
+.active {
+  color: var(--color-brand-green);
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  color: var(--color-neutral-text-disabled);
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-status-alarm);
+  border: 1.5px solid var(--color-neutral-bg-surface);
+}
