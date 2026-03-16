@@ -5,3 +5,7 @@ export { RadioGroupUI } from "./RadioGroup/RadioGroupUI";
 export { Typography } from "./Typography/Typography";
 export { FiltersContainer } from "./FiltersContainer";
 export type { ActiveFilter, FiltersContainerProps } from "./FiltersContainer";
+export { ImageGallery } from "./image-gallery";
+export type { ImageGalleryImage, ImageGalleryProps } from "./image-gallery";
+export { Button } from "./Button/Button";
+export type { ButtonProps } from "./Button/types";

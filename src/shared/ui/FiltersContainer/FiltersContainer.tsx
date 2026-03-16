@@ -52,10 +52,10 @@ export const FiltersContainer: FC<FiltersContainerProps> = ({
       )}
 
       {hasActiveFilters && (
-        <div className={styles.activeFilters} aria-label="Активные фильтры">
+        <ul className={styles.activeFilters} aria-label="Активные фильтры">
           {activeFilters?.map((filter) => (
-            <div
-              key={`${filter.label}-${filter.isReset ? "reset" : "default"}`}
+            <li
+              key={filter.id}
               className={clsx(
                 styles.filterChip,
                 filter.isReset && styles.resetFilter,
@@ -70,9 +70,9 @@ export const FiltersContainer: FC<FiltersContainerProps> = ({
               >
                 <FilterRemoveIcon />
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <div className={styles.filtersContent}>{children}</div>
