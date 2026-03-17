@@ -1,14 +1,12 @@
-import { ReactElement, ReactNode } from "react";
+import { ButtonHTMLAttributes, ReactElement, ReactNode } from "react";
 
-export interface ButtonProps {
-  children: ReactNode;
-  type: "button" | "submit" | "reset";
+export interface ButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "size" | "onSubmit" | "onReset"
+> {
   variant?: "primary" | "secondary" | "tertiary";
   size?: "small" | "large" | "full";
-  disabled?: boolean;
-  onClick?: () => void;
-  onSumbit?: () => void;
-  onReset?: () => void;
+  children: ReactNode;
 
   // подразумевается, что leftIcon и rightIcon будут передаваться элементом <Icon />
   // c заданными параметрами
