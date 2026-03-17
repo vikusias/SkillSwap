@@ -1,6 +1,10 @@
-export type CounterProps = {
-  value: number
-  max?: number
-  showZero?: boolean
-  className?: string
-}
+import type { ComponentPropsWithoutRef } from "react";
+
+type CounterBaseProps = {
+  value: number;
+  max?: number;
+  showZero?: boolean;
+};
+
+export type CounterProps = CounterBaseProps &
+  Omit<ComponentPropsWithoutRef<"span">, "children">;

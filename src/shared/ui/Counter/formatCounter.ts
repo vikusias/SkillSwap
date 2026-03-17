@@ -1,15 +1,36 @@
-export const formatCounter = (value: number, max: number = 9999): string => {
-  if (value > max) {
-    return `${max}+`
+const formatCompactValue = (
+  value: number,
+  divider: number,
+  suffix: string,
+): string => {
+  const shortenedValue = Math.floor((value / divider) * 10) / 10;
+  return `${shortenedValue.toString().replace(".0", "")}${suffix}`;
+};
+
+export const formatCounter = (value: number, max?: number): string => {
+  if (!Number.isFinite(value) || value < 0) {
+    return "0";
   }
 
-  if (value >= 1_000_000) {
-    return (value / 1_000_000).toFixed(1).replace(".0", "") + "M"
+  const normalizedValue = Math.floor(value);
+
+  if (normalizedValue >= 1_000_000) {
+    return formatCompactValue(normalizedValue, 1_000_000, "M");
   }
 
-  if (value >= 1_000) {
-    return (value / 1_000).toFixed(1).replace(".0", "") + "K"
+  if (normalizedValue >= 1_000) {
+    return formatCompactValue(normalizedValue, 1_000, "K");
   }
 
-  return value.toString()
-}
+  if (
+    typeof max === "number" &&
+    Number.isFinite(max) &&
+    max >= 0 &&
+    normalizedValue > max
+  ) {
+    // Ограничение оставляем как опциональный режим badge-счетчика, а не дефолтный формат
+    return `${Math.floor(max)}+`;
+  }
+
+  return normalizedValue.toString();
+};
