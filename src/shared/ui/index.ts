@@ -1,1 +1,17 @@
 export { Logo } from "./Logo/Logo";
+export { Textarea } from "./Textarea";
+export type { TextareaProps } from "./Textarea";
+export { Icon } from "./icon/Icon";
+export type { IconKey as IconName } from "./icon/types";
+export { IconButton } from "./icon-button";
+export type { IconButtonProps, IconButtonSize } from "./icon-button";
+export { Loader } from "./loader";
+export type { LoaderProps, LoaderSize } from "./loader";
+export { RadioGroupUI } from "./RadioGroup/RadioGroupUI";
+export { Typography } from "./Typography/Typography";
+export { FiltersContainer } from "./FiltersContainer";
+export type { ActiveFilter, FiltersContainerProps } from "./FiltersContainer";
+export { ImageGallery } from "./image-gallery";
+export type { ImageGalleryImage, ImageGalleryProps } from "./image-gallery";
+export { Button } from "./Button/Button";
+export type { ButtonProps } from "./Button/types";
