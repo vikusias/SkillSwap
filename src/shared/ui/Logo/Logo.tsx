@@ -12,7 +12,7 @@ export const Logo: FC<LogoProps> = ({
   fill,
   className,
   variant = "default",
-  withText = false,
+  withText = true,
 }) => {
   const resolvedFill =
     fill ??
