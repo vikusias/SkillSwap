@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, memo, useEffect } from "react";
+import { FC, memo, useEffect } from "react";
 import { createPortal } from "react-dom";
 
 import { ModalUi } from "./modalUi";
@@ -16,7 +16,7 @@ export const Modal: FC<TModalProps> = memo(
     isModalOpened,
   }) => {
     useEffect(() => {
-      const handleEsc = (e: KeyboardEvent) => {
+      const handleEsc = (e: globalThis.KeyboardEvent): void => {
         if (e.key === "Escape") onClose();
       };
 

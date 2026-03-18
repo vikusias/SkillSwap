@@ -6,7 +6,9 @@ import { FileUploaderProps } from "./type";
 export const FileUploader: FC<FileUploaderProps> = ({
   children,
   onFileSelect,
+  onFilesSelect,
   accept,
+  multiple = false,
   maxSizeMb,
   disabled = false,
   className = "",
@@ -22,27 +24,37 @@ export const FileUploader: FC<FileUploaderProps> = ({
     }
   };
 
+  const getValidFiles = useCallback(
+    (fileList: FileList | null): File[] => {
+      const files = Array.from(fileList ?? []);
+
+      if (!maxSizeMb) {
+        return files;
+      }
+
+      return files.filter((file) => file.size / (1024 * 1024) <= maxSizeMb);
+    },
+    [maxSizeMb],
+  );
+
   // Выбор файла
   const handleFileChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      const file = event.target.files?.[0];
+      const validFiles = getValidFiles(event.target.files);
 
-      if (!file) return;
-
-      if (maxSizeMb) {
-        // Перевод байт в мегабайты
-        const fileSizeMb = file.size / (1024 * 1024);
-
-        if (fileSizeMb > maxSizeMb) {
-          resetInput();
-          return;
-        }
+      if (validFiles.length === 0) {
+        resetInput();
+        return;
       }
 
-      onFileSelect(file);
+      if (multiple) {
+        onFilesSelect?.(validFiles);
+      } else {
+        onFileSelect?.(validFiles[0]);
+      }
       resetInput();
     },
-    [onFileSelect, maxSizeMb],
+    [getValidFiles, multiple, onFileSelect, onFilesSelect],
   );
 
   const handleClick = () => {
@@ -76,6 +88,7 @@ export const FileUploader: FC<FileUploaderProps> = ({
         className={styles.hiddenInput}
         onChange={handleFileChange}
         accept={accept}
+        multiple={multiple}
         disabled={disabled}
         tabIndex={-1}
       />
