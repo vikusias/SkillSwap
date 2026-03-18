@@ -1,0 +1,32 @@
+:root {
+  /* Colors from UI-Kit */
+  /* Нейтральные */
+  --color-neutral-text-primary: #253017;
+  --color-neutral-text-secondary: #69735d;
+  --color-neutral-text-disabled: #9ca197;
+  --color-neutral-bg-disabled: #e4e8df;
+  --color-neutral-bg-surface: #ffffff;
+  --color-neutral-bg-subtle: #f9faf7;
+
+  /* Бренд / основной акцент */
+  --color-brand-green-dark: #508826;
+  --color-brand-green: #abd27a;
+  --color-brand-green-hover: #deebс5;
+
+  /* Семантика / состояния */
+  --color-status-alarm: #e0796e;
+  --color-status-error: #bf3920;
+
+  /* Теги / категории */
+  --color-tag-business: #eee7f7;
+  --color-tag-creativity: #f7e7f2;
+  --color-tag-languages: #ebe5c5;
+  --color-tag-education: #e7f2f6;
+  --color-tag-home: #f7ebe5;
+  --color-tag-health: #e9f7e7;
+  --color-tag-other: #ececf7;
+
+  /* Fonts */
+  --font-heading: "Jost", sans-serif;
+  --font-main: "Roboto", sans-serif;
+}
