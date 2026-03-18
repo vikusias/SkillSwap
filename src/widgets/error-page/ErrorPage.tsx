@@ -1,3 +1,4 @@
+import { Button } from '@shared/ui';
 import styles from './ErrorPage.module.css';
 
 type ErrorPageProps = {
@@ -27,21 +28,15 @@ export const ErrorPage = ({
       {(onHomeClick || onReportClick) && (
         <div className={styles.actions}>
           {onReportClick && (
-            <button
-              className={styles.outlineButton}
-              onClick={onHomeClick}
-            >
-              Сообщить об ошибке
-            </button>
+            <Button variant='secondary' size='large' onClick={onHomeClick}>
+                Сообщить об ошибке
+            </Button>
           )}
 
           {onHomeClick && (
-            <button
-              className={styles.primaryButton}
-              onClick={onHomeClick}
-            >
-              На главную
-            </button>
+            <Button variant='primary' size='large' onClick={onHomeClick}>
+                На главную
+            </Button>
           )}
         </div>
       )}
