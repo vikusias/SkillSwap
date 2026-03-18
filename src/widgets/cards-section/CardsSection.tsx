@@ -6,10 +6,12 @@ import {
 } from "@entities";
 import { Button, Icon, Typography } from "@shared/ui";
 import clsx from "clsx";
+import { useState } from "react";
 
 import styles from "./CardsSection.module.css";
 
 const DEFAULT_ACTION_LABEL = "Смотреть все";
+const DEFAULT_COLLAPSE_ACTION_LABEL = "Свернуть";
 const DEFAULT_EMPTY_STATE_TEXT = "Пока в этом разделе нет пользователей.";
 const MAX_VISIBLE_CARDS = 3;
 
@@ -22,11 +24,16 @@ export interface CardsSectionProps {
   title: string;
   items: CardsSectionItem[];
   className?: string;
+  showActionButton?: boolean;
   actionLabel?: string;
+  collapseActionLabel?: string;
   emptyStateText?: string;
   avatarSize?: UserCardProps["avatarSize"];
   learningSkillsLimit?: UserCardProps["learningSkillsLimit"];
   onShowAllClick?: () => void;
+  isExpanded?: boolean;
+  defaultExpanded?: boolean;
+  onExpandedChange?: (nextExpanded: boolean) => void;
   onLikeToggle?: (userId: UserCardId, nextLiked: boolean) => void;
   onDetailsClick?: (userId: UserCardId) => void;
 }
@@ -35,16 +42,46 @@ export const CardsSection = ({
   title,
   items,
   className,
+  showActionButton = true,
   actionLabel = DEFAULT_ACTION_LABEL,
+  collapseActionLabel = DEFAULT_COLLAPSE_ACTION_LABEL,
   emptyStateText = DEFAULT_EMPTY_STATE_TEXT,
   avatarSize,
   learningSkillsLimit,
   onShowAllClick,
+  isExpanded,
+  defaultExpanded = false,
+  onExpandedChange,
   onLikeToggle,
   onDetailsClick,
 }: CardsSectionProps) => {
-  const visibleItems = items.slice(0, MAX_VISIBLE_CARDS);
+  const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
+  const isControlled = isExpanded !== undefined;
+  const resolvedExpanded = isControlled ? isExpanded : internalExpanded;
+  const hasHiddenItems = items.length > MAX_VISIBLE_CARDS;
+  const canToggleVisibleItems = showActionButton && hasHiddenItems;
+  const visibleItems =
+    canToggleVisibleItems && !resolvedExpanded
+      ? items.slice(0, MAX_VISIBLE_CARDS)
+      : items;
   const hasVisibleItems = visibleItems.length > 0;
+  const resolvedActionLabel = resolvedExpanded
+    ? collapseActionLabel
+    : actionLabel;
+
+  const handleActionClick = (): void => {
+    if (canToggleVisibleItems) {
+      const nextExpanded = !resolvedExpanded;
+
+      if (!isControlled) {
+        setInternalExpanded(nextExpanded);
+      }
+
+      onExpandedChange?.(nextExpanded);
+    }
+
+    onShowAllClick?.();
+  };
 
   return (
     <section className={clsx(styles.section, className)}>
@@ -53,22 +90,24 @@ export const CardsSection = ({
           {title}
         </Typography>
 
-        <Button
-          type="button"
-          variant="tertiary"
-          size="small"
-          className={styles.actionButton}
-          rightIcon={
-            <Icon
-              name="ChevronRight"
-              size="m"
-              color="var(--color-neutral-text-primary)"
-            />
-          }
-          onClick={onShowAllClick}
-        >
-          {actionLabel}
-        </Button>
+        {canToggleVisibleItems && (
+          <Button
+            type="button"
+            variant="tertiary"
+            size="small"
+            className={styles.actionButton}
+            rightIcon={
+              <Icon
+                name={resolvedExpanded ? "ChevronUp" : "ChevronRight"}
+                size="m"
+                color="var(--color-neutral-text-primary)"
+              />
+            }
+            onClick={handleActionClick}
+          >
+            {resolvedActionLabel}
+          </Button>
+        )}
       </div>
 
       {hasVisibleItems ? (
