@@ -11,6 +11,21 @@ import type { SingleValue, MultiValue } from "react-select";
 import styles from "./RegistrationSkillStep.module.css";
 import { RegistrationSkillStepProps, Option } from "./type";
 
+const getFileKey = (file: File): string =>
+  `${file.name}-${file.size}-${file.lastModified}-${file.type}`;
+
+const mergeFiles = (currentFiles: File[], nextFiles: File[]): File[] => {
+  const mergedFiles = new Map(
+    currentFiles.map((file) => [getFileKey(file), file] as const),
+  );
+
+  nextFiles.forEach((file) => {
+    mergedFiles.set(getFileKey(file), file);
+  });
+
+  return Array.from(mergedFiles.values());
+};
+
 export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
   value,
   onChange,
@@ -32,7 +47,17 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
     selected: SingleValue<OptionType> | MultiValue<OptionType>,
   ) => {
     const single = selected as SingleValue<OptionType>;
-    onChange({ teachCategory: String(single?.value ?? "") });
+    const nextCategory = String(single?.value ?? "");
+
+    if (nextCategory === value.teachCategory) {
+      onChange({ teachCategory: nextCategory });
+      return;
+    }
+
+    onChange({
+      teachCategory: nextCategory,
+      teachSubcategory: "",
+    });
   };
 
   const handleSubcategoryChange = (
@@ -40,6 +65,18 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
   ) => {
     const single = selected as SingleValue<OptionType>;
     onChange({ teachSubcategory: String(single?.value ?? "") });
+  };
+
+  const handleFilesSelect = (files: File[]) => {
+    const imageFiles = files.filter((file) => file.type.startsWith("image/"));
+
+    if (imageFiles.length === 0) {
+      return;
+    }
+
+    onChange({
+      files: mergeFiles(value.files, imageFiles),
+    });
   };
 
   return (
@@ -114,7 +151,7 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
             className={styles.label}
             htmlFor="description"
           >
-            Описаниe
+            Описание
           </Typography>
           <Textarea
             id="description"
@@ -130,11 +167,8 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
           <FileUploader
             multiple
             accept="image/*"
-            onFilesSelect={(files) =>
-              onChange({
-                files: files.filter((f) => f.type.startsWith("image/")),
-              })
-            }
+            ariaLabel="Загрузить изображения навыка"
+            onFilesSelect={handleFilesSelect}
             disabled={disabled}
             className={styles.fileUploader}
           >
@@ -151,6 +185,26 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
               </div>
             </div>
           </FileUploader>
+
+          {value.files.length > 0 && (
+            <div className={styles.fileSummary}>
+              <Typography as="p" variant="caption" className={styles.fileCount}>
+                Выбрано файлов: {value.files.length}
+              </Typography>
+
+              <ul className={styles.fileList}>
+                {value.files.map((file) => (
+                  <li
+                    key={getFileKey(file)}
+                    className={styles.fileItem}
+                    title={file.name}
+                  >
+                    {file.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
 

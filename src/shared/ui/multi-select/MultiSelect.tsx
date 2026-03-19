@@ -100,18 +100,44 @@ export const MultiSelect = ({
           option: () => styles.option,
           // контейнер выбранных значений
           valueContainer: () => styles.valueContainer,
-
+          singleValue: () => styles.singleValue,
           placeholder: () => styles.placeholder,
-
+          indicatorsContainer: () => styles.indicatorsContainer,
+          dropdownIndicator: () => styles.dropdownIndicator,
           input: () => styles.input,
         }}
         // Обнуление инлайновых стилей библиотеки react-select
         styles={{
+          control: (base) => ({
+            ...base,
+            flexWrap: "nowrap",
+            boxShadow: "none",
+          }),
           menuList: () => ({ padding: "8px 0" }),
-          valueContainer: () => ({}),
+          valueContainer: (base) => ({
+            ...base,
+            minWidth: 0,
+            padding: "12px 0",
+          }),
+          singleValue: (base) => ({
+            ...base,
+            margin: 0,
+          }),
+          placeholder: (base) => ({
+            ...base,
+            margin: 0,
+          }),
           option: () => ({}),
           menu: () => ({}),
-          input: () => ({}),
+          input: (base) => ({
+            ...base,
+            margin: 0,
+            padding: 0,
+          }),
+          indicatorsContainer: (base) => ({
+            ...base,
+            flexShrink: 0,
+          }),
           dropdownIndicator: (base) => ({
             ...base,
             padding: "0",
