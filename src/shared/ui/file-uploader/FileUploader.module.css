@@ -4,11 +4,20 @@
   position: relative;
   outline: none;
   color: var(--color-neutral-text-secondary);
+  transition:
+    outline-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .wrapper:focus-visible {
   outline: 1px solid var(--color-neutral-text-primary);
   outline-offset: 2px;
+}
+
+.wrapper[data-dragging="true"] {
+  outline: 2px solid var(--color-brand-green-dark);
+  outline-offset: 2px;
+  background-color: rgb(171 210 122 / 10%);
 }
 
 .wrapper[aria-disabled="true"] {
