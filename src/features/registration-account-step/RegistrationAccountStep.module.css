@@ -1,0 +1,109 @@
+.root {
+  width: 556px;
+  min-height: 692px;
+  padding: 60px;
+  border-radius: 12px;
+  background-color: var(--color-neutral-bg-surface);
+  box-sizing: border-box;
+}
+
+.form {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.socialButton {
+  min-inline-size: 0;
+  padding: 12px 20px;
+  border: 1px solid var(--color-neutral-text-secondary);
+  border-radius: 12px;
+  background-color: var(--color-neutral-bg-surface);
+  color: var(--color-neutral-text-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  gap: 12px;
+}
+
+.socialButton:hover:not(:disabled) {
+  border-color: var(--color-neutral-text-primary);
+  background-color: var(--color-neutral-bg-surface);
+  color: var(--color-neutral-text-primary);
+}
+
+.socialButton:active:not(:disabled) {
+  border-color: var(--color-neutral-text-primary);
+  background-color: var(--color-neutral-bg-subtle);
+  color: var(--color-neutral-text-primary);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-neutral-bg-disabled);
+}
+
+.dividerText {
+  flex-shrink: 0;
+  color: var(--color-neutral-text-primary);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.passwordField {
+  display: flex;
+  flex-direction: column;
+}
+
+.passwordStatus {
+  margin: 0;
+  padding-left: 2px;
+  color: var(--color-neutral-text-primary);
+}
+
+.nextButton {
+  min-inline-size: 0;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@media (width <= 767px) {
+  .root {
+    width: 100%;
+    min-height: auto;
+    padding: 32px 24px;
+  }
+
+  .form {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+}
