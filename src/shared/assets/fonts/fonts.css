@@ -1,12 +1,12 @@
 @font-face {
   font-weight: 500;
   font-family: "Jost";
-  src: url("./font-files/Jost/Jost-VariableFont_wght.ttf") format("truetype");
+  src: url("./fonts/Jost/static/Jost-Regular.ttf") format("truetype");
 }
 
 @font-face {
   font-weight: 400, 500;
   font-family: "Roboto";
-  src: url("./font-files/Roboto/Roboto-VariableFont_wght.ttf")
+  src: url("./fonts/Roboto/Roboto-VariableFont_wght.ttf")
     format("truetype");
 }
