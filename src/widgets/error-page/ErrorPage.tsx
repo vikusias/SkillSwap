@@ -1,12 +1,12 @@
 import { Button } from "@shared/ui";
+import type { ReactNode } from "react";
 
 import styles from "./ErrorPage.module.css";
 
 type ErrorPageProps = {
   title: string;
   description: string;
-  image: string | React.ReactNode;
-  alt?: string;
+  image: ReactNode;
   onHomeClick?: () => void;
   onReportClick?: () => void;
 };
@@ -28,7 +28,7 @@ export const ErrorPage = ({
     {(onHomeClick || onReportClick) && (
       <div className={styles.actions}>
         {onReportClick && (
-          <Button variant="secondary" size="large" onClick={onHomeClick}>
+          <Button variant="secondary" size="large" onClick={onReportClick}>
             Сообщить об ошибке
           </Button>
         )}
