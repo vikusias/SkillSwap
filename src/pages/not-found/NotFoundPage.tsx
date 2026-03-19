@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
-import { ErrorPage } from '@widgets/error-page';
-import NotFoundImage from '@shared/assets/images/404-error.svg?react';
+import NotFoundImage from "@shared/assets/images/404-error.svg?react";
+import { ErrorPage } from "@widgets/error-page/ErrorPage";
+import { useNavigate } from "react-router-dom";
 
 export const NotFoundPage = () => {
   const navigate = useNavigate();
@@ -10,8 +10,8 @@ export const NotFoundPage = () => {
       image={<NotFoundImage />}
       title="Страница не найдена"
       description="К сожалению, эта страница недоступна. Вернитесь на главную страницу или попробуйте позже"
-      onHomeClick={() => navigate('/')}
-      onReportClick={() => console.log('report error')}
+      onHomeClick={() => navigate("/")}
+      onReportClick={() => console.log("report error")}
     />
   );
 };

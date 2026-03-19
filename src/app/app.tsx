@@ -1,8 +1,12 @@
+import { NotFoundPage } from "@pages/not-found/NotFoundPage";
+import { ServerErrorPage } from "@pages/server-error/ServerErrorPage";
+import { Route, Routes } from "react-router-dom";
 import "./styles/index.css";
-import { Logo } from "@shared/ui"; //example
 
 export const App = () => (
-  <>
-    <Logo />
-  </>
+  <Routes>
+    <Route path="/" element={<div>Главная</div>} />
+    <Route path="/500" element={<ServerErrorPage />} />
+    <Route path="*" element={<NotFoundPage />} />
+  </Routes>
 );

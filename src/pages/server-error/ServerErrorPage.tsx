@@ -1,8 +1,8 @@
-import { useNavigate } from 'react-router-dom';
-import { ErrorPage } from '@widgets/error-page';
-import ServerErrorImage from '@shared/assets/images/500-error.svg?react';
+import ServerErrorImage from "@shared/assets/images/500-error.svg?react";
+import { ErrorPage } from "@widgets/error-page/ErrorPage";
+import { useNavigate } from "react-router-dom";
 
-export const ServerError = () => {
+export const ServerErrorPage = () => {
   const navigate = useNavigate();
 
   return (
@@ -10,8 +10,8 @@ export const ServerError = () => {
       image={<ServerErrorImage />}
       title="На сервере произошла ошибка"
       description="Попробуйте позже или вернитесь на главную страницу"
-      onHomeClick={() => navigate('/')}
-      onReportClick={() => console.log('report error')}
+      onHomeClick={() => navigate("/")}
+      onReportClick={() => console.log("report error")}
     />
   );
 };

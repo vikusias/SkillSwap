@@ -1,5 +1,6 @@
-import { Button } from '@shared/ui';
-import styles from './ErrorPage.module.css';
+import { Button } from "@shared/ui";
+
+import styles from "./ErrorPage.module.css";
 
 type ErrorPageProps = {
   title: string;
@@ -15,31 +16,29 @@ export const ErrorPage = ({
   description,
   image,
   onHomeClick,
-  onReportClick
-}: ErrorPageProps) => {
-  return (
-    <div className={styles.container}>
-      {image && <div className={styles.image}>{image}</div>}
+  onReportClick,
+}: ErrorPageProps) => (
+  <div className={styles.container}>
+    {image && <div className={styles.image}>{image}</div>}
 
-      <h1 className={styles.title}>{title}</h1>
+    <h1 className={styles.title}>{title}</h1>
 
-      <p className={styles.description}>{description}</p>
+    <p className={styles.description}>{description}</p>
 
-      {(onHomeClick || onReportClick) && (
-        <div className={styles.actions}>
-          {onReportClick && (
-            <Button variant='secondary' size='large' onClick={onHomeClick}>
-                Сообщить об ошибке
-            </Button>
-          )}
+    {(onHomeClick || onReportClick) && (
+      <div className={styles.actions}>
+        {onReportClick && (
+          <Button variant="secondary" size="large" onClick={onHomeClick}>
+            Сообщить об ошибке
+          </Button>
+        )}
 
-          {onHomeClick && (
-            <Button variant='primary' size='large' onClick={onHomeClick}>
-                На главную
-            </Button>
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
+        {onHomeClick && (
+          <Button variant="primary" size="large" onClick={onHomeClick}>
+            На главную
+          </Button>
+        )}
+      </div>
+    )}
+  </div>
+);
