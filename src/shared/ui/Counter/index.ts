@@ -1,2 +1,2 @@
-export { Counter } from "./Counter"
-export type { CounterProps } from "./type"
+export { Counter } from "./Counter";
+export type { CounterProps } from "./type";
