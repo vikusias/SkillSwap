@@ -35,3 +35,8 @@ vite.config.d.ts
 
 # Vite build/temp files
 vite.config.d.ts
+tsconfig.json
+vite.config.ts
+tsconfig.app.json
+tsconfig.node.json
+tsconfig.vitest.json
