@@ -5,6 +5,7 @@ import Select, {
   ValueContainerProps,
   OptionProps,
   DropdownIndicatorProps,
+  ClearIndicatorProps,
 } from "react-select";
 
 import styles from "./MultiSelect.module.css";
@@ -22,11 +23,17 @@ const DropdownIndicator = (
   </components.DropdownIndicator>
 );
 
+const ClearIndicator = (props: ClearIndicatorProps<OptionType, boolean>) => (
+  <components.ClearIndicator {...props}>
+    <Icon name="Cross" size="s" />
+  </components.ClearIndicator>
+);
+
 // Опция с иконкой для множественного выбора
 const MultiOption = (props: OptionProps<OptionType, boolean>) => (
   <components.Option {...props} className={styles.option}>
     <Icon
-      name={props.isSelected ? "CheckboxRemove" : "CheckboxEmpty"}
+      name={props.isSelected ? "CheckboxDone" : "CheckboxEmpty"}
       size="s"
       className={styles.optionIcon}
     />
@@ -72,13 +79,13 @@ const ValueContainer = ({
 // Основной компонент
 export const MultiSelect = ({
   isMulti = false,
+  isClearable = false,
   options,
   ...props
 }: MultiSelectProps) => {
-  // Для одиночного выбора не передаём кастомные компоненты
   const componentsMap = {
     DropdownIndicator,
-    ClearIndicator: () => null,
+    ...(isClearable && { ClearIndicator }),
     IndicatorSeparator: () => null,
     ...(isMulti && { ValueContainer, Option: MultiOption }),
   };
@@ -88,13 +95,11 @@ export const MultiSelect = ({
       <Select<OptionType, boolean>
         {...props}
         isMulti={isMulti}
+        isClearable={isClearable}
         options={options}
         hideSelectedOptions={false}
         closeMenuOnSelect={!isMulti}
-
-        menuPortalTarget={document.body} // 👈 ВАЖНО
-        menuPosition="absolute"   
-
+        noOptionsMessage={() => "Ничего не найдено"}
         components={componentsMap}
         classNames={{
           control: () => styles.control,
@@ -107,30 +112,30 @@ export const MultiSelect = ({
           singleValue: () => styles.singleValue,
           placeholder: () => styles.placeholder,
           indicatorsContainer: () => styles.indicatorsContainer,
+          clearIndicator: () => styles.clearIndicator,
           dropdownIndicator: () => styles.dropdownIndicator,
           input: () => styles.input,
         }}
-        // Обнуление инлайновых стилей библиотеки react-select
         styles={{
-        control: (base, state) => ({
-          ...base,
-          flexWrap: "nowrap",
-          boxShadow: "none",
-
-          border: "1px solid #69735d",
-
-          borderRadius: state.menuIsOpen
-            ? "12px 12px 0 0"
-            : "12px",
-
-          borderBottom: state.menuIsOpen
-            ? "1px solid transparent" // 👈 убираем двойную линию
-            : base.border,
-        }),
-          menuList: () => ({ padding: "8px 0" }),
-          menuPortal: (base) => ({
+          control: (base, state) => ({
             ...base,
-            zIndex: 9999,
+            flexWrap: "nowrap",
+            borderColor: state.isFocused
+              ? "var(--color-brand-green-dark)"
+              : "var(--color-neutral-text-secondary)",
+            boxShadow: state.isFocused
+              ? "0 0 0 3px rgb(171 210 122 / 28%)"
+              : "none",
+            "&:hover": {
+              borderColor: state.isFocused
+                ? "var(--color-brand-green-dark)"
+                : "var(--color-neutral-text-secondary)",
+            },
+          }),
+          menuList: () => ({ padding: "8px 0" }),
+          menu: (base) => ({
+            ...base,
+            boxShadow: "none",
           }),
           valueContainer: (base) => ({
             ...base,
@@ -146,14 +151,6 @@ export const MultiSelect = ({
             margin: 0,
           }),
           option: () => ({}),
-          menu: (base) => ({
-            ...base,
-            marginTop: -12, // убираем зазор
-            borderRadius: "0 0 14px 14px",
-            border: "1px solid #69735d",
-            borderTop: "none",
-            boxShadow: "none",
-          }),
           input: (base) => ({
             ...base,
             margin: 0,
