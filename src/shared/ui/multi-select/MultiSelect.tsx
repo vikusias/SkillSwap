@@ -35,6 +35,11 @@ const MultiOption = (props: OptionProps<OptionType, boolean>) => (
     <Icon
       name={props.isSelected ? "CheckboxDone" : "CheckboxEmpty"}
       size="s"
+      color={
+        props.isSelected
+          ? "var(--color-brand-green-dark)"
+          : "var(--color-neutral-text-secondary)"
+      }
       className={styles.optionIcon}
     />
     <span className={styles.optionLabel}>{props.data.label}</span>
