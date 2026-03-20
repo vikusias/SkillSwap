@@ -28,6 +28,11 @@
   padding: 0 20px;
 }
 
+.control:focus-within {
+  border-color: var(--color-brand-green-dark);
+  box-shadow: 0 0 0 3px rgb(171 210 122 / 28%);
+}
+
 .valueContainer {
   display: flex;
   align-items: center;

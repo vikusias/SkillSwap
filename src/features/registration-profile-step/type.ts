@@ -3,6 +3,12 @@ export type Option = {
   value: string;
 };
 
+export type SubcategoryOption = {
+  label: string;
+  value: string;
+  categoryId: string;
+};
+
 export type RegistrationProfileStepValue = {
   avatarFile: File | null;
   avatarPreview: string | null;
@@ -24,6 +30,6 @@ export type RegistrationProfileStepProps = {
   genderOptions: Option[];
   cityOptions: Option[];
   categoryOptions: Option[];
-  subcategoryOptions: Option[];
+  subcategoryOptions: SubcategoryOption[];
   disabled?: boolean;
 };

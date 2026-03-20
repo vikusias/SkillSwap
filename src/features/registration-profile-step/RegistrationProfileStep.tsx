@@ -2,8 +2,7 @@ import { Button } from "@shared/ui/Button/Button";
 import { FileUploader } from "@shared/ui/file-uploader";
 import { Input } from "@shared/ui/Input/Input";
 import { MultiSelect, OptionType } from "@shared/ui/multi-select";
-import { Typography } from "@shared/ui/Typography/Typography";
-import { FC, useCallback } from "react";
+import { FC, useCallback, useEffect } from "react";
 import type { SingleValue, MultiValue } from "react-select";
 import ProfileCircle from "@shared/assets/icons/user-circle.svg?react";
 import AddIcon from "@shared/assets/icons/add.svg?react";
@@ -31,6 +30,12 @@ export const RegistrationProfileStep: FC<
       options.find((opt) => String(opt.value) === val) || null,
     [],
   );
+
+  const filteredSubcategoryOptions = subcategoryOptions.filter((sub) =>
+    value.learnCategory.includes(sub.categoryId)
+  );
+
+  const hasCategories = value.learnCategory.length > 0;
 
   const handleSelectChange =
     (key: keyof typeof value) =>
@@ -62,6 +67,14 @@ export const RegistrationProfileStep: FC<
     });
   };
 
+  useEffect(() => {
+    return () => {
+      if (value.avatarPreview) {
+        URL.revokeObjectURL(value.avatarPreview);
+      }
+    };
+  }, [value.avatarPreview]);
+
   return (
     <div className={styles.form}>
       <div className={styles.fields}>
@@ -71,6 +84,7 @@ export const RegistrationProfileStep: FC<
             multiple={false}
             onFileSelect={handleAvatarSelect}
             disabled={disabled}
+            className={styles.avatarUploader}
           >
             <div className={styles.avatar}>
               {value.avatarPreview ? (
@@ -91,10 +105,9 @@ export const RegistrationProfileStep: FC<
         </div>
 
         <div className={styles.field}>
-          <Typography as="label" className={styles.label}>
-            Имя
-          </Typography>
           <Input
+            id="name"
+            label="Имя"
             value={value.name}
             onChange={(e) => onChange({ name: e.target.value })}
             placeholder="Введите ваше имя"
@@ -105,12 +118,10 @@ export const RegistrationProfileStep: FC<
 
         <div className={styles.row}>
           <div className={styles.field}>
-            <Typography as="label" className={styles.label}>
-              Дата рождения
-            </Typography>
-
             <div className={styles.inputWithIcon}>
               <Input
+                id="birthDate"
+                label="Дата рождения"
                 value={value.birthDate}
                 onChange={(e) => onChange({ birthDate: e.target.value })}
                 placeholder="дд.мм.гггг"
@@ -122,10 +133,11 @@ export const RegistrationProfileStep: FC<
           </div>
 
           <div className={styles.field}>
-            <Typography as="label" className={styles.label}>
+            <label htmlFor="gender" className={styles.label}>
               Пол
-            </Typography>
+            </label>
             <MultiSelect
+              inputId="gender"
               options={genderOptions}
               value={findOption(genderOptions, value.gender)}
               onChange={handleSelectChange("gender")}
@@ -137,10 +149,11 @@ export const RegistrationProfileStep: FC<
         </div>
 
         <div className={styles.field}>
-          <Typography as="label" className={styles.label}>
+          <label htmlFor="city" className={styles.label}>
             Город
-          </Typography>
+          </label>
           <MultiSelect
+            inputId="city"
             options={cityOptions}
             value={findOption(cityOptions, value.city)}
             onChange={handleSelectChange("city")}
@@ -151,10 +164,11 @@ export const RegistrationProfileStep: FC<
         </div>
 
         <div className={styles.field}>
-          <Typography as="label" className={styles.label}>
+          <label htmlFor="learnCategory" className={styles.label}>
             Категория навыка, которому хотите научиться
-          </Typography>
+          </label>
           <MultiSelect
+            inputId="learnCategory"
             options={categoryOptions}
             value={categoryOptions.filter((opt) =>
               value.learnCategory.includes(String(opt.value))
@@ -166,25 +180,29 @@ export const RegistrationProfileStep: FC<
           />
         </div>
 
-        {/* Подкатегория */}
         <div className={styles.field}>
-          <Typography as="label" className={styles.label}>
-            Подкатегория навыка, которому хотите научиться
-          </Typography>
-          <MultiSelect
-            options={subcategoryOptions}
-            value={subcategoryOptions.filter((opt) =>
-              value.learnSubcategory.includes(String(opt.value))
-            )}
-            onChange={handleMultiSelectChange("learnSubcategory")}
-            placeholder="Выберите подкатегорию"
-            isMulti={true}
-            isDisabled={disabled}
-          />
+          {hasCategories && (
+            <div className={styles.field}>
+              <label htmlFor="learnSubcategory" className={styles.label}>
+                Подкатегория навыка, которому хотите научиться
+              </label>
+
+              <MultiSelect
+                inputId="learnSubcategory"
+                options={filteredSubcategoryOptions}
+                value={filteredSubcategoryOptions.filter((opt) =>
+                  value.learnSubcategory.includes(String(opt.value))
+                )}
+                onChange={handleMultiSelectChange("learnSubcategory")}
+                placeholder="Выберите подкатегорию"
+                isMulti={true}
+                isDisabled={disabled}
+              />
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Кнопки */}
       <div className={styles.actions}>
         <Button variant="secondary" onClick={onBack} disabled={disabled}>
           Назад

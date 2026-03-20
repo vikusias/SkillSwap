@@ -22,7 +22,6 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 /* --- AVATAR --- */
@@ -46,10 +45,15 @@
   cursor: pointer;
 }
 
+.avatarUploader:focus {
+  outline: none;
+}
+
 .avatarUploader:focus-visible,
 .avatarUploader:focus-within {
-  outline: 2px solid var(--color-brand-green-dark);
+  outline-color: var(--color-brand-green-dark);
   outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgb(171 210 122 / 28%);
 }
 
 .avatarImage {
@@ -122,8 +126,8 @@
 /* сама иконка */
 .inputIcon {
   position: absolute;
-  top: 50%;
-  right: 12px;
+  top: 65%;
+  right: 20px;
 
   width: 24px;
   height: 24px;
