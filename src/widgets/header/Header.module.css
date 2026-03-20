@@ -1,132 +1,83 @@
 .header {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 20px;
-  background-color: #fff;
-  box-shadow: none;
-  position: relative;
-  flex-wrap: nowrap;
-  max-width: 100vw;
-  box-sizing: border-box;
-  height: auto;
+  gap: 32px;
+  padding: 36px 36px 20px;
+  background-color: var(--color-neutral-bg-subtle);
+  width: 100%;
 }
 
-.leftGroup,
-.navGroup,
-.actionsGroup {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  margin: 0 5px;
-}
-
-.navGroup {
-  gap: 15px;
-  margin: 0 10px;
-}
-
-.link {
-  font-size: 14px;
-  color: #333;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-
-.link:hover {
-  color: #007bff;
-}
-
-.searchGroup {
-  flex: 1 1 auto;
+.header > * {
   min-width: 0;
-  max-width: 700px;
-  position: relative;
-  margin: 0 10px;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
 }
 
 .search {
   width: 100%;
   min-width: 0;
-  padding-left: 40px;
-  box-sizing: border-box;
 }
 
-.searchIcon {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #999;
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
-.searchButton {
-  margin-left: 10px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #333;
-  flex-shrink: 0;
-}
-
-.userName {
-  margin: 0 10px;
-  font-weight: 600;
-  font-size: 14px;
-  color: #333;
-  flex-shrink: 0;
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-neutral-text-primary);
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
   white-space: nowrap;
-  margin-left: 8px;
 }
 
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
+.link:hover {
+  color: var(--color-brand-green-dark);
 }
 
-.headerButton,
-.headerIconButton {
-  margin: 0 5px;
-  flex-shrink: 0;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-  cursor: pointer;
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
 }
 
-.headerButton:hover,
-.headerIconButton:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+.authActionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.guestButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profileGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .notificationWrapper {
   position: relative;
-  display: inline-block;
-  flex-shrink: 0;
 }
 
 .notificationDropdown {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 8px);
   right: 0;
-  margin-top: 8px;
-
+  z-index: 10;
   width: 556px;
-  min-height: 616px;
-
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-
-  box-sizing: border-box;
-  overflow-y: visible;
+  max-width: calc(100vw - 72px);
 }

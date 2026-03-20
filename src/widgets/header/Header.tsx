@@ -1,20 +1,36 @@
-import { Button, IconButton, Icon, Typography, Logo } from "@shared/ui";
+import userCircleIcon from "@shared/assets/icons/user-circle.svg";
+import { Button, Icon, IconButton, Logo, Typography } from "@shared/ui";
 import { Avatar } from "@shared/ui/Avatar";
 import { Input } from "@shared/ui/Input/Input";
 import {
-  NotificationWidget,
   NotificationItem,
+  NotificationWidget,
 } from "@widgets/notification-widget/NotificationWidget";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import styles from "./Header.module.css";
-// Моковые данные пользователя
-const user = {
-  name: "Alex Green",
-  avatar: "/mock/avatar.png",
+
+type HeaderUser = {
+  name: string;
+  avatar: string;
 };
-// Моковые уведомления
-const initialNotifications: NotificationItem[] = [
+
+export interface HeaderProps {
+  isAuth?: boolean;
+  user?: HeaderUser;
+  notifications?: NotificationItem[];
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  onLoginClick?: () => void;
+  onRegisterClick?: () => void;
+}
+
+const defaultUser: HeaderUser = {
+  name: "Alex Green",
+  avatar: userCircleIcon,
+};
+
+const defaultNotifications: NotificationItem[] = [
   {
     id: "1",
     type: "OFFER_TO_ME",
@@ -22,7 +38,6 @@ const initialNotifications: NotificationItem[] = [
     createdAt: new Date(),
     isRead: false,
     offerText: "Специальное предложение",
-    href: "/offer/1",
   },
   {
     id: "2",
@@ -31,48 +46,58 @@ const initialNotifications: NotificationItem[] = [
     createdAt: new Date(),
     isRead: true,
   },
+  {
+    id: "3",
+    type: "OFFER_TO_ME",
+    senderName: "Иван",
+    createdAt: new Date(),
+    isRead: false,
+    offerText: "Специальное предложение",
+  },
 ];
-// Вынесенный компонент для поля поиска с иконкой
+
 interface SearchInputProps {
   value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-const SearchInput: React.FC<SearchInputProps> = ({ value, onChange }) => (
+const SearchInput = ({ value, onChange }: SearchInputProps) => (
   <Input
+    aria-label="Поиск навыка"
+    className={styles.search}
     placeholder="Искать навык"
     value={value}
     onChange={onChange}
     leftIcon={<Icon name="Search" size={16} />}
     variant="search"
-    className={styles.search}
   />
 );
-// Компонент Header
-const Header: React.FC = () => {
-  const [isAuth, setIsAuth] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
-  const [notifications, setNotifications] =
-    useState<NotificationItem[]>(initialNotifications); // состояние уведомлений
 
+const Header: React.FC<HeaderProps> = ({
+  isAuth,
+  user = defaultUser,
+  notifications = defaultNotifications,
+  searchValue,
+  onSearchChange,
+  onLoginClick,
+  onRegisterClick,
+}) => {
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [internalSearchValue, setInternalSearchValue] = useState(
+    searchValue ?? "",
+  );
+  const [notificationItems, setNotificationItems] =
+    useState<NotificationItem[]>(notifications);
   const notificationRef = useRef<HTMLDivElement | null>(null);
 
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchValue(e.target.value);
-  };
+  const resolvedIsAuth = isAuth ?? false;
+  const resolvedSearchValue = searchValue ?? internalSearchValue;
+  const hasUnreadNotifications = notificationItems.some((item) => !item.isRead);
 
-  const toggleNotifications = () => {
-    setNotificationsOpen((prev) => !prev);
-  };
+  useEffect(() => {
+    setNotificationItems(notifications);
+  }, [notifications]);
 
-  // Очистка уведомлений и закрытие меню уведомлений
-  const handleClearNotifications = () => {
-    setNotifications([]);
-    setNotificationsOpen(false);
-  };
-
-  // Закрываем dropdown при клике вне области уведомлений
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -83,90 +108,119 @@ const Header: React.FC = () => {
         setNotificationsOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [notificationsOpen]);
 
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const nextValue = event.target.value;
+
+    if (searchValue === undefined) {
+      setInternalSearchValue(nextValue);
+    }
+
+    onSearchChange?.(nextValue);
+  };
+
+  const handleReadAll = () => {
+    setNotificationItems((prevItems) =>
+      prevItems.map((item) => ({ ...item, isRead: true })),
+    );
+  };
+
+  const handleClearViewed = () => {
+    setNotificationItems((prevItems) =>
+      prevItems.filter((item) => !item.isRead),
+    );
+  };
+
+  const handleMarkAsRead = (id: string) => {
+    setNotificationItems((prevItems) =>
+      prevItems.map((item) =>
+        item.id === id ? { ...item, isRead: true } : item,
+      ),
+    );
+  };
+
+  const handleNotificationNavigate = () => {
+    setNotificationsOpen(false);
+  };
+
   return (
     <header className={styles.header}>
-      <div className={styles.leftGroup}>
-        <Logo withText className={styles.logo} />
-      </div>
+      <Logo withText />
 
       <nav className={styles.navGroup}>
-        <a href="#" className={styles.link} onClick={(e) => e.preventDefault()}>
+        <a
+          href="#"
+          className={styles.link}
+          onClick={(event) => event.preventDefault()}
+        >
           О проекте
         </a>
 
-        <a href="#" className={styles.link} onClick={(e) => e.preventDefault()}>
-          Все навыки
-          <Icon
-            name="ChevronDown"
-            size={16}
-            style={{ marginLeft: 4, color: "#000", verticalAlign: "middle" }}
-          />
+        <a
+          href="#"
+          className={styles.link}
+          onClick={(event) => event.preventDefault()}
+        >
+          <span>Все навыки</span>
+          <Icon name="ChevronDown" size={16} />
         </a>
       </nav>
 
-      <SearchInput value={searchValue} onChange={handleSearchChange} />
+      <SearchInput value={resolvedSearchValue} onChange={handleSearchChange} />
 
       <div className={styles.actionsGroup}>
-        <IconButton
-          aria-label="смена темы"
-          icon="Moon"
-          withBg={true}
-          size="m"
-          className={styles.headerIconButton}
-        />
+        {resolvedIsAuth ? (
+          <div className={styles.authActionsGroup}>
+            <div className={styles.iconActions}>
+              <IconButton aria-label="смена темы" icon="Moon" size="m" />
 
-        {isAuth ? (
-          <>
-            <div className={styles.notificationWrapper} ref={notificationRef}>
-              <IconButton
-                aria-label="уведомления"
-                onClick={toggleNotifications}
-                icon="Notification"
-                className={styles.headerIconButton}
-              />
+              <div className={styles.notificationWrapper} ref={notificationRef}>
+                <IconButton
+                  aria-label="уведомления"
+                  onClick={() => setNotificationsOpen((prev) => !prev)}
+                  icon="Notification"
+                  withDot={hasUnreadNotifications}
+                />
 
-              {notificationsOpen && (
-                <div className={styles.notificationDropdown}>
-                  <NotificationWidget
-                    notifications={notifications}
-                    onClearViewed={handleClearNotifications}
-                  />
-                </div>
-              )}
+                {notificationsOpen && (
+                  <div className={styles.notificationDropdown}>
+                    <NotificationWidget
+                      notifications={notificationItems}
+                      onReadAll={handleReadAll}
+                      onClearViewed={handleClearViewed}
+                      onMarkAsRead={handleMarkAsRead}
+                      onNavigate={handleNotificationNavigate}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <IconButton aria-label="лайки" icon="Like" />
             </div>
 
-            <IconButton
-              aria-label="лайки"
-              icon="Like"
-              className={styles.headerIconButton}
-            />
-            <Typography className={styles.userName}>{user.name}</Typography>
-            <Avatar
-              src={user.avatar}
-              alt={user.name}
-              className={styles.avatar}
-            />
-          </>
+            <div className={styles.profileGroup}>
+              <Typography as="span" variant="body1">
+                {user.name}
+              </Typography>
+              <Avatar src={user.avatar} alt={user.name} />
+            </div>
+          </div>
         ) : (
           <>
-            <Button
-              variant="primary"
-              onClick={() => setIsAuth(true)}
-              className={styles.headerButton}
-            >
-              Войти
-            </Button>
-            <Button
-              variant="primary"
-              color="primary"
-              className={styles.headerButton}
-            >
-              Зарегистрироваться
-            </Button>
+            <IconButton aria-label="смена темы" icon="Moon" size="m" />
+
+            <div className={styles.guestButtons}>
+              <Button variant="secondary" onClick={onLoginClick}>
+                Войти
+              </Button>
+              <Button variant="primary" onClick={onRegisterClick}>
+                Зарегистрироваться
+              </Button>
+            </div>
           </>
         )}
       </div>
