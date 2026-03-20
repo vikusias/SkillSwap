@@ -24,9 +24,15 @@ export interface User {
 }
 
 export interface UserSchema {
-  authData?: User;
   isLoading: boolean;
   error?: string;
+  usersList: User[];
+
+  authData?: User;
+  // Пагинация и фильтры
+    page: number;
+    limit: number;
+    hasMore: boolean; // Есть ли еще данные на сервере?
+    search: string;   // Текущий поисковый запрос
   _inited: boolean;
-  usersList?: User[];
 }
