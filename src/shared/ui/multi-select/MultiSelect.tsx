@@ -91,6 +91,10 @@ export const MultiSelect = ({
         options={options}
         hideSelectedOptions={false}
         closeMenuOnSelect={!isMulti}
+
+        menuPortalTarget={document.body} // 👈 ВАЖНО
+        menuPosition="absolute"   
+
         components={componentsMap}
         classNames={{
           control: () => styles.control,
@@ -108,12 +112,26 @@ export const MultiSelect = ({
         }}
         // Обнуление инлайновых стилей библиотеки react-select
         styles={{
-          control: (base) => ({
-            ...base,
-            flexWrap: "nowrap",
-            boxShadow: "none",
-          }),
+        control: (base, state) => ({
+          ...base,
+          flexWrap: "nowrap",
+          boxShadow: "none",
+
+          border: "1px solid #69735d",
+
+          borderRadius: state.menuIsOpen
+            ? "12px 12px 0 0"
+            : "12px",
+
+          borderBottom: state.menuIsOpen
+            ? "1px solid transparent" // 👈 убираем двойную линию
+            : base.border,
+        }),
           menuList: () => ({ padding: "8px 0" }),
+          menuPortal: (base) => ({
+            ...base,
+            zIndex: 9999,
+          }),
           valueContainer: (base) => ({
             ...base,
             minWidth: 0,
@@ -128,7 +146,14 @@ export const MultiSelect = ({
             margin: 0,
           }),
           option: () => ({}),
-          menu: () => ({}),
+          menu: (base) => ({
+            ...base,
+            marginTop: -12, // убираем зазор
+            borderRadius: "0 0 14px 14px",
+            border: "1px solid #69735d",
+            borderTop: "none",
+            boxShadow: "none",
+          }),
           input: (base) => ({
             ...base,
             margin: 0,

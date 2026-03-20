@@ -3,6 +3,12 @@ export type Option = {
   value: string;
 };
 
+export type SubcategoryOption = {
+  label: string;
+  value: string;
+  categoryId: string;
+};
+
 export type RegistrationSkillStepValue = {
   skillName: string;
   teachCategory: string;

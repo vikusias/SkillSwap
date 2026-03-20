@@ -1,0 +1,138 @@
+.form {
+  width: 100%;
+  max-width: 556px;
+  margin: 0 auto;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  background-color: var(--color-neutral-bg-surface);
+  padding: 40px;
+  border-radius: 16px;
+  overflow: visible;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- AVATAR --- */
+
+.avatarBlock {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.avatarUploader:focus {
+  outline: none;
+}
+
+.avatarUploader:focus-visible,
+.avatarUploader:focus-within {
+  outline-color: var(--color-brand-green-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgb(171 210 122 / 28%);
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatarIcon {
+  width: 100%;
+  height: 100%;
+  color: var(--color-neutral-text-primary);
+}
+
+.avatarAdd {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+
+  background-color: var(--color-brand-green);
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+/* --- ROW --- */
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row .field {
+  flex: 1;
+}
+
+/* --- ACTIONS --- */
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.inputWithIcon {
+  position: relative;
+  width: 100%;
+}
+
+/* отступ под иконку */
+.inputWithIcon input {
+  padding-right: 40px;
+}
+
+/* сама иконка */
+.inputIcon {
+  position: absolute;
+  top: 65%;
+  right: 20px;
+
+  width: 24px;
+  height: 24px;
+
+  transform: translateY(-50%);
+
+  pointer-events: none; /* 👈 чтобы не ломать клик */
+}
