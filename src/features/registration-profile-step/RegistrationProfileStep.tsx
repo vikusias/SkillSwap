@@ -1,19 +1,26 @@
+import AddIcon from "@shared/assets/icons/add.svg?react";
+import CalendarIcon from "@shared/assets/icons/calendar.svg?react";
+import ProfileCircle from "@shared/assets/icons/user-circle.svg?react";
 import { Button } from "@shared/ui/Button/Button";
 import { FileUploader } from "@shared/ui/file-uploader";
 import { Input } from "@shared/ui/Input/Input";
 import { MultiSelect, OptionType } from "@shared/ui/multi-select";
-import { FC, useCallback, useEffect } from "react";
+import { FC, useCallback } from "react";
 import type { SingleValue, MultiValue } from "react-select";
-import ProfileCircle from "@shared/assets/icons/user-circle.svg?react";
-import AddIcon from "@shared/assets/icons/add.svg?react";
-import CalendarIcon from "@shared/assets/icons/calendar.svg?react";
 
 import styles from "./RegistrationProfileStep.module.css";
 import { RegistrationProfileStepProps, Option } from "./type";
 
-export const RegistrationProfileStep: FC<
-  RegistrationProfileStepProps
-> = ({
+const readFilePreview = (file: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
   value,
   onChange,
   onBack,
@@ -24,7 +31,6 @@ export const RegistrationProfileStep: FC<
   subcategoryOptions,
   disabled = false,
 }) => {
-
   const findOption = useCallback(
     (options: Option[], val: string) =>
       options.find((opt) => String(opt.value) === val) || null,
@@ -32,7 +38,7 @@ export const RegistrationProfileStep: FC<
   );
 
   const filteredSubcategoryOptions = subcategoryOptions.filter((sub) =>
-    value.learnCategory.includes(sub.categoryId)
+    value.learnCategory.includes(sub.categoryId),
   );
 
   const hasCategories = value.learnCategory.length > 0;
@@ -46,34 +52,47 @@ export const RegistrationProfileStep: FC<
 
   const handleMultiSelectChange =
     (key: keyof typeof value) =>
-    (
-      selected: SingleValue<OptionType> | MultiValue<OptionType>
-    ) => {
+    (selected: SingleValue<OptionType> | MultiValue<OptionType>) => {
       const multi = selected as MultiValue<OptionType>;
+      const nextValues = multi.map((item) => String(item.value));
+
+      if (key === "learnCategory") {
+        const nextSubcategories = value.learnSubcategory.filter((item) =>
+          subcategoryOptions.some(
+            (option) =>
+              option.value === item && nextValues.includes(option.categoryId),
+          ),
+        );
+
+        onChange({
+          learnCategory: nextValues,
+          learnSubcategory: nextSubcategories,
+        });
+        return;
+      }
 
       onChange({
-        [key]: multi.map((item) => String(item.value)),
+        [key]: nextValues,
       });
     };
 
-  const handleAvatarSelect = (file: File) => {
+  const handleAvatarSelect = async (file: File) => {
     if (!file) return;
 
-    const preview = URL.createObjectURL(file);
+    try {
+      const preview = await readFilePreview(file);
 
-    onChange({
-      avatarFile: file,
-      avatarPreview: preview,
-    });
+      onChange({
+        avatarFile: file,
+        avatarPreview: preview,
+      });
+    } catch {
+      onChange({
+        avatarFile: file,
+        avatarPreview: null,
+      });
+    }
   };
-
-  useEffect(() => {
-    return () => {
-      if (value.avatarPreview) {
-        URL.revokeObjectURL(value.avatarPreview);
-      }
-    };
-  }, [value.avatarPreview]);
 
   return (
     <div className={styles.form}>
@@ -142,6 +161,7 @@ export const RegistrationProfileStep: FC<
               value={findOption(genderOptions, value.gender)}
               onChange={handleSelectChange("gender")}
               placeholder="Не указан"
+              isSearchable={false}
               isMulti={false}
               isDisabled={disabled}
             />
@@ -157,7 +177,9 @@ export const RegistrationProfileStep: FC<
             options={cityOptions}
             value={findOption(cityOptions, value.city)}
             onChange={handleSelectChange("city")}
-            placeholder="Выберите город"
+            placeholder="Не указан"
+            isSearchable
+            isClearable
             isMulti={false}
             isDisabled={disabled}
           />
@@ -171,10 +193,11 @@ export const RegistrationProfileStep: FC<
             inputId="learnCategory"
             options={categoryOptions}
             value={categoryOptions.filter((opt) =>
-              value.learnCategory.includes(String(opt.value))
+              value.learnCategory.includes(String(opt.value)),
             )}
             onChange={handleMultiSelectChange("learnCategory")}
             placeholder="Выберите категорию"
+            isSearchable={false}
             isMulti={true}
             isDisabled={disabled}
           />
@@ -191,10 +214,11 @@ export const RegistrationProfileStep: FC<
                 inputId="learnSubcategory"
                 options={filteredSubcategoryOptions}
                 value={filteredSubcategoryOptions.filter((opt) =>
-                  value.learnSubcategory.includes(String(opt.value))
+                  value.learnSubcategory.includes(String(opt.value)),
                 )}
                 onChange={handleMultiSelectChange("learnSubcategory")}
                 placeholder="Выберите подкатегорию"
+                isSearchable={false}
                 isMulti={true}
                 isDisabled={disabled}
               />
