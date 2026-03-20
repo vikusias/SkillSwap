@@ -22,3 +22,5 @@ export { FileUploader } from "./file-uploader";
 export type { FileUploaderProps } from "./file-uploader";
 export { MultiSelect } from "./multi-select";
 export type { MultiSelectProps, OptionType } from "./multi-select";
+export { SkillTag } from "./SkillTag";
+export type { SkillTagProps } from "./SkillTag";
