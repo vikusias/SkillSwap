@@ -1,0 +1,83 @@
+.header {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 32px;
+  padding: 36px 36px 20px;
+  background-color: var(--color-neutral-bg-subtle);
+  width: 100%;
+}
+
+.header > * {
+  min-width: 0;
+}
+
+.search {
+  width: 100%;
+  min-width: 0;
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-neutral-text-primary);
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--color-brand-green-dark);
+}
+
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.authActionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.guestButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profileGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notificationWrapper {
+  position: relative;
+}
+
+.notificationDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  width: 556px;
+  max-width: calc(100vw - 72px);
+}

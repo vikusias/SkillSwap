@@ -44,6 +44,8 @@ const TestPage = () => {
   );
 };
 
+import Header from "../widgets/header";
+
 export const App = () => (
   <Routes>
     <Route path="/" element={<TestPage />} />
