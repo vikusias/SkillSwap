@@ -1,3 +1,4 @@
+import { demoNotifications } from "@shared/mocks";
 import {
   Button,
   Icon,
@@ -67,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
   isAuth = false,
   user,
   navigationItems = [],
-  notifications = [],
+  notifications = demoNotifications,
   searchValue,
   className,
   onSearchChange,

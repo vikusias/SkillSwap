@@ -1,95 +1,31 @@
-import type { IconName } from "@shared/ui";
+import skillCategoriesData from "./data/skill-categories.json";
+import type { MockSkillCategory } from "./types";
 
-export type SkillCategory = {
-  id: string;
-  title: string;
-  icon: IconName;
-  subcategories: string[];
-};
+export type SkillCategory = MockSkillCategory;
 
-export const skillCategories: SkillCategory[] = [
-  {
-    id: "business",
-    title: "Бизнес и карьера",
-    icon: "Briefcase",
-    subcategories: [
-      "Управление командой",
-      "Маркетинг и реклама",
-      "Продажи и переговоры",
-      "Личный бренд",
-      "Резюме и собеседование",
-      "Тайм-менеджмент",
-      "Проектное управление",
-      "Предпринимательство",
-    ],
-  },
-  {
-    id: "creativity",
-    title: "Творчество и искусство",
-    icon: "Palette",
-    subcategories: [
-      "Рисование и иллюстрация",
-      "Фотография",
-      "Видеомонтаж",
-      "Музыка и звук",
-      "Актёрское мастерство",
-      "Креативное письмо",
-      "Арт-терапия",
-      "Декор и DIY",
-    ],
-  },
-  {
-    id: "languages",
-    title: "Иностранные языки",
-    icon: "Global",
-    subcategories: [
-      "Английский",
-      "Французский",
-      "Испанский",
-      "Немецкий",
-      "Китайский",
-      "Японский",
-      "Подготовка к экзаменам (IELTS, TOEFL)",
-    ],
-  },
-  {
-    id: "education",
-    title: "Образование и развитие",
-    icon: "Book",
-    subcategories: [
-      "Личностное развитие",
-      "Навыки обучения",
-      "Когнитивные техники",
-      "Скорочтение",
-      "Навыки преподавания",
-      "Коучинг",
-    ],
-  },
-  {
-    id: "home",
-    title: "Дом и уют",
-    icon: "Home",
-    subcategories: [
-      "Уборка и организация",
-      "Домашние финансы",
-      "Приготовление еды",
-      "Домашние растения",
-      "Ремонт",
-      "Хранение вещей",
-    ],
-  },
-  {
-    id: "health",
-    title: "Здоровье и лайфстайл",
-    icon: "Lifestyle",
-    subcategories: [
-      "Йога и медитация",
-      "Питание и ЗОЖ",
-      "Ментальное здоровье",
-      "Осознанность",
-      "Физические тренировки",
-      "Сон и восстановление",
-      "Баланс жизни и работы",
-    ],
-  },
-];
+export const skillCategories = skillCategoriesData as SkillCategory[];
+
+export const skillCategoriesById = new Map(
+  skillCategories.map((category) => [category.id, category] as const),
+);
+
+export const skillSubcategories = skillCategories.flatMap((category) =>
+  category.subcategories.map((subcategory) => ({
+    ...subcategory,
+    categoryId: category.id,
+    categoryTitle: category.title,
+    categoryTagColor: category.tagColor,
+  })),
+);
+
+export const skillSubcategoriesById = new Map(
+  skillSubcategories.map(
+    (subcategory) => [subcategory.id, subcategory] as const,
+  ),
+);
+
+export const getSkillCategoryById = (categoryId: string) =>
+  skillCategoriesById.get(categoryId);
+
+export const getSkillSubcategoryById = (subcategoryId: string) =>
+  skillSubcategoriesById.get(subcategoryId);

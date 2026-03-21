@@ -4,7 +4,7 @@ import { FC } from "react";
 
 import { ActiveFilter } from "../FiltersContainer";
 
-import styles from "./ActiveFiltersBar.module.css"
+import styles from "./ActiveFiltersBar.module.css";
 
 type ActiveFilterBarProps = {
   activeFilters: ActiveFilter[];
@@ -48,5 +48,5 @@ export const ActiveFiltersBar: FC<ActiveFilterBarProps> = ({
         </ul>
       )}
     </div>
-  )
-}
+  );
+};

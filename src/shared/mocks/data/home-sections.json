@@ -1,0 +1,35 @@
+[
+  {
+    "id": "popular",
+    "title": "Популярное",
+    "offerIds": [
+      "offer-drums-ivan",
+      "offer-english-anna",
+      "offer-business-plan-maksim"
+    ]
+  },
+  {
+    "id": "new",
+    "title": "Новое",
+    "offerIds": [
+      "offer-yoga-ilona",
+      "offer-time-management-mikhail",
+      "offer-healthy-habits-maria"
+    ]
+  },
+  {
+    "id": "recommended",
+    "title": "Рекомендуем",
+    "offerIds": [
+      "offer-illustration-viktoria",
+      "offer-french-elizaveta",
+      "offer-home-plants-viktoria",
+      "offer-photography-elena",
+      "offer-project-management-konstantin",
+      "offer-meditation-sofia",
+      "offer-cooking-ekaterina",
+      "offer-spanish-darya",
+      "offer-interview-skills-alla"
+    ]
+  }
+]

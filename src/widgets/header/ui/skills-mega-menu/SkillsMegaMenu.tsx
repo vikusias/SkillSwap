@@ -26,11 +26,11 @@ export const SkillsMegaMenu = () => (
             <div className={styles.subcategoryList}>
               {category.subcategories.map((subcategory) => (
                 <button
-                  key={subcategory}
+                  key={subcategory.id}
                   type="button"
                   className={styles.subcategoryButton}
                 >
-                  {subcategory}
+                  {subcategory.title}
                 </button>
               ))}
             </div>
