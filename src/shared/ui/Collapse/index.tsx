@@ -19,31 +19,33 @@ export const Collapse: FC<TCollapseProps> = ({
   const toggleCollapse = () => setIsCollapseOpen(!isCollapseOpen);
 
   const disappearingVariant = variant === "disappearing";
-  const basicVariant = !disappearingVariant;
-  const isCollapseUnwraped =
-    basicVariant || (disappearingVariant && !isCollapseOpen);
 
-  return (
-    <div>
-      {isCollapseUnwraped && (
+  if (disappearingVariant)
+    return (
+      <div>
+        <div
+          className={clsx(styles.content, styles.disappearingVariantContent, {
+            [styles.contentOpened]: isCollapseOpen,
+          })}
+        >
+          <div
+            className={clsx(
+              styles.innerContent,
+              styles.innerContentDisappearingVariant,
+            )}
+          >
+            {children}
+          </div>
+        </div>
         <div className={styles.titleContainer} onClick={toggleCollapse}>
-          {!disappearingVariant && (
-            <Checkbox
-              checkboxType="remove"
-              label={title}
-              isChecked={isCollapseOpen}
-              onChange={(isCollapseOpen) => setIsCollapseOpen(!isCollapseOpen)}
-            />
-          )}
-          {disappearingVariant && (
-            <span
-              className={clsx(styles.titleText, {
-                [styles.disappearingVariantTextColor]: disappearingVariant,
-              })}
-            >
-              {title}
-            </span>
-          )}
+          <span
+            className={clsx(
+              styles.titleText,
+              styles.disappearingVariantTextColor,
+            )}
+          >
+            {title}
+          </span>
           {arrow && (
             <Icon
               name={isCollapseOpen ? "ChevronUp" : "ChevronDown"}
@@ -51,20 +53,28 @@ export const Collapse: FC<TCollapseProps> = ({
             />
           )}
         </div>
-      )}
+      </div>
+    );
+
+  return (
+    <div>
+      <div className={styles.titleContainer} onClick={toggleCollapse}>
+        <Checkbox
+          checkboxType="remove"
+          label={title}
+          isChecked={isCollapseOpen}
+          onChange={(isCollapseOpen) => setIsCollapseOpen(!isCollapseOpen)}
+        />
+        {arrow && (
+          <Icon name={isCollapseOpen ? "ChevronUp" : "ChevronDown"} size="m" />
+        )}
+      </div>
       <div
         className={clsx(styles.content, {
           [styles.contentOpened]: isCollapseOpen,
-          [styles.disappearingVariantContent]: disappearingVariant,
         })}
       >
-        <div
-          className={clsx(styles.innerContent, {
-            [styles.innerContentDisappearingVariant]: disappearingVariant,
-          })}
-        >
-          {children}
-        </div>
+        <div className={styles.innerContent}>{children}</div>
       </div>
     </div>
   );

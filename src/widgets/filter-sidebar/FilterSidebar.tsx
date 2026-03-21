@@ -1,10 +1,11 @@
 import { FiltersContainer, RadioGroupUI, Typography } from "@shared/ui";
 import { Checkbox } from "@shared/ui/Checkbox/Checkbox";
 import { Collapse } from "@shared/ui/Collapse";
-import { FC, useState } from "react";
+import { FC } from "react";
 
+import data from "./categories.json";
+import cities from "./city.json";
 import styles from "./FilterSidebar.module.css";
-import { getCities, getSkills } from "./mock";
 
 // Вспомогательные типы пока будут определены здесь
 type ModeFilter = "all" | "wantToLearn" | "canTeach";
@@ -40,7 +41,7 @@ const convertToPresenter = (mode: ModeFilter): ModeFilterPresenter => {
       return "Хочу научиться";
     case "canTeach":
       return "Могу научить";
-  };
+  }
 };
 
 const convertToModel = (mode: ModeFilterPresenter): ModeFilter => {
@@ -51,7 +52,7 @@ const convertToModel = (mode: ModeFilterPresenter): ModeFilter => {
       return "wantToLearn";
     case "Могу научить":
       return "canTeach";
-  };
+  }
 };
 
 export const FilterSidebar: FC<FilterSidebarProps> = ({
@@ -62,14 +63,6 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
   onSkillToggle,
   onReset,
 }) => {
-  // Пока данные не приходят из родительского компонента, используется для
-  // отрисовки фильтров
-  const [currentFilters, setCurrentFilters] = useState<Filters>(filters);
-
-  // Сейчас используются, так как данные не приходят из родительского компонента
-  const data = getSkills();
-  const cities = getCities();
-
   // Каждые обработчик управляет отображением фильтров и передает
   // соответствуюющий коллбэк из пропсов
   // Как только нужные фильтры будут приходить из родительского компонента, можно будет отредактировать
@@ -77,52 +70,14 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
     const mode = convertToModel(option);
 
     onModeChange(mode);
-    setCurrentFilters({ ...currentFilters, mode: mode });
   };
 
-  const toggleGender = (
-    option: "Мужской" | "Женский" | "Не имеет значения",
-  ) => {
+  const toggleGender = (option: "Мужской" | "Женский" | "Не имеет значения") =>
     onGenderChange(option === "Не имеет значения" ? null : option);
-    if (option === "Не имеет значения") {
-      setCurrentFilters({ ...currentFilters, gender: null });
-      return;
-    }
 
-    setCurrentFilters({ ...currentFilters, gender: option });
-  };
+  const skillsHandler = (checked: boolean, id: string) => onSkillToggle(id);
 
-  const skillsHandler = (checked: boolean, id: string) => {
-    onSkillToggle(id);
-    if (checked) {
-      setCurrentFilters({
-        ...currentFilters,
-        skillIds: [...currentFilters.skillIds, id],
-      });
-      return;
-    }
-
-    setCurrentFilters({
-      ...currentFilters,
-      skillIds: currentFilters.skillIds.filter((skillId) => skillId !== id),
-    });
-  };
-
-  const citiesHandler = (checked: boolean, name: string) => {
-    onCityChange(name);
-    if (checked) {
-      setCurrentFilters({
-        ...currentFilters,
-        city: [...currentFilters.city, name],
-      });
-      return;
-    }
-
-    setCurrentFilters({
-      ...currentFilters,
-      city: currentFilters.city.filter((city) => city !== name),
-    });
-  };
+  const citiesHandler = (checked: boolean, name: string) => onCityChange(name);
 
   // Эту функцию можно будет убрать в утилиты, потому что может быть полезна для работы
   // с ActiveFiltersBar
@@ -130,28 +85,28 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
     let i = 0;
     const activeFilters = [];
 
-    if (currentFilters.mode !== "all") {
+    if (filters.mode !== "all") {
       activeFilters.push({
         id: String(++i),
-        label: convertToPresenter(currentFilters.mode),
+        label: convertToPresenter(filters.mode),
         onRemove: () => {
           toggleMode("Все");
         },
       });
     }
 
-    if (currentFilters.gender) {
+    if (filters.gender) {
       activeFilters.push({
         id: String(++i),
-        label: currentFilters.gender,
+        label: filters.gender,
         onRemove: () => {
           toggleGender("Не имеет значения");
         },
       });
     }
 
-    if (currentFilters.city.length > 0) {
-      currentFilters.city.forEach((city) => {
+    if (filters.city.length > 0) {
+      filters.city.forEach((city) => {
         activeFilters.push({
           id: String(++i),
           label: city,
@@ -162,8 +117,8 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
       });
     }
 
-    if (currentFilters.skillIds.length > 0) {
-      currentFilters.skillIds.forEach((skillId) => {
+    if (filters.skillIds.length > 0) {
+      filters.skillIds.forEach((skillId) => {
         data?.forEach((item) => {
           item.subCategories.forEach((subItem) => {
             if (subItem.id === skillId) {
@@ -187,17 +142,14 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
     <FiltersContainer
       title="Фильтры"
       activeFilters={getActiveFilters()}
-      onReset={() => {
-        setCurrentFilters(filters);
-        onReset();
-      }}
+      onReset={() => onReset()}
     >
       <div className={styles.contentContainer}>
         <div className={styles.section}>
           <RadioGroupUI
             name="mode"
             options={["Все", "Хочу научиться", "Могу научить"]}
-            selected={convertToPresenter(currentFilters.mode)}
+            selected={convertToPresenter(filters.mode)}
             onChange={(option) => toggleMode(option as ModeFilterPresenter)}
           />
         </div>
@@ -212,7 +164,7 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
                 <Checkbox
                   key={subItem.id}
                   label={subItem.name}
-                  isChecked={currentFilters.skillIds.includes(subItem.id)}
+                  isChecked={filters.skillIds.includes(subItem.id)}
                   onChange={(checked: boolean) =>
                     skillsHandler(checked, subItem.id)
                   }
@@ -227,13 +179,9 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
             Пол автора
           </Typography>
           <RadioGroupUI
-            name="mode"
+            name="gender"
             options={["Мужской", "Женский", "Не имеет значения"]}
-            selected={
-              currentFilters.gender
-                ? currentFilters.gender
-                : "Не имеет значения"
-            }
+            selected={filters.gender ? filters.gender : "Не имеет значения"}
             onChange={(option) =>
               toggleGender(
                 option as "Мужской" | "Женский" | "Не имеет значения",
@@ -252,7 +200,7 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
                 <Checkbox
                   key={city.id}
                   label={city.name}
-                  isChecked={currentFilters.city?.includes(city.name)}
+                  isChecked={filters.city?.includes(city.name)}
                   onChange={(checked: boolean) =>
                     citiesHandler(checked, city.name)
                   }
@@ -267,10 +215,10 @@ export const FilterSidebar: FC<FilterSidebarProps> = ({
                   <Checkbox
                     key={city.id}
                     label={city.name}
-                    isChecked={currentFilters.city?.includes(city.name)}
-                    onChange={(checked: boolean) => {
-                      citiesHandler(checked, city.name);
-                    }}
+                    isChecked={filters.city?.includes(city.name)}
+                    onChange={(checked: boolean) =>
+                      citiesHandler(checked, city.name)
+                    }
                   />
                 ),
             )}
