@@ -72,7 +72,7 @@ const SearchInput = ({ value, onChange }: SearchInputProps) => (
     variant="search"
   />
 );
-
+// Основной компонент 
 const Header: React.FC<HeaderProps> = ({
   isAuth,
   user = defaultUser,
