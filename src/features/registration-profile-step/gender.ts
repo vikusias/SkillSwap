@@ -1,4 +1,4 @@
-import { Option } from './type';
+import { Option } from "./type";
 
 export const genderOptions: Option[] = [
   { label: "Не указан", value: "" },
