@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "composite": true,
     "baseUrl": ".",
     "paths": {
       "@app/*": ["src/app/*"],
@@ -11,7 +12,8 @@
       "@features/*": ["src/features/*"],
       "@entities": ["src/entities/index.ts"],
       "@entities/*": ["src/entities/*"],
-      "@shared/*": ["src/shared/*"]
+      "@shared/*": ["src/shared/*"],
+      "@/*": ["src/*"]
     },
 
     "target": "ES2022",
