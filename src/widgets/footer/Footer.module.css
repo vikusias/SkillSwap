@@ -1,0 +1,53 @@
+.footer {
+  width: 100%;
+  background-color: var(--color-neutral-bg-surface, #ffffff);
+  padding: 32px 36px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px 189px;
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  width: 100%;
+}
+
+.linksList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 40px;
+  list-style: none;
+  width: 100%;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.bottom {
+  margin-top: 32px;
+}
+
+.linksList li {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+}
+
+.linksList li:nth-child(1)::before,
+.linksList li:nth-child(4)::before {
+  content: "•";
+  margin-right: 10px;
+}

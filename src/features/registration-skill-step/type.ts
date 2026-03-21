@@ -1,0 +1,28 @@
+export type Option = {
+  label: string;
+  value: string;
+};
+
+export type SubcategoryOption = {
+  label: string;
+  value: string;
+  categoryId: string;
+};
+
+export type RegistrationSkillStepValue = {
+  skillName: string;
+  teachCategory: string;
+  teachSubcategory: string;
+  description: string;
+  files: File[];
+};
+
+export type RegistrationSkillStepProps = {
+  value: RegistrationSkillStepValue;
+  onChange: (patch: Partial<RegistrationSkillStepValue>) => void;
+  onBack: () => void;
+  onNext: () => void;
+  categoryOptions: Option[];
+  subcategoryOptions: Option[];
+  disabled?: boolean;
+};

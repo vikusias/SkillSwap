@@ -1,9 +1,6 @@
 .wrapper {
   width: 100%;
   position: relative;
-  border-radius: 12px !important;
-  border: 1px solid var(--color-neutral-text-secondary) !important;
-  background: var(--color-neutral-bg-surface) !important;
 
   /* общие сбросы для всех элементов внутри */
   & input,
@@ -17,21 +14,34 @@
 
 /* основное поле */
 .control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   min-height: 44px;
-  border: 1px solid var(--color-neutral-bg-disabled) !important;
+  border: 1px solid var(--color-neutral-text-secondary) !important;
   border-radius: 12px !important;
   background: var(--color-neutral-bg-surface) !important;
   cursor: pointer;
-  padding: 12px 20px;
+  padding: 0 20px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.control:focus-within {
+  border-color: var(--color-brand-green-dark);
+  box-shadow: 0 0 0 3px rgb(171 210 122 / 28%);
 }
 
 .valueContainer {
   display: flex;
   align-items: center;
+  flex: 1;
+  min-width: 0;
 }
 
 .input {
-  min-width: 80px;
+  min-width: 0;
   font-size: 16px;
   color: var(--color-neutral-text-primary);
   background: transparent;
@@ -44,10 +54,37 @@
   font-size: 16px;
   line-height: 1.4;
   color: var(--color-neutral-text-primary);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .placeholder {
   color: var(--color-neutral-text-secondary);
+}
+
+.indicatorsContainer,
+.clearIndicator,
+.dropdownIndicator {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.indicatorsContainer {
+  gap: 8px;
+}
+
+.clearIndicator {
+  color: var(--color-neutral-text-primary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.clearIndicator:hover {
+  color: var(--color-brand-green-dark);
 }
 
 /* выпадающее меню */
@@ -87,7 +124,6 @@
 .optionIcon {
   display: flex;
   align-items: center;
-  color: var(--color-neutral-text-primary);
   margin: 2px;
 }
 

@@ -5,6 +5,7 @@ import Select, {
   ValueContainerProps,
   OptionProps,
   DropdownIndicatorProps,
+  ClearIndicatorProps,
 } from "react-select";
 
 import styles from "./MultiSelect.module.css";
@@ -22,12 +23,23 @@ const DropdownIndicator = (
   </components.DropdownIndicator>
 );
 
+const ClearIndicator = (props: ClearIndicatorProps<OptionType, boolean>) => (
+  <components.ClearIndicator {...props}>
+    <Icon name="Cross" size="s" />
+  </components.ClearIndicator>
+);
+
 // Опция с иконкой для множественного выбора
 const MultiOption = (props: OptionProps<OptionType, boolean>) => (
   <components.Option {...props} className={styles.option}>
     <Icon
-      name={props.isSelected ? "CheckboxRemove" : "CheckboxEmpty"}
+      name={props.isSelected ? "CheckboxDone" : "CheckboxEmpty"}
       size="s"
+      color={
+        props.isSelected
+          ? "var(--color-brand-green-dark)"
+          : "var(--color-neutral-text-secondary)"
+      }
       className={styles.optionIcon}
     />
     <span className={styles.optionLabel}>{props.data.label}</span>
@@ -72,13 +84,13 @@ const ValueContainer = ({
 // Основной компонент
 export const MultiSelect = ({
   isMulti = false,
+  isClearable = false,
   options,
   ...props
 }: MultiSelectProps) => {
-  // Для одиночного выбора не передаём кастомные компоненты
   const componentsMap = {
     DropdownIndicator,
-    ClearIndicator: () => null,
+    ...(isClearable && { ClearIndicator }),
     IndicatorSeparator: () => null,
     ...(isMulti && { ValueContainer, Option: MultiOption }),
   };
@@ -88,9 +100,11 @@ export const MultiSelect = ({
       <Select<OptionType, boolean>
         {...props}
         isMulti={isMulti}
+        isClearable={isClearable}
         options={options}
         hideSelectedOptions={false}
         closeMenuOnSelect={!isMulti}
+        noOptionsMessage={() => "Ничего не найдено"}
         components={componentsMap}
         classNames={{
           control: () => styles.control,
@@ -100,18 +114,57 @@ export const MultiSelect = ({
           option: () => styles.option,
           // контейнер выбранных значений
           valueContainer: () => styles.valueContainer,
-
+          singleValue: () => styles.singleValue,
           placeholder: () => styles.placeholder,
-
+          indicatorsContainer: () => styles.indicatorsContainer,
+          clearIndicator: () => styles.clearIndicator,
+          dropdownIndicator: () => styles.dropdownIndicator,
           input: () => styles.input,
         }}
-        // Обнуление инлайновых стилей библиотеки react-select
         styles={{
+          control: (base, state) => ({
+            ...base,
+            flexWrap: "nowrap",
+            borderColor: state.isFocused
+              ? "var(--color-brand-green-dark)"
+              : "var(--color-neutral-text-secondary)",
+            boxShadow: state.isFocused
+              ? "0 0 0 3px rgb(171 210 122 / 28%)"
+              : "none",
+            "&:hover": {
+              borderColor: state.isFocused
+                ? "var(--color-brand-green-dark)"
+                : "var(--color-neutral-text-secondary)",
+            },
+          }),
           menuList: () => ({ padding: "8px 0" }),
-          valueContainer: () => ({}),
+          menu: (base) => ({
+            ...base,
+            boxShadow: "none",
+          }),
+          valueContainer: (base) => ({
+            ...base,
+            minWidth: 0,
+            padding: "12px 0",
+          }),
+          singleValue: (base) => ({
+            ...base,
+            margin: 0,
+          }),
+          placeholder: (base) => ({
+            ...base,
+            margin: 0,
+          }),
           option: () => ({}),
-          menu: () => ({}),
-          input: () => ({}),
+          input: (base) => ({
+            ...base,
+            margin: 0,
+            padding: 0,
+          }),
+          indicatorsContainer: (base) => ({
+            ...base,
+            flexShrink: 0,
+          }),
           dropdownIndicator: (base) => ({
             ...base,
             padding: "0",
