@@ -7,9 +7,6 @@ export const useRegistrationProgress = ({
 }: RegistrationProgressProps) => {
   // не рендерим если шагов нет
   if (totalSteps <= 0) {
-    if (import.meta.env.DEV) {
-      console.warn("RegistrationProgress: totalSteps должен быть > 0");
-    }
     return null;
   }
 
@@ -18,16 +15,10 @@ export const useRegistrationProgress = ({
 
   if (currentStep < 1) {
     safeCurrent = 1;
-    if (import.meta.env.DEV) {
-      console.warn("RegistrationProgress: currentStep < 1");
-    }
   }
 
   if (currentStep > totalSteps) {
     safeCurrent = totalSteps;
-    if (import.meta.env.DEV) {
-      console.warn("RegistrationProgress: currentStep > totalSteps");
-    }
   }
 
   // текст

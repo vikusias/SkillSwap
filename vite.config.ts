@@ -5,6 +5,29 @@ import path from "path";
 
 export default defineConfig({
   plugins: [react(), svgr()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) {
+            return;
+          }
+
+          if (
+            id.includes("/react-select/") ||
+            id.includes("/react-datepicker/") ||
+            id.includes("/date-fns/")
+          ) {
+            return "form-vendor";
+          }
+
+          if (id.includes("/swiper/")) {
+            return "swiper-vendor";
+          }
+        },
+      },
+    },
+  },
 
   resolve: {
     alias: {

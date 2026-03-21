@@ -22,9 +22,7 @@ export type RegistrationProfileStepValue = {
 
 export type RegistrationProfileStepProps = {
   value: RegistrationProfileStepValue;
-  onChange: (
-    patch: Partial<RegistrationProfileStepValue>,
-  ) => void;
+  onChange: (patch: Partial<RegistrationProfileStepValue>) => void;
   onBack: () => void;
   onNext: () => void;
   genderOptions: Option[];

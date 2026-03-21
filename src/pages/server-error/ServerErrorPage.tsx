@@ -11,7 +11,6 @@ export const ServerErrorPage = () => {
       title="На сервере произошла ошибка"
       description="Попробуйте позже или вернитесь на главную страницу"
       onHomeClick={() => navigate("/")}
-      onReportClick={() => console.log("report error")}
     />
   );
 };
