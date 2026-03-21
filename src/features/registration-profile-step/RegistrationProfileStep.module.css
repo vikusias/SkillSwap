@@ -1,22 +1,16 @@
 .form {
   width: 100%;
-  max-width: 556px;
-  margin: 0 auto;
-  
   display: flex;
   flex-direction: column;
   gap: 32px;
-
-  background-color: var(--color-neutral-bg-surface);
-  padding: 40px;
-  border-radius: 16px;
-  overflow: visible;
+  min-height: 100%;
 }
 
 .fields {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  flex: 1;
 }
 
 .field {
@@ -107,6 +101,7 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
+  margin-top: auto;
 }
 
 .actions button {
@@ -135,4 +130,14 @@
   transform: translateY(-50%);
 
   pointer-events: none; /* 👈 чтобы не ломать клик */
+}
+
+@media (width <= 767px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
 }
