@@ -1,4 +1,4 @@
-import { Button, IconButton, ImageGallery, Typography } from "@shared/ui";
+import { Button, Icon, IconButton, ImageGallery, Typography } from "@shared/ui";
 import type { ImageGalleryImage } from "@shared/ui";
 import clsx from "clsx";
 import styles from "./SkillDetailsCard.module.css";
@@ -45,109 +45,106 @@ export const SkillDetailsCard = ({
 
   return (
     <article className={clsx(styles.root, className)}>
-      <div className={styles.content}>
-        {isReview && (
-          <div className={styles.reviewHeader}>
-            <Typography as="h2" variant="h2">
-              {reviewTitle}
-            </Typography>
-            <Typography as="p" variant="body1" color="secondary">
-              {reviewSubtitle}
-            </Typography>
-          </div>
-        )}
-
-        <div className={styles.mainInfo}>
-          <div className={styles.header}>
-            <div>
-              <Typography as="h1" variant="h1" className={styles.title}>
-                {title}
-              </Typography>
-              {categoryText && (
-                <Typography
-                  as="p"
-                  variant="body1"
-                  color="secondary"
-                  className={styles.category}
-                >
-                  {categoryText}
-                </Typography>
-              )}
-            </div>
-
-            {!isReview && (
-              <div className={styles.actions}>
-                <IconButton
-                  icon="Like"
-                  activeIcon="LikeActive"
-                  isActive={isLiked}
-                  size="l"
-                  withBg
-                  onClick={onLikeToggle}
-                  aria-label="Нравится"
-                />
-                <IconButton
-                  icon="Share"
-                  size="l"
-                  withBg
-                  onClick={onShareClick}
-                  aria-label="Поделиться"
-                />
-                <IconButton
-                  icon="MoreSquare"
-                  size="l"
-                  withBg
-                  onClick={onMoreClick}
-                  aria-label="Ещё"
-                />
-              </div>
-            )}
-          </div>
-
-          <Typography as="p" variant="body1" className={styles.description}>
-            {description}
+      {isReview && (
+        <div className={styles.topBar}>
+          <Typography as="h2" variant="h2">
+            {reviewTitle}
+          </Typography>
+          <Typography as="p" variant="body1" color="secondary">
+            {reviewSubtitle}
           </Typography>
         </div>
+      )}
 
-        <div className={styles.buttons}>
-          {isReview ? (
-            <>
-              <Button
-                variant="secondary"
-                size="large"
-                onClick={onEditClick}
-                className={styles.button}
+      <div className={styles.body}>
+        <div className={styles.content}>
+          <div className={styles.mainInfo}>
+            <Typography as="h1" variant="h1" className={styles.title}>
+              {title}
+            </Typography>
+            {categoryText && (
+              <Typography
+                as="p"
+                variant="caption"
+                color="secondary"
+                className={styles.category}
               >
-                Редактировать
-              </Button>
+                {categoryText}
+              </Typography>
+            )}
+            <Typography as="p" variant="body1" className={styles.description}>
+              {description}
+            </Typography>
+          </div>
+
+          <div className={styles.buttons}>
+            {isReview ? (
+              <>
+                <Button
+                  variant="secondary"
+                  size="large"
+                  onClick={onEditClick}
+                  className={styles.button}
+                  rightIcon={<Icon name="Edit" size="m" />}
+                >
+                  Редактировать
+                </Button>
+                <Button
+                  variant="primary"
+                  size="large"
+                  onClick={onConfirmClick}
+                  className={styles.button}
+                >
+                  Готово
+                </Button>
+              </>
+            ) : (
               <Button
                 variant="primary"
-                size="large"
-                onClick={onConfirmClick}
-                className={styles.button}
+                size="full"
+                onClick={onExchangeClick}
+                className={styles.exchangeButton}
+                leftIcon={<Icon name="Clock" size="m" />}
               >
-                Готово
+                Обмен предложен
               </Button>
-            </>
-          ) : (
-            <Button
-              variant="primary"
-              size="large"
-              onClick={onExchangeClick}
-              className={styles.button}
-            >
-              Предложить обмен
-            </Button>
-          )}
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className={styles.gallery}>
-        <ImageGallery
-          images={images}
-          showNavigation={images.length > 1}
-          thumbsPerView={3}
-        />
+        <div className={styles.galleryColumn}>
+          {!isReview && (
+            <div className={styles.actions}>
+              <IconButton
+                icon="Like"
+                activeIcon="LikeActive"
+                isActive={isLiked}
+                size="m"
+                onClick={onLikeToggle}
+                aria-label="Нравится"
+              />
+              <IconButton
+                icon="Share"
+                size="m"
+                onClick={onShareClick}
+                aria-label="Поделиться"
+              />
+              <IconButton
+                icon="MoreSquare"
+                size="m"
+                onClick={onMoreClick}
+                aria-label="Ещё"
+              />
+            </div>
+          )}
+          <div className={styles.gallery}>
+            <ImageGallery
+              images={images}
+              showNavigation={images.length > 1}
+              thumbsPerView={3}
+            />
+          </div>
+        </div>
       </div>
     </article>
   );

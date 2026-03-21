@@ -1,11 +1,25 @@
 .root {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 52px;
   background-color: var(--color-neutral-bg-surface);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgb(37 48 23 / 8%);
+}
+
+.topBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e4e8df;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
 }
 
 .content {
@@ -13,60 +27,56 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-}
-
-.reviewHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--color-neutral-border-subtle, #e4e8df);
+  min-height: 100%;
 }
 
 .mainInfo {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
+  gap: 20px;
 }
 
 .title {
-  margin-bottom: 8px;
+  margin: 0;
 }
 
 .category {
-  word-break: break-word;
-}
-
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-shrink: 0;
+  color: var(--color-neutral-text-secondary);
 }
 
 .description {
   white-space: pre-wrap;
   word-break: break-word;
-  line-height: 1.5;
+  line-height: 24px;
+  margin: 0;
 }
 
 .buttons {
   display: flex;
-  gap: 16px;
-  justify-content: flex-end;
-  margin-top: 8px;
+  gap: 12px;
+  margin-top: auto;
 }
 
 .button {
   min-width: 140px;
 }
 
+.exchangeButton {
+  width: 100%;
+}
+
+.galleryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 .gallery {
-  min-width: 0;
+  width: 100%;
 }
