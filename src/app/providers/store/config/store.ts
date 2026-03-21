@@ -4,7 +4,6 @@ import { userReducer } from "@/entities/user";
 
 const rootReducer = combineReducers({
   user: userReducer,
-  // Сюда потом добавишь
 });
 
 export const store = configureStore({

@@ -12,7 +12,7 @@ export interface User {
   email: string;
   firstName: string;
   avatar: string;
-  cityId: string;
+  city: string;
   age: number;
   likes: number;
   learningSkills: Array<{
