@@ -1,60 +1,50 @@
-import userCircleIcon from "@shared/assets/icons/user-circle.svg";
-import { Button, Icon, IconButton, Logo, Typography } from "@shared/ui";
+import {
+  Button,
+  Icon,
+  IconButton,
+  Logo,
+  Typography,
+  type IconName,
+} from "@shared/ui";
 import { Avatar } from "@shared/ui/Avatar";
 import { Input } from "@shared/ui/Input/Input";
 import {
   NotificationItem,
   NotificationWidget,
 } from "@widgets/notification-widget/NotificationWidget";
+import clsx from "clsx";
 import React, { useEffect, useRef, useState } from "react";
 
 import styles from "./Header.module.css";
 
-type HeaderUser = {
-  name: string;
-  avatar: string;
-};
+export interface HeaderUser {
+  name?: string;
+  avatar?: string;
+}
+
+export interface HeaderNavItem {
+  label: string;
+  href: string;
+  iconName?: IconName;
+}
 
 export interface HeaderProps {
   isAuth?: boolean;
   user?: HeaderUser;
+  navigationItems?: HeaderNavItem[];
   notifications?: NotificationItem[];
   searchValue?: string;
+  className?: string;
   onSearchChange?: (value: string) => void;
   onLoginClick?: () => void;
   onRegisterClick?: () => void;
+  onThemeToggle?: () => void;
+  onFavoritesClick?: () => void;
+  onReadAllNotifications?: () => void;
+  onClearViewedNotifications?: () => void;
+  onNotificationRead?: (id: string) => void;
+  onNotificationNavigate?: (item: NotificationItem) => void;
 }
-
-const defaultUser: HeaderUser = {
-  name: "Alex Green",
-  avatar: userCircleIcon,
-};
-
-const defaultNotifications: NotificationItem[] = [
-  {
-    id: "1",
-    type: "OFFER_TO_ME",
-    senderName: "Иван",
-    createdAt: new Date(),
-    isRead: false,
-    offerText: "Специальное предложение",
-  },
-  {
-    id: "2",
-    type: "ACCEPT_MY_OFFER",
-    senderName: "Елена",
-    createdAt: new Date(),
-    isRead: true,
-  },
-  {
-    id: "3",
-    type: "OFFER_TO_ME",
-    senderName: "Иван",
-    createdAt: new Date(),
-    isRead: false,
-    offerText: "Специальное предложение",
-  },
-];
 
 interface SearchInputProps {
   value: string;
@@ -72,31 +62,31 @@ const SearchInput = ({ value, onChange }: SearchInputProps) => (
     variant="search"
   />
 );
-// Основной компонент 
-const Header: React.FC<HeaderProps> = ({
-  isAuth,
-  user = defaultUser,
-  notifications = defaultNotifications,
+export const Header: React.FC<HeaderProps> = ({
+  isAuth = false,
+  user,
+  navigationItems = [],
+  notifications = [],
   searchValue,
+  className,
   onSearchChange,
   onLoginClick,
   onRegisterClick,
+  onThemeToggle,
+  onFavoritesClick,
+  onReadAllNotifications,
+  onClearViewedNotifications,
+  onNotificationRead,
+  onNotificationNavigate,
 }) => {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [internalSearchValue, setInternalSearchValue] = useState(
     searchValue ?? "",
   );
-  const [notificationItems, setNotificationItems] =
-    useState<NotificationItem[]>(notifications);
   const notificationRef = useRef<HTMLDivElement | null>(null);
-
-  const resolvedIsAuth = isAuth ?? false;
   const resolvedSearchValue = searchValue ?? internalSearchValue;
-  const hasUnreadNotifications = notificationItems.some((item) => !item.isRead);
-
-  useEffect(() => {
-    setNotificationItems(notifications);
-  }, [notifications]);
+  const hasUnreadNotifications = notifications.some((item) => !item.isRead);
+  const hasProfile = Boolean(user?.name || user?.avatar);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -123,60 +113,47 @@ const Header: React.FC<HeaderProps> = ({
     onSearchChange?.(nextValue);
   };
 
-  const handleReadAll = () => {
-    setNotificationItems((prevItems) =>
-      prevItems.map((item) => ({ ...item, isRead: true })),
-    );
-  };
+  const handleNotificationNavigate = (item: NotificationItem) => {
+    if (onNotificationNavigate) {
+      onNotificationNavigate(item);
+    } else if (item.href && typeof window !== "undefined") {
+      window.open(item.href, "_self");
+    }
 
-  const handleClearViewed = () => {
-    setNotificationItems((prevItems) =>
-      prevItems.filter((item) => !item.isRead),
-    );
-  };
-
-  const handleMarkAsRead = (id: string) => {
-    setNotificationItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === id ? { ...item, isRead: true } : item,
-      ),
-    );
-  };
-
-  const handleNotificationNavigate = () => {
     setNotificationsOpen(false);
   };
 
   return (
-    <header className={styles.header}>
-      <Logo withText />
+    <header className={clsx(styles.header, className)}>
+      <div className={styles.logo}>
+        <Logo withText />
+      </div>
 
-      <nav className={styles.navGroup}>
-        <a
-          href="#"
-          className={styles.link}
-          onClick={(event) => event.preventDefault()}
-        >
-          О проекте
-        </a>
-
-        <a
-          href="#"
-          className={styles.link}
-          onClick={(event) => event.preventDefault()}
-        >
-          <span>Все навыки</span>
-          <Icon name="ChevronDown" size={16} />
-        </a>
+      <nav className={styles.navGroup} aria-label="Основная навигация">
+        {navigationItems.map((item) => (
+          <a
+            key={`${item.label}-${item.href}`}
+            href={item.href}
+            className={styles.link}
+          >
+            <span>{item.label}</span>
+            {item.iconName && <Icon name={item.iconName} size={16} />}
+          </a>
+        ))}
       </nav>
 
       <SearchInput value={resolvedSearchValue} onChange={handleSearchChange} />
 
       <div className={styles.actionsGroup}>
-        {resolvedIsAuth ? (
+        {isAuth ? (
           <div className={styles.authActionsGroup}>
             <div className={styles.iconActions}>
-              <IconButton aria-label="смена темы" icon="Moon" size="m" />
+              <IconButton
+                aria-label="смена темы"
+                icon="Moon"
+                size="m"
+                onClick={onThemeToggle}
+              />
 
               <div className={styles.notificationWrapper} ref={notificationRef}>
                 <IconButton
@@ -189,29 +166,49 @@ const Header: React.FC<HeaderProps> = ({
                 {notificationsOpen && (
                   <div className={styles.notificationDropdown}>
                     <NotificationWidget
-                      notifications={notificationItems}
-                      onReadAll={handleReadAll}
-                      onClearViewed={handleClearViewed}
-                      onMarkAsRead={handleMarkAsRead}
+                      notifications={notifications}
+                      onReadAll={onReadAllNotifications}
+                      onClearViewed={onClearViewedNotifications}
+                      onMarkAsRead={onNotificationRead}
                       onNavigate={handleNotificationNavigate}
                     />
                   </div>
                 )}
               </div>
 
-              <IconButton aria-label="лайки" icon="Like" />
+              <IconButton
+                aria-label="лайки"
+                icon="Like"
+                onClick={onFavoritesClick}
+              />
             </div>
 
-            <div className={styles.profileGroup}>
-              <Typography as="span" variant="body1">
-                {user.name}
-              </Typography>
-              <Avatar src={user.avatar} alt={user.name} />
-            </div>
+            {hasProfile && (
+              <div className={styles.profileGroup}>
+                {user?.name && (
+                  <Typography
+                    as="span"
+                    variant="body1"
+                    className={styles.profileName}
+                  >
+                    {user.name}
+                  </Typography>
+                )}
+                <Avatar
+                  src={user?.avatar}
+                  alt={user?.name ?? "Профиль пользователя"}
+                />
+              </div>
+            )}
           </div>
         ) : (
           <>
-            <IconButton aria-label="смена темы" icon="Moon" size="m" />
+            <IconButton
+              aria-label="смена темы"
+              icon="Moon"
+              size="m"
+              onClick={onThemeToggle}
+            />
 
             <div className={styles.guestButtons}>
               <Button variant="secondary" onClick={onLoginClick}>

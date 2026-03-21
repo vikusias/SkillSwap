@@ -1,4 +1,4 @@
-import { Option } from './type';
+import { Option } from "./type";
 
 export const cityOptions: Option[] = [
   { label: "Москва", value: "moscow" },

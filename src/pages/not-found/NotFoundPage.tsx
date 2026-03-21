@@ -11,7 +11,6 @@ export const NotFoundPage = () => {
       title="Страница не найдена"
       description="К сожалению, эта страница недоступна. Вернитесь на главную страницу или попробуйте позже"
       onHomeClick={() => navigate("/")}
-      onReportClick={() => console.log("report error")}
     />
   );
 };

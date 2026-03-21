@@ -1,4 +1,4 @@
-import { Option } from './type';
+import { Option } from "./type";
 
 export const categoryOptions: Option[] = [
   { label: "Бизнес и карьера", value: "business" },
