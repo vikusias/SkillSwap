@@ -1,16 +1,16 @@
 .form {
-  min-width: 436px;
   display: flex;
   flex-direction: column;
   gap: 32px;
-  background-color: var(--color-neutral-bg-surface);
-  padding: 50px 60px;
+  width: 100%;
+  min-height: 100%;
 }
 
 .fields {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  flex: 1;
 }
 
 .field {
@@ -110,8 +110,15 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
+  margin-top: auto;
 }
 
 .actions button {
   flex: 1;
+}
+
+@media (width <= 767px) {
+  .actions {
+    flex-direction: column-reverse;
+  }
 }

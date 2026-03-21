@@ -1,7 +1,7 @@
+import { skillCategories } from "@shared/mocks/skillCategories";
 import { Icon } from "@shared/ui";
 import clsx from "clsx";
 
-import { skillCategories } from "./skillCategories";
 import styles from "./SkillsMegaMenu.module.css";
 
 export const SkillsMegaMenu = () => (
