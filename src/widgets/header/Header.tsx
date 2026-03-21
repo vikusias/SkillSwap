@@ -16,6 +16,7 @@ import clsx from "clsx";
 import React, { useEffect, useRef, useState } from "react";
 
 import styles from "./Header.module.css";
+import { SkillsMegaMenu } from "./ui/skills-mega-menu";
 
 export interface HeaderUser {
   name?: string;
@@ -79,10 +80,12 @@ export const Header: React.FC<HeaderProps> = ({
   onNotificationRead,
   onNotificationNavigate,
 }) => {
+  const [isSkillsMenuOpen, setIsSkillsMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [internalSearchValue, setInternalSearchValue] = useState(
     searchValue ?? "",
   );
+  const skillsMenuRef = useRef<HTMLDivElement | null>(null);
   const notificationRef = useRef<HTMLDivElement | null>(null);
   const resolvedSearchValue = searchValue ?? internalSearchValue;
   const hasUnreadNotifications = notifications.some((item) => !item.isRead);
@@ -90,6 +93,14 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      if (
+        isSkillsMenuOpen &&
+        skillsMenuRef.current &&
+        !skillsMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsSkillsMenuOpen(false);
+      }
+
       if (
         notificationsOpen &&
         notificationRef.current &&
@@ -99,9 +110,21 @@ export const Header: React.FC<HeaderProps> = ({
       }
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSkillsMenuOpen(false);
+        setNotificationsOpen(false);
+      }
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [notificationsOpen]);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isSkillsMenuOpen, notificationsOpen]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = event.target.value;
@@ -140,6 +163,31 @@ export const Header: React.FC<HeaderProps> = ({
             {item.iconName && <Icon name={item.iconName} size={16} />}
           </a>
         ))}
+
+        <div ref={skillsMenuRef}>
+          <button
+            type="button"
+            className={clsx(
+              styles.link,
+              isSkillsMenuOpen && styles.skillsMenuTriggerOpen,
+            )}
+            aria-expanded={isSkillsMenuOpen}
+            aria-controls="skills-mega-menu"
+            onClick={() => setIsSkillsMenuOpen((prevState) => !prevState)}
+          >
+            <span>Все навыки</span>
+            <Icon
+              name={isSkillsMenuOpen ? "ChevronUp" : "ChevronDown"}
+              size={16}
+            />
+          </button>
+
+          {isSkillsMenuOpen && (
+            <div className={styles.skillsMenuPopover} id="skills-mega-menu">
+              <SkillsMegaMenu />
+            </div>
+          )}
+        </div>
       </nav>
 
       <SearchInput value={resolvedSearchValue} onChange={handleSearchChange} />
