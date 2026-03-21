@@ -1,0 +1,5 @@
+[
+  { "id": "unspecified", "title": "Не указан", "value": "" },
+  { "id": "male", "title": "Мужской", "value": "male" },
+  { "id": "female", "title": "Женский", "value": "female" }
+]

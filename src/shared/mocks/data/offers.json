@@ -1,0 +1,228 @@
+[
+  {
+    "id": "offer-drums-ivan",
+    "authorId": "ivan",
+    "title": "Игра на барабанах",
+    "categoryId": "creativity",
+    "subcategoryId": "music-sound",
+    "description": "Привет! Я играю на барабанах уже больше 10 лет: от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники, ритмике и тому, как уверенно разбирать любимые партии без страха ошибиться.",
+    "gallery": [
+      "/skills-photo/creative-0.jpg",
+      "/skills-photo/creative-1.jpg",
+      "/skills-photo/creative-2.jpg",
+      "/skills-photo/creative-3.jpg"
+    ],
+    "likesCount": 18,
+    "isLiked": false
+  },
+  {
+    "id": "offer-english-anna",
+    "authorId": "anna",
+    "title": "Английский язык",
+    "categoryId": "languages",
+    "subcategoryId": "english",
+    "description": "Помогу снять языковой барьер, подтянуть разговорный английский и начать использовать его в работе и поездках. Фокусируюсь на живой речи, понятных объяснениях и регулярной практике.",
+    "gallery": [
+      "/skills-photo/languages-0.jpg",
+      "/skills-photo/languages-1.jpg",
+      "/skills-photo/languages-2.jpg"
+    ],
+    "likesCount": 12,
+    "isLiked": true
+  },
+  {
+    "id": "offer-business-plan-maksim",
+    "authorId": "maksim",
+    "title": "Бизнес-план",
+    "categoryId": "business",
+    "subcategoryId": "entrepreneurship",
+    "description": "Разберём структуру бизнес-плана, финансовую модель и основные блоки презентации идеи. Подойдёт тем, кто хочет упаковать проект в понятный и реалистичный документ.",
+    "gallery": [
+      "/skills-photo/business-0.jpg",
+      "/skills-photo/business-1.jpg",
+      "/skills-photo/business-2.jpg"
+    ],
+    "likesCount": 9,
+    "isLiked": false
+  },
+  {
+    "id": "offer-yoga-ilona",
+    "authorId": "ilona",
+    "title": "Йога и медитация",
+    "categoryId": "health",
+    "subcategoryId": "yoga-meditation",
+    "description": "Покажу, как выстроить спокойную домашнюю практику: мягкая разминка, базовые асаны и короткие медитации для восстановления ресурса.",
+    "gallery": [
+      "/skills-photo/lifestyle-0.jpg",
+      "/skills-photo/lifestyle-1.jpg",
+      "/skills-photo/lifestyle-2.jpg"
+    ],
+    "likesCount": 15,
+    "isLiked": false
+  },
+  {
+    "id": "offer-time-management-mikhail",
+    "authorId": "mikhail",
+    "title": "Тайм-менеджмент",
+    "categoryId": "business",
+    "subcategoryId": "time-management",
+    "description": "Помогу навести порядок в задачах, выстроить личную систему планирования и перестать теряться в приоритетах. Практика без сложных теорий и перегруза.",
+    "gallery": [
+      "/skills-photo/business-3.jpg",
+      "/skills-photo/business-4.jpg",
+      "/skills-photo/business-5.jpg"
+    ],
+    "likesCount": 21,
+    "isLiked": false
+  },
+  {
+    "id": "offer-healthy-habits-maria",
+    "authorId": "maria",
+    "title": "Питание и ЗОЖ",
+    "categoryId": "health",
+    "subcategoryId": "nutrition-healthy-lifestyle",
+    "description": "Поделюсь простыми привычками, которые помогают поддерживать энергию без жёстких ограничений. Разберём питание, режим и рабочие маленькие шаги.",
+    "gallery": [
+      "/skills-photo/lifestyle-3.jpg",
+      "/skills-photo/lifestyle-4.jpg",
+      "/skills-photo/lifestyle-5.jpg"
+    ],
+    "likesCount": 14,
+    "isLiked": true
+  },
+  {
+    "id": "offer-illustration-viktoria",
+    "authorId": "viktoria-kemerovo",
+    "title": "Рисование и иллюстрация",
+    "categoryId": "creativity",
+    "subcategoryId": "drawing-illustration",
+    "description": "Покажу, как собирать выразительные цифровые и ручные скетчи, работать с формой, цветом и композицией без академического занудства.",
+    "gallery": [
+      "/skills-photo/creative-4.jpg",
+      "/skills-photo/creative-5.jpg",
+      "/skills-photo/creative-6.jpg"
+    ],
+    "likesCount": 11,
+    "isLiked": false
+  },
+  {
+    "id": "offer-french-elizaveta",
+    "authorId": "elizaveta",
+    "title": "Французский язык",
+    "categoryId": "languages",
+    "subcategoryId": "french",
+    "description": "Помогу начать говорить по-французски с нуля или вернуть практику после долгого перерыва. Будем много слушать, повторять и сразу применять фразы.",
+    "gallery": [
+      "/skills-photo/languages-3.jpg",
+      "/skills-photo/languages-4.jpg",
+      "/skills-photo/languages-5.jpg"
+    ],
+    "likesCount": 8,
+    "isLiked": false
+  },
+  {
+    "id": "offer-home-plants-viktoria",
+    "authorId": "viktoria-sochi",
+    "title": "Домашние растения",
+    "categoryId": "home",
+    "subcategoryId": "houseplants",
+    "description": "Расскажу, как выбрать неприхотливые растения, выстроить уход и не загубить зелёный уголок в квартире уже через неделю.",
+    "gallery": [
+      "/skills-photo/home-0.jpg",
+      "/skills-photo/home-1.jpg",
+      "/skills-photo/home-2.jpg"
+    ],
+    "likesCount": 13,
+    "isLiked": false
+  },
+  {
+    "id": "offer-photography-elena",
+    "authorId": "elena",
+    "title": "Фотография",
+    "categoryId": "creativity",
+    "subcategoryId": "photography",
+    "description": "Помогу понять композицию, свет и работу с моделью. Разберём, как получать выразительные кадры и не теряться в настройках камеры.",
+    "gallery": [
+      "/skills-photo/creative-7.jpg",
+      "/skills-photo/creative-3.jpg",
+      "/skills-photo/creative-1.jpg"
+    ],
+    "likesCount": 17,
+    "isLiked": false
+  },
+  {
+    "id": "offer-project-management-konstantin",
+    "authorId": "konstantin",
+    "title": "Проектное управление",
+    "categoryId": "business",
+    "subcategoryId": "project-management",
+    "description": "Покажу, как вести проект без хаоса: от целей и ролей до контроля сроков и приоритизации задач. Подойдёт для маленьких команд и личных проектов.",
+    "gallery": [
+      "/skills-photo/business-6.jpg",
+      "/skills-photo/business-7.jpg",
+      "/skills-photo/business-8.jpg"
+    ],
+    "likesCount": 10,
+    "isLiked": false
+  },
+  {
+    "id": "offer-meditation-sofia",
+    "authorId": "sofia",
+    "title": "Осознанность",
+    "categoryId": "health",
+    "subcategoryId": "mindfulness",
+    "description": "Поделюсь практиками, которые помогают замедлиться, выровнять внимание и не выгорать от постоянного шума вокруг.",
+    "gallery": [
+      "/skills-photo/lifestyle-6.jpg",
+      "/skills-photo/lifestyle-7.jpg",
+      "/skills-photo/lifestyle-2.jpg"
+    ],
+    "likesCount": 16,
+    "isLiked": false
+  },
+  {
+    "id": "offer-cooking-ekaterina",
+    "authorId": "ekaterina",
+    "title": "Приготовление еды",
+    "categoryId": "home",
+    "subcategoryId": "cooking",
+    "description": "Научу быстро собирать вкусные и понятные блюда на каждый день: от планирования покупок до базовых техник и красивой подачи.",
+    "gallery": [
+      "/skills-photo/home-3.jpg",
+      "/skills-photo/home-1.jpg",
+      "/skills-photo/home-0.jpg"
+    ],
+    "likesCount": 7,
+    "isLiked": false
+  },
+  {
+    "id": "offer-spanish-darya",
+    "authorId": "darya",
+    "title": "Испанский язык",
+    "categoryId": "languages",
+    "subcategoryId": "spanish",
+    "description": "Помогу начать слышать и использовать испанский в реальных ситуациях: знакомство, поездки, бытовое общение и первые короткие диалоги.",
+    "gallery": [
+      "/skills-photo/languages-2.jpg",
+      "/skills-photo/languages-1.jpg",
+      "/skills-photo/languages-0.jpg"
+    ],
+    "likesCount": 6,
+    "isLiked": false
+  },
+  {
+    "id": "offer-interview-skills-alla",
+    "authorId": "alla",
+    "title": "Резюме и собеседование",
+    "categoryId": "business",
+    "subcategoryId": "resume-interview",
+    "description": "Разберём, как упаковать опыт в сильное резюме, подготовиться к интервью и звучать увереннее, не уходя в шаблонные ответы.",
+    "gallery": [
+      "/skills-photo/business-2.jpg",
+      "/skills-photo/business-5.jpg",
+      "/skills-photo/business-1.jpg"
+    ],
+    "likesCount": 19,
+    "isLiked": true
+  }
+]

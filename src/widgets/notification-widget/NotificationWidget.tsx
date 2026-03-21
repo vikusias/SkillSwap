@@ -1,3 +1,4 @@
+import { demoNotifications } from "@shared/mocks";
 import { Button, Icon } from "@shared/ui";
 import clsx from "clsx";
 
@@ -16,7 +17,7 @@ export interface NotificationItem {
 }
 
 export interface NotificationWidgetProps {
-  notifications: NotificationItem[];
+  notifications?: NotificationItem[];
   className?: string;
   onReadAll?: () => void;
   onClearViewed?: () => void;
@@ -76,7 +77,7 @@ const formatDate = (rawDate: NotificationItem["createdAt"]): string => {
 };
 
 export const NotificationWidget = ({
-  notifications,
+  notifications = demoNotifications,
   className,
   onReadAll,
   onClearViewed,
