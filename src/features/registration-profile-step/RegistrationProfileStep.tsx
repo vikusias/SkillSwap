@@ -42,6 +42,7 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
   );
 
   const hasCategories = value.learnCategory.length > 0;
+  const isLearnSubcategoryDisabled = disabled || !hasCategories;
 
   const handleSelectChange =
     (key: keyof typeof value) =>
@@ -204,26 +205,26 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
         </div>
 
         <div className={styles.field}>
-          {hasCategories && (
-            <div className={styles.field}>
-              <label htmlFor="learnSubcategory" className={styles.label}>
-                Подкатегория навыка, которому хотите научиться
-              </label>
+          <label htmlFor="learnSubcategory" className={styles.label}>
+            Подкатегория навыка, которому хотите научиться
+          </label>
 
-              <MultiSelect
-                inputId="learnSubcategory"
-                options={filteredSubcategoryOptions}
-                value={filteredSubcategoryOptions.filter((opt) =>
-                  value.learnSubcategory.includes(String(opt.value)),
-                )}
-                onChange={handleMultiSelectChange("learnSubcategory")}
-                placeholder="Выберите подкатегорию"
-                isSearchable={false}
-                isMulti={true}
-                isDisabled={disabled}
-              />
-            </div>
-          )}
+          <MultiSelect
+            inputId="learnSubcategory"
+            options={filteredSubcategoryOptions}
+            value={filteredSubcategoryOptions.filter((opt) =>
+              value.learnSubcategory.includes(String(opt.value)),
+            )}
+            onChange={handleMultiSelectChange("learnSubcategory")}
+            placeholder={
+              hasCategories
+                ? "Выберите подкатегорию"
+                : "Сначала выберите категорию"
+            }
+            isSearchable={false}
+            isMulti={true}
+            isDisabled={isLearnSubcategoryDisabled}
+          />
         </div>
       </div>
 

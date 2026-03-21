@@ -9,7 +9,7 @@ import { FC, useCallback } from "react";
 import type { SingleValue, MultiValue } from "react-select";
 
 import styles from "./RegistrationSkillStep.module.css";
-import { RegistrationSkillStepProps, Option } from "./type";
+import { RegistrationSkillStepProps, Option, SubcategoryOption } from "./type";
 
 const getFileKey = (file: File): string =>
   `${file.name}-${file.size}-${file.lastModified}-${file.type}`;
@@ -31,18 +31,19 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
   onChange,
   onBack,
   onNext,
+  nextLabel = "Продолжить",
   categoryOptions,
   subcategoryOptions,
   disabled = false,
 }) => {
-  // Поиск опции по значению
   const findOption = useCallback(
-    (options: Option[], val: string) =>
+    (options: Option[] | SubcategoryOption[], val: string) =>
       options.find((opt) => String(opt.value) === val) || null,
     [],
   );
 
-  // Обработчики выбора категории и подкатегории
+  const isSubcategoryDisabled = disabled || !value.teachCategory;
+
   const handleCategoryChange = (
     selected: SingleValue<OptionType> | MultiValue<OptionType>,
   ) => {
@@ -82,7 +83,6 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
   return (
     <div className={styles.form}>
       <div className={styles.fields}>
-        {/* Название навыка */}
         <div className={styles.field}>
           <Typography
             color="primary"
@@ -101,7 +101,6 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
           />
         </div>
 
-        {/* Категория */}
         <div className={styles.field}>
           <Typography
             color="primary"
@@ -122,7 +121,6 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
           />
         </div>
 
-        {/* Подкатегория */}
         <div className={styles.field}>
           <Typography
             color="primary"
@@ -137,13 +135,16 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
             options={subcategoryOptions}
             value={findOption(subcategoryOptions, value.teachSubcategory)}
             onChange={(selected) => handleSubcategoryChange(selected)}
-            placeholder="Выберите подкатегорию навыка"
+            placeholder={
+              value.teachCategory
+                ? "Выберите подкатегорию навыка"
+                : "Сначала выберите категорию навыка"
+            }
             isMulti={false}
-            isDisabled={disabled}
+            isDisabled={isSubcategoryDisabled}
           />
         </div>
 
-        {/* Описание */}
         <div className={styles.field}>
           <Typography
             color="primary"
@@ -162,7 +163,6 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
           />
         </div>
 
-        {/* Изображения */}
         <div className={styles.field}>
           <FileUploader
             multiple
@@ -208,13 +208,12 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
         </div>
       </div>
 
-      {/* Кнопки */}
       <div className={styles.actions}>
         <Button variant="secondary" onClick={onBack} disabled={disabled}>
           Назад
         </Button>
         <Button variant="primary" onClick={onNext} disabled={disabled}>
-          Продолжить
+          {nextLabel}
         </Button>
       </div>
     </div>

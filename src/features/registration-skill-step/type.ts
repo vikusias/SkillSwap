@@ -22,7 +22,8 @@ export type RegistrationSkillStepProps = {
   onChange: (patch: Partial<RegistrationSkillStepValue>) => void;
   onBack: () => void;
   onNext: () => void;
+  nextLabel?: string;
   categoryOptions: Option[];
-  subcategoryOptions: Option[];
+  subcategoryOptions: SubcategoryOption[];
   disabled?: boolean;
 };

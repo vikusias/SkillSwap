@@ -1,0 +1,43 @@
+.progress {
+  align-items: center;
+}
+
+.illustrationFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.illustrationIcon {
+  width: 100%;
+  height: auto;
+}
+
+.ideaIcon {
+  max-width: 244px;
+}
+
+.userFrame {
+  max-width: 280px;
+}
+
+.userIcon {
+  max-width: 264px;
+}
+
+.editFrame {
+  max-width: 282px;
+}
+
+.editIcon {
+  max-width: 270px;
+}
+
+@media (width <= 767px) {
+  .ideaIcon,
+  .userIcon,
+  .editIcon {
+    max-width: 180px;
+  }
+}
