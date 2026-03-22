@@ -4,22 +4,21 @@ import {
 } from "@features/registration-account-step";
 import {
   RegistrationProfileStep,
-  categoryOptions,
-  cityOptions,
-  genderOptions,
-  subcategoryOptions,
   type RegistrationProfileStepValue,
 } from "@features/registration-profile-step";
 import {
   RegistrationSkillStep,
-  type Option as RegistrationSkillCategoryOption,
-  type SubcategoryOption as RegistrationSkillSubcategoryOption,
   type RegistrationSkillStepValue,
 } from "@features/registration-skill-step";
 import LightBulbIllustration from "@shared/assets/icons/light-bulb.svg?react";
 import SchoolBoardIllustration from "@shared/assets/icons/school-board.svg?react";
 import UserInfoIllustration from "@shared/assets/icons/user info.svg?react";
-import { skillCategories } from "@shared/mocks/skillCategories";
+import {
+  categoryOptions,
+  cityOptions,
+  genderOptions,
+  subcategoryOptions,
+} from "@shared/mocks";
 import { RegistrationProgress } from "@shared/ui/registration-progress";
 import { AuthShell } from "@widgets/auth-shell";
 import clsx from "clsx";
@@ -29,21 +28,6 @@ import { useNavigate } from "react-router-dom";
 import styles from "./RegistrationPage.module.css";
 
 const TOTAL_STEPS = 3;
-
-const registrationSkillCategoryOptions: RegistrationSkillCategoryOption[] =
-  skillCategories.map((category) => ({
-    label: category.title,
-    value: category.id,
-  }));
-
-const registrationSkillSubcategoryOptions: RegistrationSkillSubcategoryOption[] =
-  skillCategories.flatMap((category) =>
-    category.subcategories.map((subcategory) => ({
-      label: subcategory,
-      value: `${category.id}:${subcategory}`,
-      categoryId: category.id,
-    })),
-  );
 
 const INITIAL_ACCOUNT_STATE: RegistrationAccountStepValue = {
   email: "",
@@ -139,7 +123,7 @@ export const RegistrationPage = () => {
   };
 
   const currentCopy = STEP_COPY[currentStep as keyof typeof STEP_COPY];
-  const skillSubcategoryOptions = registrationSkillSubcategoryOptions.filter(
+  const skillSubcategoryOptions = subcategoryOptions.filter(
     (option) => option.categoryId === registrationState.skill.teachCategory,
   );
 
@@ -205,7 +189,7 @@ export const RegistrationPage = () => {
           onBack={handleBack}
           onNext={handleNext}
           nextLabel="Завершить регистрацию"
-          categoryOptions={registrationSkillCategoryOptions}
+          categoryOptions={categoryOptions}
           subcategoryOptions={skillSubcategoryOptions}
         />
       )}

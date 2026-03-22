@@ -1,0 +1,36 @@
+[
+  {
+    "id": "notification-1",
+    "type": "OFFER_TO_ME",
+    "senderName": "Анна",
+    "createdAt": "2025-01-12T09:30:00.000Z",
+    "isRead": false,
+    "href": "/offers/offer-english-anna",
+    "offerText": "Предлагает обмен по навыку «Английский язык»"
+  },
+  {
+    "id": "notification-2",
+    "type": "OFFER_TO_ME",
+    "senderName": "Мария",
+    "createdAt": "2025-01-11T15:10:00.000Z",
+    "isRead": false,
+    "href": "/offers/offer-healthy-habits-maria",
+    "offerText": "Хочет обсудить обмен по теме «Питание и ЗОЖ»"
+  },
+  {
+    "id": "notification-3",
+    "type": "ACCEPT_MY_OFFER",
+    "senderName": "Максим",
+    "createdAt": "2025-01-10T18:45:00.000Z",
+    "isRead": true,
+    "href": "/offers/offer-business-plan-maksim"
+  },
+  {
+    "id": "notification-4",
+    "type": "ACCEPT_MY_OFFER",
+    "senderName": "Елизавета",
+    "createdAt": "2025-01-09T12:20:00.000Z",
+    "isRead": true,
+    "href": "/offers/offer-french-elizaveta"
+  }
+]

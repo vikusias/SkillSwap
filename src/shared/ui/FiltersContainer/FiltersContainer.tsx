@@ -1,20 +1,16 @@
 import { Cross } from "@shared/assets/icons";
-import clsx from "clsx";
 import type { FC } from "react";
 
 import { Typography } from "../Typography/Typography";
 
 import styles from "./FiltersContainer.module.css";
-import type { ActiveFilter, FiltersContainerProps } from "./types";
+import type { FiltersContainerProps } from "./types";
 
 const DEFAULT_RESET_LABEL = "Сбросить";
 
 const FilterRemoveIcon: FC = () => (
   <Cross className={styles.filterIcon} aria-hidden="true" focusable="false" />
 );
-
-const getFilterAriaLabel = ({ label, isReset }: ActiveFilter): string =>
-  isReset ? label : `Удалить фильтр ${label}`;
 
 export const FiltersContainer: FC<FiltersContainerProps> = ({
   children,
@@ -25,20 +21,37 @@ export const FiltersContainer: FC<FiltersContainerProps> = ({
 }) => {
   const hasHeader = Boolean(title) || Boolean(onReset);
   const hasActiveFilters = Boolean(activeFilters?.length);
+  const hasResetButton = Boolean(onReset) && hasActiveFilters;
 
   return (
     <section className={styles.filtersContainer}>
       {hasHeader && (
         <div className={styles.header}>
           {title ? (
-            <Typography as="h2" variant="h3" className={styles.title}>
+            <Typography
+              as="h2"
+              variant="h3"
+              className={styles.title}
+              bold={true}
+            >
               {title}
             </Typography>
           ) : (
             <span className={styles.title} />
           )}
 
-          {onReset && (
+          {hasActiveFilters && (
+            <Typography
+              as="h2"
+              variant="h3"
+              className={styles.title}
+              bold={true}
+            >
+              ({activeFilters?.length})
+            </Typography>
+          )}
+
+          {hasResetButton && (
             <button
               type="button"
               className={styles.resetButton}
@@ -49,30 +62,6 @@ export const FiltersContainer: FC<FiltersContainerProps> = ({
             </button>
           )}
         </div>
-      )}
-
-      {hasActiveFilters && (
-        <ul className={styles.activeFilters} aria-label="Активные фильтры">
-          {activeFilters?.map((filter) => (
-            <li
-              key={filter.id}
-              className={clsx(
-                styles.filterChip,
-                filter.isReset && styles.resetFilter,
-              )}
-            >
-              <span>{filter.label}</span>
-              <button
-                type="button"
-                className={styles.filterAction}
-                onClick={filter.onRemove}
-                aria-label={getFilterAriaLabel(filter)}
-              >
-                <FilterRemoveIcon />
-              </button>
-            </li>
-          ))}
-        </ul>
       )}
 
       <div className={styles.filtersContent}>{children}</div>
