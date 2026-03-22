@@ -7,7 +7,12 @@
     "genderId": "male",
     "avatarSrc": "/avatars/avatar_1_m.jpg",
     "bio": "Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое.",
-    "learningSkillIds": ["time-management", "yoga-meditation", "english", "mindfulness"]
+    "learningSkillIds": [
+      "time-management",
+      "yoga-meditation",
+      "english",
+      "mindfulness"
+    ]
   },
   {
     "id": "anna",

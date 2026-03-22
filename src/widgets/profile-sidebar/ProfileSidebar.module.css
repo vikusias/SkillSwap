@@ -1,0 +1,79 @@
+.sidebar {
+  width: 324px;
+  height: 752px;
+  background-color: var(--color-neutral-bg-surface);
+  padding: 24px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.menuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuItem {
+  width: 244px;
+  height: 48px;
+}
+
+.menuButton:focus,
+.menuItem:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+  background-color: #e6f4ea;
+}
+
+.active {
+  background-color: #d1e7cd;
+  color: var(--color-brand-green-dark);
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  color: var(--color-neutral-text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  outline-offset: 2px;
+}
+
+.menuButton:hover,
+.menuButton:focus-visible {
+  background-color: #deebc5;
+  outline: none;
+}
+
+.disabled,
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.menuButton span {
+  flex-grow: 1;
+}

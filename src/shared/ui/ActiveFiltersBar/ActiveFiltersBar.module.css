@@ -4,7 +4,7 @@
   flex-wrap: wrap;
   min-block-size: 3.125rem;
   background-color: #fff;
-  inline-size: 100%; 
+  inline-size: 100%;
 }
 
 .activeFilters {

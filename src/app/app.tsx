@@ -6,10 +6,12 @@ import { Route, Routes } from "react-router-dom";
 import "./styles/index.css";
 
 export const App = () => (
-  <Routes>
-    <Route path="/" element={<div>Главная</div>} />
-    <Route path="/register" element={<RegistrationPage />} />
-    <Route path="/500" element={<ServerErrorPage />} />
-    <Route path="*" element={<NotFoundPage />} />
-  </Routes>
+  <>
+    <Routes>
+      <Route path="/" element={<div>Главная</div>} />
+      <Route path="/register" element={<RegistrationPage />} />
+      <Route path="/500" element={<ServerErrorPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  </>
 );
