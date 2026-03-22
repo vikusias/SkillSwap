@@ -113,9 +113,14 @@ export const SkillDetailsCard = ({
         <div className={styles.rightSection}>
           {!isReview && (
             <div className={styles.iconsBar}>
+              {/* 
+                Логика иконки лайка:
+                - если isLiked = true → activeIcon="LikeActive"
+                - если isLiked = false → activeIcon="Like"
+              */}
               <IconButton
                 icon="Like"
-                activeIcon="LikeActive"
+                activeIcon={isLiked ? "LikeActive" : "Like"}
                 isActive={isLiked}
                 size="m"
                 onClick={onLikeToggle}
