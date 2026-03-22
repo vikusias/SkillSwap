@@ -83,7 +83,6 @@
   gap: 1em; /* 16px */
 }
 
-/* Локальная обёртка для action-иконок — без withBg, только spacing/alignment */
 .iconsBar {
   display: flex;
   justify-content: flex-end;

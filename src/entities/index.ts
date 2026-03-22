@@ -5,4 +5,6 @@ export type {
   UserCardProps,
   UserCardTag,
 } from "./user/ui/user-card";
+
+// Добавляем экспорт
 export * from "./skill/ui/skill-details-card";
