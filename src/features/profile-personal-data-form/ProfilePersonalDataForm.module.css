@@ -1,0 +1,138 @@
+.card {
+  background-color: var(--color-neutral-bg-surface);
+  border-radius: 24px 24px 0 0;
+  padding: 60px;
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.layout {
+  display: flex;
+  gap: 196px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.fieldsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.avatarColumn {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-neutral-text-primary);
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+
+.fieldWithIcon {
+  position: relative;
+  width: 100%;
+}
+
+.fieldIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-neutral-text-secondary);
+}
+
+.passwordLink {
+  color: var(--color-brand-green-dark);
+  text-decoration: none;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-top: -4px;
+  padding: 0;
+}
+
+.passwordLink:hover {
+  text-decoration: underline;
+}
+
+.passwordLink:disabled,
+.passwordLink[aria-disabled='true'] {
+  cursor: not-allowed;
+  text-decoration: none;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.avatarContainer {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  background-color: var(--color-neutral-bg-secondary);
+}
+
+.avatarImage,
+.avatarIcon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  object-fit: cover;
+}
+
+.avatarIcon {
+  color: var(--color-neutral-text-primary);
+}
+
+.avatarEdit {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-brand-green-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.avatarEdit:hover {
+  background-color: var(--color-brand-green);
+  transform: scale(1.05); 
+}
+
+.avatarEdit:active {
+  transform: scale(0.98);
+}
+
+.saveButton {
+  width: 100%;
+  margin-top: 16px;
+}
