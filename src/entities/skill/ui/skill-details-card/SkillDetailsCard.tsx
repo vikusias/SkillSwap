@@ -94,27 +94,16 @@ export const SkillDetailsCard = ({
                   variant="secondary"
                   size="large"
                   onClick={onEditClick}
-                  className={styles.buttonEdit}
                   rightIcon={<Icon name="Edit" size="m" />}
                 >
                   Редактировать
                 </Button>
-                <Button
-                  variant="primary"
-                  size="large"
-                  onClick={onConfirmClick}
-                  className={styles.buttonConfirm}
-                >
+                <Button variant="primary" size="large" onClick={onConfirmClick}>
                   Готово
                 </Button>
               </>
             ) : (
-              <Button
-                variant="primary"
-                size="full"
-                onClick={onExchangeClick}
-                className={styles.buttonOffer}
-              >
+              <Button variant="primary" size="full" onClick={onExchangeClick}>
                 Предложить обмен
               </Button>
             )}

@@ -19,20 +19,11 @@
 }
 
 .headTitle {
-  font-family: var(--font-heading);
-  font-size: 1.5em; /* 24px */
-  font-weight: 500;
-  line-height: 1.75; /* 28px */
   margin-bottom: 8px;
-  color: var(--color-neutral-text-primary);
 }
 
 .headText {
-  font-family: var(--font-main);
-  font-size: 0.75em; /* 12px */
-  font-weight: 400;
-  line-height: 1; /* 16px */
-  color: var(--color-neutral-text-primary);
+  color: var(--color-neutral-text-secondary);
 }
 
 /* Основная секция с двумя колонками */
@@ -62,31 +53,17 @@
 }
 
 .title {
-  font-family: var(--font-heading);
-  font-size: 2em; /* 32px */
-  font-weight: 500;
-  line-height: 1.5; /* 40px */
   margin: 0;
-  color: var(--color-neutral-text-primary);
 }
 
 .subtitle {
-  font-family: var(--font-main);
-  font-size: 0.75em; /* 12px */
-  font-weight: 400;
-  line-height: 1.33; /* 16px */
   color: var(--color-neutral-text-secondary);
   margin: 0;
 }
 
 .description {
-  font-family: var(--font-main);
-  font-size: 1em; /* 16px */
-  line-height: 1.33; /* 24px */
-  color: var(--color-neutral-text-primary);
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  white-space: normal;
+  white-space: pre-wrap;
+  word-break: break-word;
   margin: 0;
 }
 
@@ -95,24 +72,6 @@
   display: flex;
   gap: 0.75em; /* 12px */
   margin-top: auto;
-}
-
-/* Стили кнопок */
-.buttonEdit {
-  border: 1px solid var(--color-brand-green);
-  background-color: transparent;
-  color: var(--color-neutral-text-primary);
-}
-
-.buttonConfirm {
-  background-color: var(--color-brand-green);
-  color: var(--color-neutral-text-primary);
-}
-
-.buttonOffer {
-  width: 100%;
-  background-color: var(--color-brand-green);
-  color: var(--color-neutral-text-primary);
 }
 
 /* Правая колонка */
@@ -124,24 +83,11 @@
   gap: 1em; /* 16px */
 }
 
+/* Локальная обёртка для action-иконок — без withBg, только spacing/alignment */
 .iconsBar {
   display: flex;
   justify-content: flex-end;
   gap: 1em; /* 16px */
-}
-
-.buttonIcon {
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.buttonIcon:hover {
-  opacity: 0.7;
 }
 
 .galleryWrapper {
