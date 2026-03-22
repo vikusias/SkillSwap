@@ -13,7 +13,7 @@ export type RegistrationProfileStepValue = {
   avatarFile: File | null;
   avatarPreview: string | null;
   name: string;
-  birthDate: string;
+  birthDate: Date | null;
   gender: string;
   city: string;
   learnCategory: string[];

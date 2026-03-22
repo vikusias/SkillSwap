@@ -38,7 +38,7 @@ const INITIAL_PROFILE_STATE: RegistrationProfileStepValue = {
   avatarFile: null,
   avatarPreview: null,
   name: "",
-  birthDate: "",
+  birthDate: null,
   gender: "",
   city: "",
   learnCategory: [],
