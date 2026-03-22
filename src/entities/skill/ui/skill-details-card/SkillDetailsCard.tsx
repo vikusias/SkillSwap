@@ -44,21 +44,31 @@ export const SkillDetailsCard = ({
   const categoryText = [category, subcategory].filter(Boolean).join(" / ");
 
   return (
-    <article className={clsx(styles.root, className)}>
+    <article className={clsx(styles.skillCard, className)}>
       {isReview && (
-        <div className={styles.topBar}>
-          <Typography as="h2" variant="h2">
+        <div className={styles.headSection}>
+          <Typography as="h2" variant="h2" className={styles.headTitle}>
             {reviewTitle}
           </Typography>
-          <Typography as="p" variant="body1" color="secondary">
+          <Typography
+            as="p"
+            variant="caption"
+            color="secondary"
+            className={styles.headText}
+          >
             {reviewSubtitle}
           </Typography>
         </div>
       )}
 
-      <div className={styles.body}>
-        <div className={styles.content}>
-          <div className={styles.mainInfo}>
+      <div className={styles.mainSection}>
+        <div
+          className={clsx(
+            styles.leftSection,
+            isReview && styles.leftSectionEdit,
+          )}
+        >
+          <div className={styles.info}>
             <Typography as="h1" variant="h1" className={styles.title}>
               {title}
             </Typography>
@@ -67,7 +77,7 @@ export const SkillDetailsCard = ({
                 as="p"
                 variant="caption"
                 color="secondary"
-                className={styles.category}
+                className={styles.subtitle}
               >
                 {categoryText}
               </Typography>
@@ -77,14 +87,14 @@ export const SkillDetailsCard = ({
             </Typography>
           </div>
 
-          <div className={styles.buttons}>
+          <div className={styles.buttonsContainer}>
             {isReview ? (
               <>
                 <Button
                   variant="secondary"
                   size="large"
                   onClick={onEditClick}
-                  className={styles.button}
+                  className={styles.buttonEdit}
                   rightIcon={<Icon name="Edit" size="m" />}
                 >
                   Редактировать
@@ -93,7 +103,7 @@ export const SkillDetailsCard = ({
                   variant="primary"
                   size="large"
                   onClick={onConfirmClick}
-                  className={styles.button}
+                  className={styles.buttonConfirm}
                 >
                   Готово
                 </Button>
@@ -103,18 +113,17 @@ export const SkillDetailsCard = ({
                 variant="primary"
                 size="full"
                 onClick={onExchangeClick}
-                className={styles.exchangeButton}
-                leftIcon={<Icon name="Clock" size="m" />}
+                className={styles.buttonOffer}
               >
-                Обмен предложен
+                Предложить обмен
               </Button>
             )}
           </div>
         </div>
 
-        <div className={styles.galleryColumn}>
+        <div className={styles.rightSection}>
           {!isReview && (
-            <div className={styles.actions}>
+            <div className={styles.iconsBar}>
               <IconButton
                 icon="Like"
                 activeIcon="LikeActive"
@@ -137,7 +146,7 @@ export const SkillDetailsCard = ({
               />
             </div>
           )}
-          <div className={styles.gallery}>
+          <div className={styles.galleryWrapper}>
             <ImageGallery
               images={images}
               showNavigation={images.length > 1}
