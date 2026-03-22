@@ -35,7 +35,7 @@
     "noFallthroughCasesInSwitch": true,
 
     "skipLibCheck": true,
-    "types": ["vite/client", "vite-plugin-svgr/client", "jest", "@testing-library/jest-dom"]
+    "types": ["vite/client", "vite-plugin-svgr/client", "jest", "@testing-library/jest-dom", "node"]
   },
   "include": ["src", "vite-env.d.ts"]
 }
