@@ -130,19 +130,13 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             isActive && styles.active,
             disabled && styles.disabled,
           );
-          // Использование ссылки с подсветкой выбранного маршрута
+          // Использование NavLink без isActive подсветки
           if (to) {
             return (
               <li key={id} className={styles.menuItem} role="none">
                 <NavLink
                   to={to}
-                  className={({ isActive: navIsActive }) =>
-                    clsx(
-                      buttonClassName,
-                      navIsActive && styles.active,
-                      disabled && styles.disabled,
-                    )
-                  }
+                  className={buttonClassName} // только через activeItemId
                   tabIndex={disabled ? -1 : 0}
                   aria-disabled={disabled ? "true" : undefined}
                   aria-current={isActive ? "page" : undefined}
