@@ -2,7 +2,11 @@
   min-height: 100vh;
   padding: 36px 32px 48px;
   background:
-    radial-gradient(circle at top left, rgb(171 210 122 / 22%), transparent 26%),
+    radial-gradient(
+      circle at top left,
+      rgb(171 210 122 / 22%),
+      transparent 26%
+    ),
     linear-gradient(180deg, #f8faf5 0%, #f5f7f1 100%);
 }
 

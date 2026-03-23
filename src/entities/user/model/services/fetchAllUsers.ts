@@ -1,22 +1,23 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { User } from "../types";
-import { $api } from "@/shared/api/api";
-import { RootState } from "@/app/providers/store";
 
-interface FetchUsersProps{
+import { User } from "../types";
+
+import { RootState } from "@/app/providers/store";
+import { $api } from "@/shared/api/api";
+
+interface FetchUsersProps {
   replace?: boolean;
 }
 
 export const fetchAllUsers = createAsyncThunk<
   User[],
   FetchUsersProps,
-  { state: RootState, rejectValue: string }
->( 'user/fetchAllUsers', async (_props, thunkApi) => {
-const {getState, rejectWithValue} = thunkApi;
-const limit = getState().user.limit || 20;
-const page = getState().user.page || 1;
-const search = getState().user.search || '';
-
+  { state: RootState; rejectValue: string }
+>("user/fetchAllUsers", async (_props, thunkApi) => {
+  const { getState, rejectWithValue } = thunkApi;
+  const limit = getState().user.limit || 20;
+  const page = getState().user.page || 1;
+  const search = getState().user.search || "";
 
   try {
     // Стучимся в https://sckillswapserver.onrender.com/users
@@ -28,14 +29,13 @@ const search = getState().user.search || '';
       },
     });
 
-if (!response.data) {
-                throw new Error();
-            }
-
-            return response.data;
-        } catch (e) {
-            console.log(e);
-            return rejectWithValue("Ошибка при загрузке пользователей");
-        }
+    if (!response.data) {
+      throw new Error();
     }
-);
+
+    return response.data;
+  } catch (e) {
+    console.log(e);
+    return rejectWithValue("Ошибка при загрузке пользователей");
+  }
+});

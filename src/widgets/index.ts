@@ -10,3 +10,4 @@ export type {
   NotificationType,
   NotificationWidgetProps,
 } from "./notification-widget/NotificationWidget";
+export { ProfileSidebar } from "./profile-sidebar";
