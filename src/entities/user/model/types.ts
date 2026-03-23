@@ -29,6 +29,7 @@ export interface UserSchema {
   usersList: User[];
 
   authData?: User;
+  isAuthChecked: boolean;
   // Пагинация и фильтры
   page: number;
   limit: number;

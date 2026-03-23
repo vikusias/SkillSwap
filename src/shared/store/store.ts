@@ -1,11 +1,11 @@
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import profileSliceReducer from './slices/profileSlice';
-
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import {
   TypedUseSelectorHook,
   useDispatch as dispatchHook,
-  useSelector as selectorHook
-} from 'react-redux';
+  useSelector as selectorHook,
+} from "react-redux";
+
+import profileSliceReducer from "./slices/profileSlice";
 
 export const rootReducer = combineReducers({
   profile: profileSliceReducer,
@@ -13,11 +13,10 @@ export const rootReducer = combineReducers({
 
 const store = configureStore({
   reducer: rootReducer,
-//   devTools: process.env.NODE_ENV !== 'production'
+  // devTools: process.env.NODE_ENV !== "production",
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
-
 export type AppDispatch = typeof store.dispatch;
 
 export const useDispatch: () => AppDispatch = () => dispatchHook();

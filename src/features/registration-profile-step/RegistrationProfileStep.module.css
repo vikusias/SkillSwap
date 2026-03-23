@@ -108,30 +108,6 @@
   flex: 1;
 }
 
-.inputWithIcon {
-  position: relative;
-  width: 100%;
-}
-
-/* отступ под иконку */
-.inputWithIcon input {
-  padding-right: 40px;
-}
-
-/* сама иконка */
-.inputIcon {
-  position: absolute;
-  top: 65%;
-  right: 20px;
-
-  width: 24px;
-  height: 24px;
-
-  transform: translateY(-50%);
-
-  pointer-events: none; /* 👈 чтобы не ломать клик */
-}
-
 @media (width <= 767px) {
   .row {
     flex-direction: column;

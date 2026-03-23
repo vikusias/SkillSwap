@@ -1,5 +1,16 @@
 import { Locale } from "date-fns";
 
+export interface DatePickerTranslations {
+  placeholder: string;
+  previousMonthAriaLabel: string;
+  nextMonthAriaLabel: string;
+  monthSelectAriaLabel: string;
+  yearSelectAriaLabel: string;
+  clearButtonLabel: string;
+  cancelButtonLabel: string;
+  confirmButtonLabel: string;
+}
+
 export interface DatePickerProps {
   value: Date | null;
   onChange: (date: Date | null) => void;
@@ -15,6 +26,7 @@ export interface DatePickerProps {
 
   locale?: Locale;
   dateFormat?: string;
+  translations?: Partial<DatePickerTranslations>;
 
   className?: string;
   id?: string;

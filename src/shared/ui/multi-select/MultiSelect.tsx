@@ -102,6 +102,8 @@ export const MultiSelect = ({
         isMulti={isMulti}
         isClearable={isClearable}
         options={options}
+        menuPlacement="bottom"
+        maxMenuHeight={240}
         hideSelectedOptions={false}
         closeMenuOnSelect={!isMulti}
         noOptionsMessage={() => "Ничего не найдено"}
@@ -137,7 +139,12 @@ export const MultiSelect = ({
                 : "var(--color-neutral-text-secondary)",
             },
           }),
-          menuList: () => ({ padding: "8px 0" }),
+          menuList: (base) => ({
+            ...base,
+            padding: "8px 0",
+            maxHeight: "240px",
+            overflowY: "auto",
+          }),
           menu: (base) => ({
             ...base,
             boxShadow: "none",

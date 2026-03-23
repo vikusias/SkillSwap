@@ -17,7 +17,7 @@ export const Loader = ({ size = "md", className }: LoaderProps) => {
       className={`${styles.loader} ${className ?? ""}`.trim()}
       role="status"
       aria-label="Загрузка..."
-      data-testid={'loader'}
+      data-testid="loader"
     >
       <LogoIcon width={iconSize} height={iconSize} />
     </div>
