@@ -1,4 +1,5 @@
 import { NotFoundPage } from "@pages/not-found/NotFoundPage";
+import { ProfilePage } from "@pages/profile";
 import { RegistrationPage } from "@pages/registration/RegistrationPage";
 import { ServerErrorPage } from "@pages/server-error/ServerErrorPage";
 import type { ReactElement } from "react";
@@ -16,6 +17,11 @@ export const routes: RouteConfig[] = [
   {
     path: "/register",
     element: <RegistrationPage />,
+  },
+  {
+    path: "/profile",
+    element: <ProfilePage />,
+    isPrivate: true,
   },
   { path: "/500", element: <ServerErrorPage /> },
   { path: "*", element: <NotFoundPage /> },

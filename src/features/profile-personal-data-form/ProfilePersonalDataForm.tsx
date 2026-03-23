@@ -1,12 +1,14 @@
 import ProfileCircle from "@shared/assets/icons/user-circle.svg?react";
 import {
   Button,
+  DatePicker,
   FileUploader,
   Icon,
   Input,
   MultiSelect,
   OptionType,
   Textarea,
+  Typography,
 } from "@shared/ui";
 import { FC, useCallback } from "react";
 import { MultiValue, SingleValue } from "react-select";
@@ -25,11 +27,13 @@ const readFilePreview = (file: File): Promise<string> =>
 
 export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
   value,
+  errors,
   genderOptions,
   cityOptions,
   className = "",
   disabled = false,
   isSaveDisabled,
+  saveMessage,
   onChange,
   onSubmit,
   onChangePasswordClick,
@@ -39,6 +43,9 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
       options.find((opt) => String(opt.value) === val) || null,
     [],
   );
+  const maxSelectableDate = new Date();
+
+  maxSelectableDate.setHours(23, 59, 59, 999);
 
   const handleSelectChange =
     (key: keyof typeof value) =>
@@ -83,6 +90,7 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
               type="email"
               value={value.email}
               onChange={(e) => onChange({ email: e.target.value })}
+              error={errors?.email}
               disabled={disabled}
               placeholder="example@mail.com"
               rightIcon={
@@ -111,6 +119,7 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
               label="Имя"
               value={value.name}
               onChange={(e) => onChange({ name: e.target.value })}
+              error={errors?.name}
               disabled={disabled}
               placeholder="Введите ваше имя"
               rightIcon={
@@ -125,19 +134,15 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
 
           <div className={styles.row}>
             <div className={styles.field}>
-              <label htmlFor="birthDate" className={styles.label}>
-                Дата рождения
-              </label>
-              <div className={styles.fieldWithIcon}>
-                <Input
-                  id="birthDate"
-                  value={value.birthDate}
-                  onChange={(e) => onChange({ birthDate: e.target.value })}
-                  placeholder="дд.мм.гггг"
-                  disabled={disabled}
-                />
-                <Icon name="Calendar" size="m" className={styles.fieldIcon} />
-              </div>
+              <DatePicker
+                id="birthDate"
+                label="Дата рождения"
+                value={value.birthDate}
+                onChange={(date: Date | null) => onChange({ birthDate: date })}
+                error={errors?.birthDate}
+                disabled={disabled}
+                maxDate={maxSelectableDate}
+              />
             </div>
 
             <div className={styles.field}>
@@ -150,6 +155,7 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
                 value={findOption(genderOptions, value.gender)}
                 onChange={handleSelectChange("gender")}
                 placeholder="Не указан"
+                error={errors?.gender}
                 isSearchable={false}
                 isMulti={false}
                 isDisabled={disabled}
@@ -167,6 +173,9 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
               value={findOption(cityOptions, value.city)}
               onChange={handleSelectChange("city")}
               placeholder="Не указан"
+              error={errors?.city}
+              isSearchable
+              isClearable
               isMulti={false}
               isDisabled={disabled}
             />
@@ -203,6 +212,17 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
           >
             Сохранить
           </Button>
+
+          {saveMessage && (
+            <Typography
+              as="p"
+              variant="caption"
+              color="success"
+              className={styles.saveMessage}
+            >
+              {saveMessage}
+            </Typography>
+          )}
         </div>
 
         {/* Аватар */}
@@ -212,6 +232,7 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
             multiple={false}
             onFileSelect={handleAvatarSelect}
             disabled={disabled}
+            ariaLabel="Изменить аватар"
           >
             <div className={styles.avatarContainer}>
               {value.avatarPreview ? (

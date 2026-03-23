@@ -1,0 +1,29 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 20px 36px 64px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1368px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 324px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 24px;
+}
+
+.formSection {
+  min-width: 0;
+}

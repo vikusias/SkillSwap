@@ -32,11 +32,6 @@
   background-color: #e6f4ea;
 }
 
-.active {
-  background-color: #d1e7cd;
-  color: var(--color-brand-green-dark);
-}
-
 .menuButton {
   display: flex;
   align-items: center;
@@ -52,6 +47,13 @@
   border-radius: 8px;
   transition: background-color 0.3s ease;
   outline-offset: 2px;
+}
+
+.menuButtonActive,
+.menuButtonActive:hover,
+.menuButtonActive:focus-visible {
+  background-color: #deebc5;
+  color: var(--color-brand-green-dark);
 }
 
 .menuButton:hover,
