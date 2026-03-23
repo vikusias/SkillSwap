@@ -127,7 +127,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             styles.menuButton,
             stylesButton.button,
             stylesButton.ghost,
-            isActive && styles.active,
+            isActive && styles.menuButtonActive,
             disabled && styles.disabled,
           );
           // Использование NavLink без isActive подсветки
