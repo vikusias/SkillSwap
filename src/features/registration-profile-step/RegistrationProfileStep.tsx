@@ -1,10 +1,10 @@
 import AddIcon from "@shared/assets/icons/add.svg?react";
-import CalendarIcon from "@shared/assets/icons/calendar.svg?react";
 import ProfileCircle from "@shared/assets/icons/user-circle.svg?react";
 import { Button } from "@shared/ui/Button/Button";
 import { FileUploader } from "@shared/ui/file-uploader";
 import { Input } from "@shared/ui/Input/Input";
 import { MultiSelect, OptionType } from "@shared/ui/multi-select";
+import { DatePicker } from "@shared/ui";
 import { FC, useCallback } from "react";
 import type { SingleValue, MultiValue } from "react-select";
 
@@ -139,16 +139,12 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
         <div className={styles.row}>
           <div className={styles.field}>
             <div className={styles.inputWithIcon}>
-              <Input
-                id="birthDate"
+              <DatePicker
                 label="Дата рождения"
                 value={value.birthDate}
-                onChange={(e) => onChange({ birthDate: e.target.value })}
-                placeholder="дд.мм.гггг"
-                disabled={disabled}
+                onChange={(date: Date | null) => onChange({ birthDate: date })}
+                placeholder="Выберите дату"
               />
-
-              <CalendarIcon className={styles.inputIcon} />
             </div>
           </div>
 
