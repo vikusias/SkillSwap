@@ -5,4 +5,7 @@ export interface OptionType {
   value: string | number;
 }
 
-export type MultiSelectProps = SelectProps<OptionType, boolean>;
+export type MultiSelectProps = SelectProps<OptionType, boolean> & {
+  error?: boolean | string;
+  helperText?: string;
+};

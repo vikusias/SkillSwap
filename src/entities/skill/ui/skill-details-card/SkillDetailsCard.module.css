@@ -92,3 +92,34 @@
 .galleryWrapper {
   width: 100%;
 }
+
+@media (width <= 900px) {
+  .skillCard {
+    padding: 24px;
+  }
+
+  .mainSection {
+    flex-direction: column-reverse;
+    max-width: none;
+  }
+
+  .leftSection,
+  .leftSectionEdit,
+  .rightSection {
+    max-width: none;
+  }
+}
+
+@media (width <= 767px) {
+  .skillCard {
+    padding: 20px 16px;
+  }
+
+  .headSection {
+    margin-bottom: 24px;
+  }
+
+  .buttonsContainer {
+    flex-direction: column;
+  }
+}

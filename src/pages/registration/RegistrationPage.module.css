@@ -34,10 +34,47 @@
   max-width: 270px;
 }
 
+.reviewModalContent {
+  width: min(1024px, calc(100vw - 32px));
+}
+
+.reviewCard {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+.successModalContent {
+  display: flex;
+  width: min(100%, 340px);
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.successIcon {
+  flex-shrink: 0;
+}
+
+.successText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.successButton {
+  min-inline-size: 0;
+}
+
 @media (width <= 767px) {
   .ideaIcon,
   .userIcon,
   .editIcon {
     max-width: 180px;
+  }
+
+  .reviewModalContent {
+    width: calc(100vw - 24px);
   }
 }

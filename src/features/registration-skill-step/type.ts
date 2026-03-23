@@ -17,8 +17,16 @@ export type RegistrationSkillStepValue = {
   files: File[];
 };
 
+export type RegistrationSkillStepErrors = Partial<
+  Record<
+    "skillName" | "teachCategory" | "teachSubcategory" | "description",
+    string
+  >
+>;
+
 export type RegistrationSkillStepProps = {
   value: RegistrationSkillStepValue;
+  errors?: RegistrationSkillStepErrors;
   onChange: (patch: Partial<RegistrationSkillStepValue>) => void;
   onBack: () => void;
   onNext: () => void;
