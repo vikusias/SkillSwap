@@ -1,5 +1,6 @@
 import { Icon } from "@shared/ui/icon/Icon";
-import React from "react";
+import clsx from "clsx";
+import React, { useId } from "react";
 import Select, {
   components,
   ValueContainerProps,
@@ -86,8 +87,17 @@ export const MultiSelect = ({
   isMulti = false,
   isClearable = false,
   options,
+  error = false,
+  helperText,
   ...props
 }: MultiSelectProps) => {
+  const generatedId = useId();
+  const hasError = Boolean(error);
+  const errorText = typeof error === "string" ? error : undefined;
+  const descriptionText = errorText ?? helperText;
+  const descriptionId = descriptionText
+    ? `${props.inputId ?? generatedId}-description`
+    : undefined;
   const componentsMap = {
     DropdownIndicator,
     ...(isClearable && { ClearIndicator }),
@@ -101,6 +111,8 @@ export const MultiSelect = ({
         {...props}
         isMulti={isMulti}
         isClearable={isClearable}
+        aria-invalid={hasError || undefined}
+        aria-describedby={descriptionId}
         options={options}
         menuPlacement="bottom"
         maxMenuHeight={240}
@@ -109,7 +121,12 @@ export const MultiSelect = ({
         noOptionsMessage={() => "Ничего не найдено"}
         components={componentsMap}
         classNames={{
-          control: () => styles.control,
+          control: (state) =>
+            clsx(
+              styles.control,
+              hasError && styles.controlError,
+              state.isDisabled && styles.controlDisabled,
+            ),
           // выпадающее меню
           menu: () => styles.menu,
           // опция в меню
@@ -128,15 +145,25 @@ export const MultiSelect = ({
             ...base,
             flexWrap: "nowrap",
             borderColor: state.isFocused
-              ? "var(--color-brand-green-dark)"
-              : "var(--color-neutral-text-secondary)",
+              ? hasError
+                ? "var(--color-status-error)"
+                : "var(--color-brand-green-dark)"
+              : hasError
+                ? "var(--color-status-error)"
+                : "var(--color-neutral-text-secondary)",
             boxShadow: state.isFocused
-              ? "0 0 0 3px rgb(171 210 122 / 28%)"
+              ? hasError
+                ? "0 0 0 3px rgb(191 57 32 / 14%)"
+                : "0 0 0 3px rgb(171 210 122 / 28%)"
               : "none",
             "&:hover": {
               borderColor: state.isFocused
-                ? "var(--color-brand-green-dark)"
-                : "var(--color-neutral-text-secondary)",
+                ? hasError
+                  ? "var(--color-status-error)"
+                  : "var(--color-brand-green-dark)"
+                : hasError
+                  ? "var(--color-status-error)"
+                  : "var(--color-neutral-text-secondary)",
             },
           }),
           menuList: (base) => ({
@@ -180,6 +207,18 @@ export const MultiSelect = ({
           }),
         }}
       />
+
+      {descriptionText && (
+        <p
+          id={descriptionId}
+          className={clsx(
+            styles.message,
+            hasError ? styles.errorText : styles.helperText,
+          )}
+        >
+          {descriptionText}
+        </p>
+      )}
     </div>
   );
 };

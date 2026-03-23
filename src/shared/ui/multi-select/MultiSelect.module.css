@@ -1,6 +1,9 @@
 .wrapper {
   width: 100%;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 
   /* общие сбросы для всех элементов внутри */
   & input,
@@ -31,6 +34,21 @@
 .control:focus-within {
   border-color: var(--color-brand-green-dark);
   box-shadow: 0 0 0 3px rgb(171 210 122 / 28%);
+}
+
+.controlError {
+  border-color: var(--color-status-error) !important;
+}
+
+.controlError:focus-within {
+  border-color: var(--color-status-error);
+  box-shadow: 0 0 0 3px rgb(191 57 32 / 14%);
+}
+
+.controlDisabled {
+  border-color: var(--color-neutral-bg-disabled) !important;
+  background-color: var(--color-neutral-bg-disabled) !important;
+  cursor: not-allowed;
 }
 
 .valueContainer {
@@ -132,4 +150,18 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.message {
+  padding-left: 2px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.helperText {
+  color: var(--color-neutral-text-secondary);
+}
+
+.errorText {
+  color: var(--color-status-error);
 }

@@ -20,8 +20,21 @@ export type RegistrationProfileStepValue = {
   learnSubcategory: string[];
 };
 
+export type RegistrationProfileStepErrors = Partial<
+  Record<
+    | "name"
+    | "birthDate"
+    | "gender"
+    | "city"
+    | "learnCategory"
+    | "learnSubcategory",
+    string
+  >
+>;
+
 export type RegistrationProfileStepProps = {
   value: RegistrationProfileStepValue;
+  errors?: RegistrationProfileStepErrors;
   onChange: (patch: Partial<RegistrationProfileStepValue>) => void;
   onBack: () => void;
   onNext: () => void;

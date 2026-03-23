@@ -25,6 +25,7 @@ const createPatchHandler =
 
 export const RegistrationAccountStep = ({
   value,
+  errors,
   onChange,
   onNext,
   onGoogleClick,
@@ -97,6 +98,7 @@ export const RegistrationAccountStep = ({
               placeholder="Введите email"
               value={value.email}
               onValueChange={createPatchHandler("email", onChange)}
+              error={errors?.email}
               disabled={disabled}
             />
 
@@ -109,6 +111,7 @@ export const RegistrationAccountStep = ({
                 placeholder="Придумайте надёжный пароль"
                 value={value.password}
                 onValueChange={createPatchHandler("password", onChange)}
+                error={errors?.password}
                 helperText={passwordHelperText}
                 disabled={disabled}
               />

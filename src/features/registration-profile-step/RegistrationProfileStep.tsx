@@ -22,6 +22,7 @@ const readFilePreview = (file: File): Promise<string> =>
 
 export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
   value,
+  errors,
   onChange,
   onBack,
   onNext,
@@ -40,9 +41,9 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
   const filteredSubcategoryOptions = subcategoryOptions.filter((sub) =>
     value.learnCategory.includes(sub.categoryId),
   );
-  const minSelectableDate = new Date();
+  const maxSelectableDate = new Date();
 
-  minSelectableDate.setHours(0, 0, 0, 0);
+  maxSelectableDate.setHours(23, 59, 59, 999);
 
   const hasCategories = value.learnCategory.length > 0;
   const isLearnSubcategoryDisabled = disabled || !hasCategories;
@@ -134,6 +135,7 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
             value={value.name}
             onChange={(e) => onChange({ name: e.target.value })}
             placeholder="Введите ваше имя"
+            error={errors?.name}
             disabled={disabled}
             className={styles.name}
           />
@@ -145,8 +147,9 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
               label="Дата рождения"
               value={value.birthDate}
               onChange={(date: Date | null) => onChange({ birthDate: date })}
+              error={errors?.birthDate}
               disabled={disabled}
-              minDate={minSelectableDate}
+              maxDate={maxSelectableDate}
             />
           </div>
 
@@ -160,6 +163,7 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
               value={findOption(genderOptions, value.gender)}
               onChange={handleSelectChange("gender")}
               placeholder="Не указан"
+              error={errors?.gender}
               isSearchable={false}
               isMulti={false}
               isDisabled={disabled}
@@ -177,6 +181,7 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
             value={findOption(cityOptions, value.city)}
             onChange={handleSelectChange("city")}
             placeholder="Не указан"
+            error={errors?.city}
             isSearchable
             isClearable
             isMulti={false}
@@ -196,6 +201,7 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
             )}
             onChange={handleMultiSelectChange("learnCategory")}
             placeholder="Выберите категорию"
+            error={errors?.learnCategory}
             isSearchable={false}
             isMulti={true}
             isDisabled={disabled}
@@ -219,6 +225,7 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
                 ? "Выберите подкатегорию"
                 : "Сначала выберите категорию"
             }
+            error={errors?.learnSubcategory}
             isSearchable={false}
             isMulti={true}
             isDisabled={isLearnSubcategoryDisabled}

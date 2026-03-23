@@ -18,6 +18,13 @@
   flex-direction: column;
 }
 
+.label {
+  margin-bottom: 4px;
+  color: var(--color-neutral-text-primary);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
 /* --- AVATAR --- */
 
 .avatarBlock {

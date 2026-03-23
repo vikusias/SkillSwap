@@ -28,6 +28,7 @@ const mergeFiles = (currentFiles: File[], nextFiles: File[]): File[] => {
 
 export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
   value,
+  errors,
   onChange,
   onBack,
   onNext,
@@ -97,6 +98,7 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
             value={value.skillName}
             onChange={(e) => onChange({ skillName: e.target.value })}
             placeholder="Введите название вашего навыка"
+            error={errors?.skillName}
             disabled={disabled}
           />
         </div>
@@ -116,6 +118,7 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
             value={findOption(categoryOptions, value.teachCategory)}
             onChange={(selected) => handleCategoryChange(selected)}
             placeholder="Выберите категорию навыка"
+            error={errors?.teachCategory}
             isMulti={false}
             isDisabled={disabled}
           />
@@ -140,6 +143,7 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
                 ? "Выберите подкатегорию навыка"
                 : "Сначала выберите категорию навыка"
             }
+            error={errors?.teachSubcategory}
             isMulti={false}
             isDisabled={isSubcategoryDisabled}
           />
@@ -159,6 +163,7 @@ export const RegistrationSkillStep: FC<RegistrationSkillStepProps> = ({
             value={value.description}
             onChange={(e) => onChange({ description: e.target.value })}
             placeholder="Коротко опишите, чему можете научить"
+            error={errors?.description}
             disabled={disabled}
           />
         </div>
