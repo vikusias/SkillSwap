@@ -1,0 +1,154 @@
+import { Button, Icon, IconButton, ImageGallery, Typography } from "@shared/ui";
+import type { ImageGalleryImage } from "@shared/ui";
+import clsx from "clsx";
+import styles from "./SkillDetailsCard.module.css";
+
+export type SkillDetailsCardProps = {
+  mode: "default" | "review";
+  title: string;
+  category?: string;
+  subcategory?: string;
+  description: string;
+  images: ImageGalleryImage[];
+  isLiked?: boolean;
+  reviewTitle?: string;
+  reviewSubtitle?: string;
+  onLikeToggle?: () => void;
+  onShareClick?: () => void;
+  onMoreClick?: () => void;
+  onExchangeClick?: () => void;
+  onEditClick?: () => void;
+  onConfirmClick?: () => void;
+  className?: string;
+};
+
+export const SkillDetailsCard = ({
+  mode,
+  title,
+  category,
+  subcategory,
+  description,
+  images,
+  isLiked = false,
+  reviewTitle = "Ваше предложение",
+  reviewSubtitle = "Пожалуйста, проверьте и подтвердите правильность данных",
+  onLikeToggle,
+  onShareClick,
+  onMoreClick,
+  onExchangeClick,
+  onEditClick,
+  onConfirmClick,
+  className,
+}: SkillDetailsCardProps) => {
+  const isReview = mode === "review";
+  const categoryText = [category, subcategory].filter(Boolean).join(" / ");
+
+  return (
+    <article className={clsx(styles.skillCard, className)}>
+      {isReview && (
+        <div className={styles.headSection}>
+          <Typography as="h2" variant="h2" className={styles.headTitle}>
+            {reviewTitle}
+          </Typography>
+          <Typography
+            as="p"
+            variant="caption"
+            color="secondary"
+            className={styles.headText}
+          >
+            {reviewSubtitle}
+          </Typography>
+        </div>
+      )}
+
+      <div className={styles.mainSection}>
+        <div
+          className={clsx(
+            styles.leftSection,
+            isReview && styles.leftSectionEdit,
+          )}
+        >
+          <div className={styles.info}>
+            <Typography as="h1" variant="h1" className={styles.title}>
+              {title}
+            </Typography>
+            {categoryText && (
+              <Typography
+                as="p"
+                variant="caption"
+                color="secondary"
+                className={styles.subtitle}
+              >
+                {categoryText}
+              </Typography>
+            )}
+            <Typography as="p" variant="body1" className={styles.description}>
+              {description}
+            </Typography>
+          </div>
+
+          <div className={styles.buttonsContainer}>
+            {isReview ? (
+              <>
+                <Button
+                  variant="secondary"
+                  size="large"
+                  onClick={onEditClick}
+                  rightIcon={<Icon name="Edit" size="m" />}
+                >
+                  Редактировать
+                </Button>
+                <Button variant="primary" size="large" onClick={onConfirmClick}>
+                  Готово
+                </Button>
+              </>
+            ) : (
+              <Button variant="primary" size="full" onClick={onExchangeClick}>
+                Предложить обмен
+              </Button>
+            )}
+          </div>
+        </div>
+
+        <div className={styles.rightSection}>
+          {!isReview && (
+            <div className={styles.iconsBar}>
+              {/* 
+                Логика иконки лайка:
+                если isLiked = true → activeIcon="LikeActive"
+                если isLiked = false → activeIcon="Like"
+              */}
+              <IconButton
+                icon="Like"
+                activeIcon={isLiked ? "LikeActive" : "Like"}
+                isActive={isLiked}
+                size="m"
+                onClick={onLikeToggle}
+                aria-label="Нравится"
+              />
+              <IconButton
+                icon="Share"
+                size="m"
+                onClick={onShareClick}
+                aria-label="Поделиться"
+              />
+              <IconButton
+                icon="MoreSquare"
+                size="m"
+                onClick={onMoreClick}
+                aria-label="Ещё"
+              />
+            </div>
+          )}
+          <div className={styles.galleryWrapper}>
+            <ImageGallery
+              images={images}
+              showNavigation={images.length > 1}
+              thumbsPerView={3}
+            />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+};
