@@ -30,9 +30,9 @@ export interface UserSchema {
 
   authData?: User;
   // Пагинация и фильтры
-    page: number;
-    limit: number;
-    hasMore: boolean; // Есть ли еще данные на сервере?
-    search: string;   // Текущий поисковый запрос
+  page: number;
+  limit: number;
+  hasMore: boolean; // Есть ли еще данные на сервере?
+  search: string; // Текущий поисковый запрос
   _inited: boolean;
 }
