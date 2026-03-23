@@ -15,6 +15,7 @@ module.exports = {
           moduleResolution: "node",
           esModuleInterop: true,
           paths: {
+            "@/*": ["src/*"],
             "@app/*": ["src/app/*"],
             "@pages/*": ["src/pages/*"],
             "@widgets/*": ["src/widgets/*"],
@@ -32,6 +33,7 @@ module.exports = {
     "^(.+)\\.(svg|png)$": "<rootDir>/src/__mocks__/fileMock.ts",
     "^@shared/ui/Icon$": "<rootDir>/src/__mocks__/iconMock.tsx",
     "^@shared/(.*)$": "<rootDir>/src/shared/$1",
+    "^@/(.*)$": "<rootDir>/src/$1",
     "^@app/(.*)$": "<rootDir>/src/app/$1",
     "^@pages/(.*)$": "<rootDir>/src/pages/$1",
     "^@widgets/(.*)$": "<rootDir>/src/widgets/$1",

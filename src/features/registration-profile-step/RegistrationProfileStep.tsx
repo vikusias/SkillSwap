@@ -1,10 +1,10 @@
 import AddIcon from "@shared/assets/icons/add.svg?react";
 import ProfileCircle from "@shared/assets/icons/user-circle.svg?react";
 import { Button } from "@shared/ui/Button/Button";
+import { DatePicker } from "@shared/ui/date-picker";
 import { FileUploader } from "@shared/ui/file-uploader";
 import { Input } from "@shared/ui/Input/Input";
 import { MultiSelect, OptionType } from "@shared/ui/multi-select";
-import { DatePicker } from "@shared/ui";
 import { FC, useCallback } from "react";
 import type { SingleValue, MultiValue } from "react-select";
 
@@ -40,6 +40,9 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
   const filteredSubcategoryOptions = subcategoryOptions.filter((sub) =>
     value.learnCategory.includes(sub.categoryId),
   );
+  const minSelectableDate = new Date();
+
+  minSelectableDate.setHours(0, 0, 0, 0);
 
   const hasCategories = value.learnCategory.length > 0;
   const isLearnSubcategoryDisabled = disabled || !hasCategories;
@@ -138,14 +141,13 @@ export const RegistrationProfileStep: FC<RegistrationProfileStepProps> = ({
 
         <div className={styles.row}>
           <div className={styles.field}>
-            <div className={styles.inputWithIcon}>
-              <DatePicker
-                label="Дата рождения"
-                value={value.birthDate}
-                onChange={(date: Date | null) => onChange({ birthDate: date })}
-                placeholder="Выберите дату"
-              />
-            </div>
+            <DatePicker
+              label="Дата рождения"
+              value={value.birthDate}
+              onChange={(date: Date | null) => onChange({ birthDate: date })}
+              disabled={disabled}
+              minDate={minSelectableDate}
+            />
           </div>
 
           <div className={styles.field}>

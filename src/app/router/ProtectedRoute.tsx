@@ -1,29 +1,41 @@
-import { Navigate, useLocation } from 'react-router-dom';
-import { useSelector } from '../../shared/store/store';
-import { Loader } from '../../shared/ui/loader/Loader';
+import { useAppSelector } from "@shared/model";
+import { Loader } from "@shared/ui/loader/Loader";
+import type { ReactElement } from "react";
+import { Navigate, useLocation } from "react-router-dom";
 
 type ProtectedRouteProps = {
-  children: React.ReactElement;
+  children: ReactElement;
   onlyUnAuth?: boolean;
 };
 
-export const ProtectedRoute = ({ children, onlyUnAuth = false }: ProtectedRouteProps) => {
-    const isAuthChecked = useSelector((state) => state.profile.isAuthChecked);
-    const isAuthenticated = useSelector((state) => state.profile.isAuthenticated);
-    const location = useLocation();
+const HOME_ROUTE = "/";
+const FALLBACK_AUTH_ROUTE = "/register";
 
-    if (!isAuthChecked) {
-        return <Loader />;
-    }
+export const ProtectedRoute = ({
+  children,
+  onlyUnAuth = false,
+}: ProtectedRouteProps) => {
+  const isAuthChecked = useAppSelector((state) => state.user.isAuthChecked);
+  const isAuthenticated = useAppSelector((state) =>
+    Boolean(state.user.authData),
+  );
+  const location = useLocation();
 
-    if (onlyUnAuth && isAuthenticated) {
-      const from  = location.state?.from || { pathname: '/' };
-      return <Navigate replace to={from} />;
-    }
+  if (!isAuthChecked) {
+    return <Loader />;
+  }
 
-    if (!onlyUnAuth && !isAuthenticated) {
-      return <Navigate replace to='/login' state={{from: location}}/>
-    } 
+  if (onlyUnAuth && isAuthenticated) {
+    const from = location.state?.from?.pathname ?? HOME_ROUTE;
 
-    return children;
-}
+    return <Navigate replace to={from} />;
+  }
+
+  if (!onlyUnAuth && !isAuthenticated) {
+    return (
+      <Navigate replace to={FALLBACK_AUTH_ROUTE} state={{ from: location }} />
+    );
+  }
+
+  return children;
+};

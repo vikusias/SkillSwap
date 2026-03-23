@@ -1,67 +1,59 @@
+import { Button } from "@shared/ui/Button/Button";
+import { Icon } from "@shared/ui/icon/Icon";
+import { Input } from "@shared/ui/Input/Input";
+import { Typography } from "@shared/ui/Typography/Typography";
 import clsx from "clsx";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 import {
   ComponentPropsWithoutRef,
   forwardRef,
-  useEffect,
   useId,
   useMemo,
   useState,
 } from "react";
-import ReactDatePicker, { registerLocale } from "react-datepicker";
-
-import { Button } from "@shared/ui/Button/Button";
-import { Icon } from "@shared/ui/icon/Icon";
-import { Input } from "@shared/ui/Input/Input";
+import ReactDatePicker from "react-datepicker";
 
 import styles from "./DatePicker.module.css";
-import type { DatePickerProps } from "./type";
+import type { DatePickerProps, DatePickerTranslations } from "./type";
 
-registerLocale("ru", ru);
+const DEFAULT_PAST_YEARS = 120;
+const DEFAULT_FUTURE_YEARS = 20;
+const WEEKDAY_LABELS: Record<string, string> = {
+  воскресенье: "вс",
+  понедельник: "пн",
+  вторник: "вт",
+  среда: "ср",
+  четверг: "чт",
+  пятница: "пт",
+  суббота: "сб",
+};
+const DEFAULT_TRANSLATIONS: DatePickerTranslations = {
+  placeholder: "Выберите дату",
+  previousMonthAriaLabel: "Предыдущий месяц",
+  nextMonthAriaLabel: "Следующий месяц",
+  monthSelectAriaLabel: "Месяц",
+  yearSelectAriaLabel: "Год",
+  clearButtonLabel: "Очистить",
+  cancelButtonLabel: "Отменить",
+  confirmButtonLabel: "Выбрать",
+};
 
-const YEARS_RANGE = 100;
-
-interface DateInputProps extends Omit<
-  ComponentPropsWithoutRef<typeof Input>,
-  "onChange"
-> {
-  onClick?: () => void;
-}
+type DateInputProps = Omit<ComponentPropsWithoutRef<typeof Input>, "onChange">;
 
 const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
-  (
-    {
-      value,
-      onClick,
-      placeholder,
-      disabled,
-      error,
-      label,
-      helperText,
-      id,
-      name,
-    },
-    ref,
-  ) => (
-    <div onClick={onClick}>
-      <Input
-        ref={ref}
-        id={id}
-        name={name}
-        value={typeof value === "string" ? value : ""}
-        onChange={() => undefined}
-        placeholder={placeholder}
-        disabled={disabled}
-        error={error}
-        label={label}
-        helperText={helperText}
-        rightIcon={
+  ({ value, rightIcon, ...props }, ref) => (
+    <Input
+      {...props}
+      ref={ref}
+      value={typeof value === "string" ? value : ""}
+      rightIcon={
+        rightIcon ?? (
           <Icon name="Calendar" size="m" className={styles.inputIcon} />
-        }
-        readOnly
-      />
-    </div>
+        )
+      }
+      readOnly
+    />
   ),
 );
 
@@ -73,12 +65,13 @@ export const DatePicker = ({
   label,
   helperText,
   error,
-  placeholder = "Выберите дату",
+  placeholder,
   disabled = false,
   minDate,
   maxDate,
   locale = ru,
-  dateFormat="dd.MMMM.yyyy", 
+  dateFormat = "dd.MM.yyyy",
+  translations,
   className,
   id,
   name,
@@ -88,24 +81,37 @@ export const DatePicker = ({
 }: DatePickerProps) => {
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  const resolvedTranslations = {
+    ...DEFAULT_TRANSLATIONS,
+    ...translations,
+  };
+  const resolvedPlaceholder = placeholder ?? resolvedTranslations.placeholder;
 
   const [isOpen, setIsOpen] = useState(false);
   const [draftDate, setDraftDate] = useState<Date | null>(value);
 
-  useEffect(() => {
-    if (!isOpen) {
-      setDraftDate(value);
-    }
-  }, [isOpen, value]);
-
   const years = useMemo(() => {
     const currentYear = new Date().getFullYear();
+    const startYear =
+      minDate?.getFullYear() ?? currentYear - DEFAULT_PAST_YEARS;
+    const endYear =
+      maxDate?.getFullYear() ?? currentYear + DEFAULT_FUTURE_YEARS;
+    const safeEndYear = Math.max(startYear, endYear);
 
     return Array.from(
-      { length: YEARS_RANGE },
-      (_, index) => currentYear - YEARS_RANGE / 2 + index,
+      { length: safeEndYear - startYear + 1 },
+      (_, index) => startYear + index,
     );
-  }, []);
+  }, [maxDate, minDate]);
+
+  const handleOpen = (): void => {
+    if (disabled || isOpen) {
+      return;
+    }
+
+    setDraftDate(value);
+    setIsOpen(true);
+  };
 
   const handleApply = (): void => {
     onChange(draftDate);
@@ -120,21 +126,21 @@ export const DatePicker = ({
   return (
     <div className={clsx(styles.root, className)}>
       <ReactDatePicker
+        id={inputId}
+        name={name}
         selected={isOpen ? draftDate : value}
         onChange={(date: Date | null) => setDraftDate(date)}
         onSelect={(date: Date | null) => setDraftDate(date)}
         open={isOpen}
-        onInputClick={() => setIsOpen(true)}
+        onInputClick={handleOpen}
         onClickOutside={handleCancel}
-        onCalendarOpen={() => {
-          setDraftDate(value);
-          setIsOpen(true);
-        }}
+        onFocus={handleOpen}
         onCalendarClose={() => setIsOpen(false)}
         locale={locale}
         minDate={minDate}
         maxDate={maxDate}
         dateFormat={dateFormat}
+        placeholderText={resolvedPlaceholder}
         disabled={disabled}
         required={required}
         closeOnScroll={closeOnScroll}
@@ -142,7 +148,9 @@ export const DatePicker = ({
         showPopperArrow={false}
         calendarClassName={styles.calendar}
         popperClassName={styles.popper}
-        formatWeekDay={(day: string) => day.slice(0, 2).toUpperCase()}
+        formatWeekDay={(day: string) =>
+          WEEKDAY_LABELS[day.toLowerCase()] ?? day.slice(0, 2).toLowerCase()
+        }
         renderCustomHeader={({
           date,
           changeYear,
@@ -165,7 +173,7 @@ export const DatePicker = ({
                 className={styles.navButton}
                 onClick={decreaseMonth}
                 disabled={prevMonthButtonDisabled}
-                aria-label="Предыдущий месяц"
+                aria-label={resolvedTranslations.previousMonthAriaLabel}
               >
                 <Icon name="ArrowSquareLeft" size="m" />
               </Button>
@@ -175,7 +183,7 @@ export const DatePicker = ({
                   className={styles.select}
                   value={date.getMonth()}
                   onChange={(event) => changeMonth(Number(event.target.value))}
-                  aria-label="Месяц"
+                  aria-label={resolvedTranslations.monthSelectAriaLabel}
                 >
                   {monthOptions.map((month) => (
                     <option key={month} value={month}>
@@ -190,7 +198,7 @@ export const DatePicker = ({
                   className={styles.select}
                   value={date.getFullYear()}
                   onChange={(event) => changeYear(Number(event.target.value))}
-                  aria-label="Год"
+                  aria-label={resolvedTranslations.yearSelectAriaLabel}
                 >
                   {years.map((year) => (
                     <option key={year} value={year}>
@@ -206,7 +214,7 @@ export const DatePicker = ({
                 className={styles.navButton}
                 onClick={increaseMonth}
                 disabled={nextMonthButtonDisabled}
-                aria-label="Следующий месяц"
+                aria-label={resolvedTranslations.nextMonthAriaLabel}
               >
                 <Icon name="ArrowSquareRight" size="m" />
               </Button>
@@ -214,15 +222,7 @@ export const DatePicker = ({
           );
         }}
         customInput={
-          <DateInput
-            id={inputId}
-            name={name}
-            label={label}
-            helperText={helperText}
-            error={error}
-            placeholder={placeholder}
-            disabled={disabled}
-          />
+          <DateInput label={label} helperText={helperText} error={error} />
         }
       >
         <div className={styles.footer}>
@@ -237,7 +237,9 @@ export const DatePicker = ({
                 setIsOpen(false);
               }}
             >
-              Очистить
+              <Typography as="span" variant="body1">
+                {resolvedTranslations.clearButtonLabel}
+              </Typography>
             </Button>
           ) : (
             <Button
@@ -246,7 +248,9 @@ export const DatePicker = ({
               className={styles.footerButton}
               onClick={handleCancel}
             >
-              Отменить
+              <Typography as="span" variant="body1">
+                {resolvedTranslations.cancelButtonLabel}
+              </Typography>
             </Button>
           )}
 
@@ -256,7 +260,9 @@ export const DatePicker = ({
             className={styles.footerButton}
             onClick={handleApply}
           >
-            Выбрать
+            <Typography as="span" variant="body1">
+              {resolvedTranslations.confirmButtonLabel}
+            </Typography>
           </Button>
         </div>
       </ReactDatePicker>

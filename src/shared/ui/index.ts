@@ -23,4 +23,4 @@ export type { FileUploaderProps } from "./file-uploader";
 export { MultiSelect } from "./multi-select";
 export type { MultiSelectProps, OptionType } from "./multi-select";
 export { DatePicker } from "./date-picker";
-export type { DatePickerProps } from "./date-picker";
+export type { DatePickerProps, DatePickerTranslations } from "./date-picker";

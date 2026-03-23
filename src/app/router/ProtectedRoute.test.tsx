@@ -1,103 +1,119 @@
-import { render } from '@testing-library/react';
-import { Provider } from 'react-redux';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { configureStore } from '@reduxjs/toolkit';
-import { ProtectedRoute } from './ProtectedRoute';
-import { rootReducer } from '@shared/store/store';
+import { configureStore } from "@reduxjs/toolkit";
+import { render } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { Provider } from "react-redux";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 
-export const renderWithProviders = (
+import { ProtectedRoute } from "./ProtectedRoute";
+
+const AUTH_USER = {
+  id: "1",
+  firstName: "Test",
+  email: "test@test.com",
+  avatar: "",
+  city: "Moscow",
+  age: 24,
+  likes: 0,
+  learningSkills: [],
+  offeringSkills: [],
+};
+
+const renderWithProviders = (
   route: string,
-  preloadedState: any,
-  element: React.ReactElement
+  preloadedState: unknown,
+  element: ReactElement,
+  protectedPath = "/protected",
 ) => {
-
-    const store = configureStore({
-        reducer: rootReducer,
-        preloadedState,
-    });
+  const store = configureStore({
+    reducer: {
+      user: (
+        state = {
+          authData: undefined,
+          isAuthChecked: false,
+        },
+      ) => state,
+    },
+    preloadedState,
+  });
 
   return render(
     <Provider store={store}>
       <MemoryRouter initialEntries={[route]}>
         <Routes>
           <Route path="/" element={<div>Home</div>} />
-          <Route path="/login" element={<div>Login Page</div>} />
-          <Route path="/protected" element={element} />
+          <Route path="/register" element={<div>Register Page</div>} />
+          <Route path={protectedPath} element={element} />
         </Routes>
       </MemoryRouter>
-    </Provider>
+    </Provider>,
   );
 };
 
-test('показывает Loader пока auth не проверен', () => {
+test("показывает Loader пока auth не проверен", () => {
   const { getByTestId } = renderWithProviders(
-    '/protected',
+    "/protected",
     {
-      profile: {
-        user: null,
+      user: {
+        authData: undefined,
         isAuthChecked: false,
-        isAuthenticated: false,
       },
     },
     <ProtectedRoute>
       <div>Protected</div>
-    </ProtectedRoute>
+    </ProtectedRoute>,
   );
 
-  expect(getByTestId('loader')).toBeInTheDocument();
+  expect(getByTestId("loader")).toBeInTheDocument();
 });
 
-test('показывает контент если авторизован', () => {
+test("показывает контент если авторизован", () => {
   const { getByText } = renderWithProviders(
-    '/protected',
+    "/protected",
     {
-      profile: {
-        user: { userid: '1', name: 'Test', email: 'test@test.com' },
+      user: {
+        authData: AUTH_USER,
         isAuthChecked: true,
-        isAuthenticated: true,
       },
     },
     <ProtectedRoute>
       <div>Protected Content</div>
-    </ProtectedRoute>
+    </ProtectedRoute>,
   );
 
-  expect(getByText('Protected Content')).toBeInTheDocument();
+  expect(getByText("Protected Content")).toBeInTheDocument();
 });
 
-test('редиректит с /login если уже авторизован', () => {
+test("редиректит с onlyUnAuth-маршрута на главную, если пользователь уже авторизован", () => {
   const { getByText } = renderWithProviders(
-    '/login',
+    "/auth-only",
     {
-      profile: {
-        user: { userid: '1', name: 'Test', email: 'test@test.com' },
+      user: {
+        authData: AUTH_USER,
         isAuthChecked: true,
-        isAuthenticated: true,
       },
     },
     <ProtectedRoute onlyUnAuth>
       <div>Login Form</div>
-    </ProtectedRoute>
+    </ProtectedRoute>,
+    "/auth-only",
   );
 
-  expect(getByText('Login Page')).toBeInTheDocument();
+  expect(getByText("Home")).toBeInTheDocument();
 });
 
-test('сохраняет from при редиректе', () => {
+test("редиректит неавторизованного пользователя на /register", () => {
   const { getByText } = renderWithProviders(
-    '/protected',
+    "/protected",
     {
-      profile: {
-        user: null,
+      user: {
+        authData: undefined,
         isAuthChecked: true,
-        isAuthenticated: false,
       },
     },
     <ProtectedRoute>
       <div>Protected</div>
-    </ProtectedRoute>
+    </ProtectedRoute>,
   );
 
-  expect(getByText('Login Page')).toBeInTheDocument();
+  expect(getByText("Register Page")).toBeInTheDocument();
 });
-

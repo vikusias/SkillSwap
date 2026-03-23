@@ -1,6 +1,7 @@
 import { Button, Icon, IconButton, ImageGallery, Typography } from "@shared/ui";
 import type { ImageGalleryImage } from "@shared/ui";
 import clsx from "clsx";
+
 import styles from "./SkillDetailsCard.module.css";
 
 export type SkillDetailsCardProps = {

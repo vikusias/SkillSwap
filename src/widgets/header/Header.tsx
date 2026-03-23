@@ -15,6 +15,7 @@ import {
 } from "@widgets/notification-widget/NotificationWidget";
 import clsx from "clsx";
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Header.module.css";
 import { SkillsMegaMenu } from "./ui/skills-mega-menu";
@@ -155,14 +156,14 @@ export const Header: React.FC<HeaderProps> = ({
 
       <nav className={styles.navGroup} aria-label="Основная навигация">
         {navigationItems.map((item) => (
-          <a
+          <Link
             key={`${item.label}-${item.href}`}
-            href={item.href}
+            to={item.href}
             className={styles.link}
           >
             <span>{item.label}</span>
             {item.iconName && <Icon name={item.iconName} size={16} />}
-          </a>
+          </Link>
         ))}
 
         <div ref={skillsMenuRef}>

@@ -1,11 +1,12 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { fetchAllUsers } from "./services/fetchAllUsers";
-import { UserSchema } from "./types";
+import { User, UserSchema } from "./types";
 
 const initialState: UserSchema = {
   isLoading: false,
   _inited: false,
+  isAuthChecked: false,
   usersList: [],
   page: 1,
   limit: 10,
@@ -17,6 +18,16 @@ export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
+    setAuthData: (state, action: PayloadAction<User>) => {
+      state.authData = action.payload;
+      state.isLoading = false;
+      state.isAuthChecked = true;
+    },
+    logout: (state) => {
+      state.authData = undefined;
+      state.isLoading = false;
+      state.isAuthChecked = true;
+    },
     /** Смена страницы пагинации (для подгрузки следующей порции). */
     setPage: (state, action: PayloadAction<number>) => {
       state.page = action.payload;

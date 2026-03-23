@@ -1,36 +1,37 @@
-import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { AppRouter } from './router';
-import { setAuthData, logout } from '@shared/store/slices/profileSlice';
+import { userActions } from "@entities/user";
+import { useAppDispatch } from "@shared/model";
+import { useEffect } from "react";
 
-import "./styles/index.css";
+import { AppRouter } from "./router";
 
 export const App = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    const initAuth = async () => {
-      try {
-        const token = localStorage.getItem('token');
+    try {
+      const token = localStorage.getItem("token");
 
-        if (!token) {
-          dispatch(logout());
-          return;
-        }
-
-        const user = {
-          userid: '1',
-          name: 'Diana',
-          email: 'test@test.com',
-        };
-
-        dispatch(setAuthData(user));
-      } catch (e) {
-        dispatch(logout());
+      if (!token) {
+        dispatch(userActions.logout());
+        return;
       }
-    };
 
-    initAuth();
+      dispatch(
+        userActions.setAuthData({
+          id: "1",
+          email: "test@test.com",
+          firstName: "Diana",
+          avatar: "",
+          city: "Moscow",
+          age: 24,
+          likes: 0,
+          learningSkills: [],
+          offeringSkills: [],
+        }),
+      );
+    } catch {
+      dispatch(userActions.logout());
+    }
   }, [dispatch]);
 
   return <AppRouter />;
