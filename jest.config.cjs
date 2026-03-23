@@ -28,6 +28,8 @@ module.exports = {
   },
   moduleNameMapper: {
     "\\.module\\.css$": "identity-obj-proxy",
+    "^(.+)\\.svg\\?react$": "<rootDir>/src/__mocks__/svgMock.tsx",
+    "^(.+)\\.(svg|png)$": "<rootDir>/src/__mocks__/fileMock.ts",
     "^@shared/ui/Icon$": "<rootDir>/src/__mocks__/iconMock.tsx",
     "^@shared/(.*)$": "<rootDir>/src/shared/$1",
     "^@app/(.*)$": "<rootDir>/src/app/$1",
@@ -35,8 +37,6 @@ module.exports = {
     "^@widgets/(.*)$": "<rootDir>/src/widgets/$1",
     "^@features/(.*)$": "<rootDir>/src/features/$1",
     "^@entities/(.*)$": "<rootDir>/src/entities/$1",
-    "^(.+)\\.svg\\?react$": "<rootDir>/src/__mocks__/svgMock.tsx",
-    "^(.+)\\.(svg|png)$": "<rootDir>/src/__mocks__/fileMock.ts",
   },
   transformIgnorePatterns: ["/node_modules/(?!(clsx)/)"],
   testMatch: ["**/*.test.{ts,tsx}"],
