@@ -34,6 +34,7 @@ export interface UserCardData {
   teachSkill?: UserCardTag | null;
   learningSkills?: UserCardTag[];
   likesCount?: number;
+  about?: string | null;
 }
 
 export interface UserCardProps {
@@ -42,6 +43,7 @@ export interface UserCardProps {
   avatarSize?: number | string;
   learningSkillsLimit?: number;
   className?: string;
+  viewMode?: "compact" | "detailed";
   onLikeToggle?: (userId: UserCardId, nextLiked: boolean) => void;
   onDetailsClick?: (userId: UserCardId) => void;
 }
@@ -85,6 +87,7 @@ export const UserCard = ({
   avatarSize = 100,
   learningSkillsLimit = DEFAULT_LEARNING_SKILLS_LIMIT,
   className,
+  viewMode = "compact",
   onLikeToggle,
   onDetailsClick,
 }: UserCardProps) => {
@@ -102,9 +105,18 @@ export const UserCard = ({
     onLikeToggle?.(user.id, !isLiked);
   };
 
-  const handleDetailsClick = (): void => {
+  /*const handleDetailsClick = (): void => {
     onDetailsClick?.(user.id);
-  };
+  };*/
+
+  const handleDetailsClick = (): void => {
+  if (isCompact) {
+    onDetailsClick?.(user.id);
+  }
+};
+
+  const isCompact = viewMode === "compact";
+  const isDetailed = viewMode === "detailed";
 
   return (
     <article className={clsx(styles.card, className)}>
@@ -133,7 +145,8 @@ export const UserCard = ({
             )}
           </div>
         </div>
-
+        
+        {isCompact && (
         <div className={styles.likeControl}>
           <Counter
             value={likesCount}
@@ -155,8 +168,17 @@ export const UserCard = ({
             }
           />
         </div>
+        )}
       </header>
-
+      {isDetailed && user.about?.trim() && (
+              <Typography
+                as="p"
+                variant="body1"
+                className={styles.about}
+              >
+                {user.about}
+              </Typography>
+            )}
       <div className={styles.content}>
         <section className={styles.section}>
           <Typography as="h4" variant="h4">
@@ -214,16 +236,17 @@ export const UserCard = ({
             </Typography>
           )}
         </section>
-
-        <Button
-          type="button"
-          variant="primary"
-          size="full"
-          className={styles.detailsButton}
-          onClick={handleDetailsClick}
-        >
-          Подробнее
-        </Button>
+          {isCompact && (
+            <Button
+              type="button"
+              variant="primary"
+              size="full"
+              className={styles.detailsButton}
+              onClick={handleDetailsClick}
+            >
+              Подробнее
+            </Button>
+          )}
       </div>
     </article>
   );
