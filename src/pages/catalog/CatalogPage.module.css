@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+}
+
+.sections {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}

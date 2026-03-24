@@ -1,3 +1,4 @@
+import { CatalogPage } from "@pages/catalog";
 import { NotFoundPage } from "@pages/not-found/NotFoundPage";
 import { ProfilePage } from "@pages/profile";
 import { RegistrationPage } from "@pages/registration/RegistrationPage";
@@ -13,7 +14,8 @@ type RouteConfig = {
 };
 
 export const routes: RouteConfig[] = [
-  { path: "/", element: <Navigate replace to="/register" /> },
+  { path: "/",
+    element: <CatalogPage /> },
   {
     path: "/register",
     element: <RegistrationPage />,

@@ -12,7 +12,7 @@ type ModeFilterPresenter = "Все" | "Хочу научиться" | "Могу 
 type GenderFilter = "Мужской" | "Женский" | null;
 
 // Получаемые фильтры
-type Filters = {
+export type Filters = {
   mode: ModeFilter;
   gender: GenderFilter;
   city: string[];
