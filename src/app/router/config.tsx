@@ -1,4 +1,5 @@
 import { NotFoundPage } from "@pages/not-found/NotFoundPage";
+import { OfferPage } from "@pages/offer";
 import { ProfilePage } from "@pages/profile";
 import { RegistrationPage } from "@pages/registration/RegistrationPage";
 import { ServerErrorPage } from "@pages/server-error/ServerErrorPage";
@@ -22,6 +23,10 @@ export const routes: RouteConfig[] = [
     path: "/profile",
     element: <ProfilePage />,
     isPrivate: true,
+  },
+  {
+    path: "/offers/:offerId",
+    element: <OfferPage />,
   },
   { path: "/500", element: <ServerErrorPage /> },
   { path: "*", element: <NotFoundPage /> },
