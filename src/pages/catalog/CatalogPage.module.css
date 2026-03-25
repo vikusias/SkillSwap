@@ -17,6 +17,18 @@
   gap: 32px;
 }
 
+.cardsLoader {
+  min-height: 368px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 12px;
+  background-color: var(--color-neutral-bg-surface);
+  box-shadow: 0 8px 24px rgb(37 48 23 / 8%);
+}
+
 .activeFiltersSection {
   display: flex;
   flex-direction: column;

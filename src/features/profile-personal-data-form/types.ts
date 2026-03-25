@@ -27,4 +27,7 @@ export interface ProfilePersonalDataFormProps {
   onChange: (patch: Partial<ProfilePersonalDataValue>) => void;
   onSubmit?: () => void;
   onChangePasswordClick?: () => void;
+  isPasswordEditVisible?: boolean;
+  passwordValue?: string;
+  onPasswordValueChange?: (nextPassword: string) => void;
 }

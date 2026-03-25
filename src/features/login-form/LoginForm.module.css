@@ -50,3 +50,9 @@
 .errorContainer {
   margin-top: 20px;
 }
+
+.hint {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.5;
+}

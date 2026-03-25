@@ -6,6 +6,15 @@ import {
 } from "@entities/user/ui/user-card";
 import { NotFoundPage } from "@pages/not-found/NotFoundPage";
 import {
+  readExchangeRequestedOfferIds,
+  writeExchangeRequestedOfferIds,
+} from "@shared/lib/session/exchangeRequests";
+import {
+  readFavoriteOfferIds,
+  writeFavoriteOfferIds,
+} from "@shared/lib/session/favorites";
+import { readProfileAboutByUserId } from "@shared/lib/profile/about";
+import {
   getCityById,
   getOfferById,
   getRelatedOffers,
@@ -14,16 +23,16 @@ import {
   getUserById,
   type MockOffer,
 } from "@shared/mocks";
+import { useAppSelector } from "@shared/model";
 import { Typography } from "@shared/ui/Typography/Typography";
 import { Footer } from "@widgets/footer";
 import { Header } from "@widgets/header";
 import { useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import styles from "./OfferPage.module.css";
 
-const HEADER_NAVIGATION_ITEMS = [{ label: "О проекте", href: "/profile" }];
-const RELATED_STORAGE_KEY_PREFIX = "skillswap-related-liked";
+const HEADER_NAVIGATION_ITEMS = [{ label: "О проекте" }];
 const RELATED_OFFERS_LIMIT = 4;
 const EMPTY_RELATED_TEXT = "Похожих предложений пока нет.";
 
@@ -76,7 +85,7 @@ const buildUserCardDataFromOffer = (
     age: author.age,
     avatarSrc: author.avatarSrc,
     avatarAlt: `Аватар пользователя ${author.name}`,
-    about: author.bio,
+    about: readProfileAboutByUserId(author.id) ?? author.bio,
     teachSkill: teachSkill
       ? {
           id: teachSkill.id,
@@ -89,73 +98,48 @@ const buildUserCardDataFromOffer = (
   };
 };
 
-const readRelatedLikes = (storageKey: string): Set<string> => {
-  if (typeof window === "undefined") {
-    return new Set();
-  }
-
-  try {
-    const raw = window.localStorage.getItem(storageKey);
-
-    if (!raw) {
-      return new Set();
-    }
-
-    const parsed = JSON.parse(raw);
-
-    if (!Array.isArray(parsed)) {
-      return new Set();
-    }
-
-    return new Set(
-      parsed.filter((value): value is string => typeof value === "string"),
-    );
-  } catch {
-    return new Set();
-  }
-};
-
-const writeRelatedLikes = (storageKey: string, likes: Set<string>): void => {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(Array.from(likes)));
-  } catch {
-    // Ignore localStorage errors to keep the page functional.
-  }
-};
-
 export const OfferPage = () => {
   const { offerId } = useParams<{ offerId: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
+  const authData = useAppSelector((state) => state.user.authData);
+  const isAuthenticated = Boolean(authData);
 
   const offer = useMemo(
     () => (offerId ? getOfferById(offerId) : undefined),
     [offerId],
   );
 
-  const storageKey = offer
-    ? `${RELATED_STORAGE_KEY_PREFIX}:${offer.id}`
-    : `${RELATED_STORAGE_KEY_PREFIX}:`;
-
   const [mainLikesByOfferId, setMainLikesByOfferId] = useState<
     Record<string, MainOfferLikeState>
   >({});
-  const [, setRelatedLikesVersion] = useState(0);
+  const [exchangeRequestedOfferIds, setExchangeRequestedOfferIds] = useState<
+    Set<string>
+  >(() => readExchangeRequestedOfferIds());
+  const [favoriteOfferIds, setFavoriteOfferIds] = useState<Set<string>>(() =>
+    readFavoriteOfferIds(),
+  );
 
   const category = offer ? getSkillCategoryById(offer.categoryId) : undefined;
   const subcategory = offer
     ? getSkillSubcategoryById(offer.subcategoryId)
     : undefined;
   const mainLikeState = offer ? mainLikesByOfferId[offer.id] : undefined;
-  const isMainLiked = mainLikeState?.isLiked ?? offer?.isLiked ?? false;
-  const mainLikesCount =
-    mainLikeState?.likesCount ?? Math.max(offer?.likesCount ?? 0, 0);
-  const relatedLikedIds = offer
-    ? readRelatedLikes(storageKey)
-    : new Set<string>();
+  const isMainInitiallyLiked = offer
+    ? favoriteOfferIds.has(offer.id) || offer.isLiked
+    : false;
+  const mainInitialLikesCount = offer
+    ? Math.max(
+        offer.likesCount + (isMainInitiallyLiked && !offer.isLiked ? 1 : 0),
+        0,
+      )
+    : 0;
+  const isMainLiked = mainLikeState?.isLiked ?? isMainInitiallyLiked;
+  const mainLikesCount = mainLikeState?.likesCount ?? mainInitialLikesCount;
+  const isExchangeRequested = offer
+    ? exchangeRequestedOfferIds.has(offer.id)
+    : false;
+  const isOwnOffer = offer ? authData?.id === offer.authorId : false;
 
   const authorCardData = useMemo(
     () => (offer ? buildUserCardDataFromOffer(offer, offer.id) : null),
@@ -194,12 +178,14 @@ export const OfferPage = () => {
       return;
     }
 
+    let nextIsLiked = false;
+
     setMainLikesByOfferId((previousState) => {
       const currentState = previousState[offer.id] ?? {
-        isLiked: offer.isLiked,
-        likesCount: Math.max(offer.likesCount, 0),
+        isLiked: isMainInitiallyLiked,
+        likesCount: mainInitialLikesCount,
       };
-      const nextIsLiked = !currentState.isLiked;
+      nextIsLiked = !currentState.isLiked;
 
       return {
         ...previousState,
@@ -212,31 +198,73 @@ export const OfferPage = () => {
         },
       };
     });
+
+    setFavoriteOfferIds((previousFavoriteIds) => {
+      const nextFavoriteIds = new Set(previousFavoriteIds);
+
+      if (nextIsLiked) {
+        nextFavoriteIds.add(offer.id);
+      } else {
+        nextFavoriteIds.delete(offer.id);
+      }
+
+      writeFavoriteOfferIds(nextFavoriteIds);
+
+      return nextFavoriteIds;
+    });
   };
 
   const handleRelatedLikeToggle = (
     relatedOfferId: UserCardId,
     nextLiked: boolean,
   ): void => {
-    if (!offer) {
-      return;
-    }
-
     const resolvedId = String(relatedOfferId);
-    const nextLikes = readRelatedLikes(storageKey);
 
-    if (nextLiked) {
-      nextLikes.add(resolvedId);
-    } else {
-      nextLikes.delete(resolvedId);
-    }
+    setFavoriteOfferIds((previousFavoriteIds) => {
+      const nextFavoriteIds = new Set(previousFavoriteIds);
 
-    writeRelatedLikes(storageKey, nextLikes);
-    setRelatedLikesVersion((previousValue) => previousValue + 1);
+      if (nextLiked) {
+        nextFavoriteIds.add(resolvedId);
+      } else {
+        nextFavoriteIds.delete(resolvedId);
+      }
+
+      writeFavoriteOfferIds(nextFavoriteIds);
+
+      return nextFavoriteIds;
+    });
   };
 
   const handleRelatedDetailsClick = (relatedOfferId: UserCardId): void => {
     navigate(`/offers/${String(relatedOfferId)}`);
+  };
+
+  const handleExchangeClick = (): void => {
+    if (!offer) {
+      return;
+    }
+
+    if (isOwnOffer) {
+      return;
+    }
+
+    if (!isAuthenticated) {
+      navigate("/login", { state: { from: location } });
+      return;
+    }
+
+    setExchangeRequestedOfferIds((previousIds) => {
+      if (previousIds.has(offer.id)) {
+        return previousIds;
+      }
+
+      const nextIds = new Set(previousIds);
+
+      nextIds.add(offer.id);
+      writeExchangeRequestedOfferIds(nextIds);
+
+      return nextIds;
+    });
   };
 
   if (!offer || !authorCardData) {
@@ -245,7 +273,21 @@ export const OfferPage = () => {
 
   return (
     <div className={styles.page}>
-      <Header navigationItems={HEADER_NAVIGATION_ITEMS} />
+      <Header
+        isAuth={Boolean(authData)}
+        user={
+          authData
+            ? {
+                name: authData.firstName,
+                avatar: authData.avatar,
+              }
+            : undefined
+        }
+        navigationItems={HEADER_NAVIGATION_ITEMS}
+        onFavoritesClick={() => navigate("/profile?tab=favorites")}
+        onLoginClick={() => navigate("/login")}
+        onRegisterClick={() => navigate("/register")}
+      />
 
       <main className={styles.main}>
         <div className={styles.content}>
@@ -271,7 +313,9 @@ export const OfferPage = () => {
                 onLikeToggle={handleMainLikeToggle}
                 onShareClick={noop}
                 onMoreClick={noop}
-                onExchangeClick={noop}
+                onExchangeClick={handleExchangeClick}
+                isExchangeRequested={isExchangeRequested}
+                isOwnOffer={isOwnOffer}
               />
             </div>
           </section>
@@ -287,7 +331,7 @@ export const OfferPage = () => {
                   <UserCard
                     key={item.offerId}
                     user={item.user}
-                    isLiked={relatedLikedIds.has(item.offerId)}
+                    isLiked={favoriteOfferIds.has(item.offerId)}
                     learningSkillsLimit={2}
                     onLikeToggle={handleRelatedLikeToggle}
                     onDetailsClick={handleRelatedDetailsClick}

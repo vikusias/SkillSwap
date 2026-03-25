@@ -85,3 +85,7 @@
 .full {
   inline-size: 100%;
 }
+
+.loader {
+  color: currentColor;
+}

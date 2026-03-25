@@ -1,4 +1,8 @@
-import { SkillDetailsCard } from "@entities";
+import {
+  SkillDetailsCard,
+  userActions,
+  type User as AuthUser,
+} from "@entities";
 import {
   RegistrationAccountStep,
   type RegistrationAccountStepErrors,
@@ -17,20 +21,29 @@ import {
 import LightBulbIllustration from "@shared/assets/icons/light-bulb.svg?react";
 import SchoolBoardIllustration from "@shared/assets/icons/school-board.svg?react";
 import UserInfoIllustration from "@shared/assets/icons/user info.svg?react";
+import { writeSessionAuthUser } from "@shared/lib/session/authSession";
+import { appendSessionMarketplaceItem } from "@shared/lib/session/marketplaceSession";
+import { writeSessionPasswordByUserId } from "@shared/lib/session/passwordSession";
+import { writeSessionRegisteredAccount } from "@shared/lib/session/registeredAccounts";
 import {
   categoryOptions,
   cityOptions,
+  getCityById,
   getSkillCategoryById,
   getSkillSubcategoryById,
   genderOptions,
   subcategoryOptions,
+  type MockOffer,
+  type MockUser,
 } from "@shared/mocks";
-import { Button, Icon, type ImageGalleryImage, Typography } from "@shared/ui";
+import { useAppDispatch } from "@shared/model";
+import { type ImageGalleryImage } from "@shared/ui";
 import { Modal } from "@shared/ui/modal/modal";
 import { RegistrationProgress } from "@shared/ui/registration-progress";
 import { AuthShell } from "@widgets/auth-shell";
 import clsx from "clsx";
 import { startTransition, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   buildRegistrationSubmissionPayload,
@@ -119,13 +132,181 @@ const STEP_COPY = {
   },
 } as const;
 
+const DEFAULT_BIO_TEXT =
+  "Недавно присоединился к SkillSwap и открыт к обмену знаниями.";
+const DEFAULT_AVATAR_PLACEHOLDER = "/avatar-placeholder.svg";
+const PROFILE_STORAGE_KEY_PREFIX = "skillswap-profile-personal-data";
+
+const resolveGenderId = (genderValue: string): string => {
+  if (genderValue === "male" || genderValue === "female") {
+    return genderValue;
+  }
+
+  return "unspecified";
+};
+
+const getAgeFromBirthDate = (birthDate: Date | null): number => {
+  if (!birthDate) {
+    return 18;
+  }
+
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const monthDifference = today.getMonth() - birthDate.getMonth();
+  const hasBirthdayPassed =
+    monthDifference > 0 ||
+    (monthDifference === 0 && today.getDate() >= birthDate.getDate());
+
+  if (!hasBirthdayPassed) {
+    age -= 1;
+  }
+
+  return Math.max(age, 0);
+};
+
+const readFileAsDataUrl = (file: File): Promise<string | null> =>
+  new Promise((resolve) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      resolve(typeof reader.result === "string" ? reader.result : null);
+    };
+
+    reader.onerror = () => resolve(null);
+
+    reader.readAsDataURL(file);
+  });
+
+const getGalleryFromFiles = async (files: File[]): Promise<string[]> => {
+  const galleryCandidates = await Promise.all(files.map(readFileAsDataUrl));
+
+  return galleryCandidates.filter((galleryItem): galleryItem is string =>
+    Boolean(galleryItem),
+  );
+};
+
+const getFirstName = (fullName: string): string => {
+  const [firstName] = fullName.trim().split(/\s+/);
+
+  return firstName || "Пользователь";
+};
+
+const buildSessionMarketplaceItem = async (
+  state: RegistrationState,
+): Promise<{ user: MockUser; offer: MockOffer }> => {
+  const uniqueSuffix = `${Date.now()}-${Math.floor(Math.random() * 10_000)}`;
+  const userId = `session-user-${uniqueSuffix}`;
+  const offerId = `session-offer-${uniqueSuffix}`;
+  const genderId = resolveGenderId(state.profile.gender);
+  const gallery = await getGalleryFromFiles(state.skill.files);
+  const avatarSrc = state.profile.avatarPreview ?? DEFAULT_AVATAR_PLACEHOLDER;
+  const description = state.skill.description.trim();
+
+  return {
+    user: {
+      id: userId,
+      name: state.profile.name.trim() || "Новый пользователь",
+      cityId: state.profile.city,
+      age: getAgeFromBirthDate(state.profile.birthDate),
+      genderId,
+      avatarSrc,
+      bio: description || DEFAULT_BIO_TEXT,
+      learningSkillIds: state.profile.learnSubcategory,
+    },
+    offer: {
+      id: offerId,
+      authorId: userId,
+      title: state.skill.skillName.trim() || "Новый навык",
+      categoryId: state.skill.teachCategory,
+      subcategoryId: state.skill.teachSubcategory,
+      createdAt: new Date().toISOString(),
+      description,
+      gallery,
+      likesCount: 0,
+      isLiked: false,
+    },
+  };
+};
+
+const buildAuthUserFromRegistration = (
+  state: RegistrationState,
+  sessionItem: { user: MockUser; offer: MockOffer },
+): AuthUser => ({
+  id: sessionItem.user.id,
+  email: state.account.email.trim().toLowerCase(),
+  firstName: getFirstName(state.profile.name),
+  avatar: sessionItem.user.avatarSrc,
+  city: getCityById(state.profile.city)?.title ?? "Не указан",
+  age: sessionItem.user.age,
+  likes: 0,
+  learningSkills: state.profile.learnSubcategory
+    .map((skillId) => {
+      const skill = getSkillSubcategoryById(skillId);
+
+      if (!skill) {
+        return null;
+      }
+
+      return {
+        categoryId: skill.categoryId,
+        subCategoryId: skill.id,
+        name: skill.title,
+      };
+    })
+    .filter(
+      (learningSkill): learningSkill is AuthUser["learningSkills"][number] =>
+        Boolean(learningSkill),
+    ),
+  offeringSkills: [
+    {
+      id: sessionItem.offer.id,
+      name: sessionItem.offer.title,
+      categoryId: sessionItem.offer.categoryId,
+      subCategoryId: sessionItem.offer.subcategoryId,
+      description: sessionItem.offer.description,
+      gallery: sessionItem.offer.gallery,
+    },
+  ],
+});
+
+const writeProfilePersonalDataAfterRegistration = (
+  state: RegistrationState,
+  authUser: AuthUser,
+): void => {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const profileStorageKey = `${PROFILE_STORAGE_KEY_PREFIX}:${authUser.id}`;
+
+  try {
+    window.localStorage.setItem(
+      profileStorageKey,
+      JSON.stringify({
+        email: authUser.email,
+        name: state.profile.name.trim(),
+        birthDate: state.profile.birthDate
+          ? state.profile.birthDate.toISOString()
+          : null,
+        gender: state.profile.gender,
+        city: state.profile.city,
+        about: state.skill.description.trim(),
+        avatarPreview: state.profile.avatarPreview,
+      }),
+    );
+  } catch {
+    // Keep registration flow functional when storage is unavailable.
+  }
+};
+
 export const RegistrationPage = () => {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(1);
   const [registrationState, setRegistrationState] =
     useState<RegistrationState>(INITIAL_STATE);
   const [validatedSteps, setValidatedSteps] = useState(INITIAL_VALIDATED_STEPS);
   const [isReviewModalOpened, setIsReviewModalOpened] = useState(false);
-  const [isSuccessModalOpened, setIsSuccessModalOpened] = useState(false);
 
   const updateSection =
     <Section extends keyof RegistrationState>(section: Section) =>
@@ -238,13 +419,27 @@ export const RegistrationPage = () => {
   const submitRegistrationDraft = () =>
     buildRegistrationSubmissionPayload(registrationState);
 
-  const handleReviewConfirm = () => {
+  const handleReviewConfirm = async () => {
     submitRegistrationDraft();
-    setIsReviewModalOpened(false);
-    setIsSuccessModalOpened(true);
-  };
 
-  const handleSuccessClose = () => setIsSuccessModalOpened(false);
+    const sessionMarketplaceItem =
+      await buildSessionMarketplaceItem(registrationState);
+
+    appendSessionMarketplaceItem(sessionMarketplaceItem);
+
+    const authUser = buildAuthUserFromRegistration(
+      registrationState,
+      sessionMarketplaceItem,
+    );
+
+    writeSessionAuthUser(authUser);
+    writeSessionPasswordByUserId(authUser.id, registrationState.account.password);
+    writeSessionRegisteredAccount(authUser.email, authUser.id);
+    writeProfilePersonalDataAfterRegistration(registrationState, authUser);
+    dispatch(userActions.setAuthData(authUser));
+    setIsReviewModalOpened(false);
+    navigate("/", { replace: true });
+  };
 
   const currentCopy = STEP_COPY[currentStep as keyof typeof STEP_COPY];
   const skillSubcategoryOptions = subcategoryOptions.filter(
@@ -347,35 +542,6 @@ export const RegistrationPage = () => {
             onConfirmClick={handleReviewConfirm}
             className={styles.reviewCard}
           />
-        </div>
-      </Modal>
-
-      <Modal isModalOpened={isSuccessModalOpened} onClose={handleSuccessClose}>
-        <div className={styles.successModalContent}>
-          <Icon
-            name="Done"
-            size={80}
-            color="var(--color-brand-green-dark)"
-            ariaLabel="Предложение создано"
-            className={styles.successIcon}
-          />
-          <div className={styles.successText}>
-            <Typography as="h2" variant="h2">
-              Ваше предложение создано
-            </Typography>
-            <Typography as="p" variant="body1" color="secondary">
-              Сейчас данные не отправляются на сервер, но сценарий подтверждения
-              уже готов к подключению сохранения.
-            </Typography>
-          </div>
-          <Button
-            variant="primary"
-            size="full"
-            className={styles.successButton}
-            onClick={handleSuccessClose}
-          >
-            Понятно
-          </Button>
         </div>
       </Modal>
     </AuthShell>

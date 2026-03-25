@@ -90,14 +90,7 @@ export const NotificationWidget = ({
   const handleNavigate = (item: NotificationItem): void => {
     onMarkAsRead?.(item.id);
 
-    if (onNavigate) {
-      onNavigate(item);
-      return;
-    }
-
-    if (item.href && typeof window !== "undefined") {
-      window.open(item.href, "_self");
-    }
+    onNavigate?.(item);
   };
 
   const renderItem = (item: NotificationItem) => (
@@ -147,7 +140,7 @@ export const NotificationWidget = ({
           className={styles.headerActionButton}
           onClick={onReadAll}
         >
-          Прочитать все
+          Посмотреть все
         </Button>
       </div>
 

@@ -20,6 +20,8 @@ export type SkillDetailsCardProps = {
   onShareClick?: () => void;
   onMoreClick?: () => void;
   onExchangeClick?: () => void;
+  isExchangeRequested?: boolean;
+  isOwnOffer?: boolean;
   onEditClick?: () => void;
   onConfirmClick?: () => void;
   className?: string;
@@ -40,12 +42,20 @@ export const SkillDetailsCard = ({
   onShareClick,
   onMoreClick,
   onExchangeClick,
+  isExchangeRequested = false,
+  isOwnOffer = false,
   onEditClick,
   onConfirmClick,
   className,
 }: SkillDetailsCardProps) => {
   const isReview = mode === "review";
   const categoryText = [category, subcategory].filter(Boolean).join(" / ");
+  const isExchangeButtonDisabled = isExchangeRequested || isOwnOffer;
+  const exchangeButtonLabel = isExchangeRequested
+    ? "Обмен предложен"
+    : isOwnOffer
+      ? "Ваше предложение"
+      : "Предложить обмен";
 
   return (
     <article className={clsx(styles.skillCard, className)}>
@@ -107,8 +117,18 @@ export const SkillDetailsCard = ({
                 </Button>
               </>
             ) : (
-              <Button variant="primary" size="full" onClick={onExchangeClick}>
-                Предложить обмен
+              <Button
+                variant={isExchangeButtonDisabled ? "secondary" : "primary"}
+                size="full"
+                onClick={onExchangeClick}
+                disabled={isExchangeButtonDisabled}
+                leftIcon={
+                  isExchangeRequested ? (
+                    <Icon name="Clock" size="m" />
+                  ) : undefined
+                }
+              >
+                {exchangeButtonLabel}
               </Button>
             )}
           </div>

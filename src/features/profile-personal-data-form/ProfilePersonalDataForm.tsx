@@ -37,6 +37,9 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
   onChange,
   onSubmit,
   onChangePasswordClick,
+  isPasswordEditVisible = false,
+  passwordValue = "",
+  onPasswordValueChange,
 }) => {
   const findOption = useCallback(
     (options: OptionType[], val: string) =>
@@ -113,6 +116,20 @@ export const ProfilePersonalDataForm: FC<ProfilePersonalDataFormProps> = ({
             >
               Изменить пароль
             </Button>
+
+            {isPasswordEditVisible && (
+              <Input
+                label="Пароль"
+                id="password"
+                type="password"
+                value={passwordValue}
+                onValueChange={(nextPassword) =>
+                  onPasswordValueChange?.(nextPassword)
+                }
+                disabled={disabled}
+                placeholder="Введите пароль"
+              />
+            )}
           </div>
           <div className={styles.field}>
             <Input
