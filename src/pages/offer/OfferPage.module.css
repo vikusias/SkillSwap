@@ -1,0 +1,50 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 24px 32px 72px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1368px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.heroSection {
+  display: grid;
+  grid-template-columns: 324px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.authorColumn {
+  min-width: 0;
+}
+
+.offerColumn {
+  min-width: 0;
+}
+
+.relatedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.relatedTitle {
+  margin: 0;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}

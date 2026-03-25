@@ -75,6 +75,10 @@
   height: 24px;
 }
 
+.likeControlOnlyButton {
+  min-width: auto;
+}
+
 .likeButton {
   flex-shrink: 0;
 }

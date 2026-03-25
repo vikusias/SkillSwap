@@ -1,5 +1,6 @@
 import { Button, Icon, IconButton, ImageGallery, Typography } from "@shared/ui";
 import type { ImageGalleryImage } from "@shared/ui";
+import { Counter } from "@shared/ui/Counter";
 import clsx from "clsx";
 
 import styles from "./SkillDetailsCard.module.css";
@@ -12,6 +13,7 @@ export type SkillDetailsCardProps = {
   description: string;
   images: ImageGalleryImage[];
   isLiked?: boolean;
+  likesCount?: number;
   reviewTitle?: string;
   reviewSubtitle?: string;
   onLikeToggle?: () => void;
@@ -31,6 +33,7 @@ export const SkillDetailsCard = ({
   description,
   images,
   isLiked = false,
+  likesCount = 0,
   reviewTitle = "Ваше предложение",
   reviewSubtitle = "Пожалуйста, проверьте и подтвердите правильность данных",
   onLikeToggle,
@@ -114,19 +117,25 @@ export const SkillDetailsCard = ({
         <div className={styles.rightSection}>
           {!isReview && (
             <div className={styles.iconsBar}>
-              {/* 
-                Логика иконки лайка:
-                если isLiked = true → activeIcon="LikeActive"
-                если isLiked = false → activeIcon="Like"
-              */}
-              <IconButton
-                icon="Like"
-                activeIcon={isLiked ? "LikeActive" : "Like"}
-                isActive={isLiked}
-                size="m"
-                onClick={onLikeToggle}
-                aria-label="Нравится"
-              />
+              <div className={styles.likeControl}>
+                <Counter
+                  value={Math.max(likesCount, 0)}
+                  className={styles.likesCounter}
+                  showZero
+                />
+                <IconButton
+                  icon="Like"
+                  activeIcon="LikeActive"
+                  isActive={isLiked}
+                  size="m"
+                  onClick={onLikeToggle}
+                  aria-label={
+                    isLiked
+                      ? "Убрать предложение из избранного"
+                      : "Добавить предложение в избранное"
+                  }
+                />
+              </div>
               <IconButton
                 icon="Share"
                 size="m"

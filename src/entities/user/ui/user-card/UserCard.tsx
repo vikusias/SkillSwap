@@ -42,6 +42,7 @@ export interface UserCardProps {
   isLiked: boolean;
   avatarSize?: number | string;
   learningSkillsLimit?: number;
+  showLikesCounter?: boolean;
   className?: string;
   viewMode?: "compact" | "detailed";
   onLikeToggle?: (userId: UserCardId, nextLiked: boolean) => void;
@@ -86,6 +87,7 @@ export const UserCard = ({
   isLiked,
   avatarSize = 100,
   learningSkillsLimit = DEFAULT_LEARNING_SKILLS_LIMIT,
+  showLikesCounter = true,
   className,
   viewMode = "compact",
   onLikeToggle,
@@ -105,18 +107,15 @@ export const UserCard = ({
     onLikeToggle?.(user.id, !isLiked);
   };
 
-  /*const handleDetailsClick = (): void => {
-    onDetailsClick?.(user.id);
-  };*/
-
-  const handleDetailsClick = (): void => {
-  if (isCompact) {
-    onDetailsClick?.(user.id);
-  }
-};
-
   const isCompact = viewMode === "compact";
   const isDetailed = viewMode === "detailed";
+  const shouldShowLikeCounter = isCompact && showLikesCounter;
+
+  const handleDetailsClick = (): void => {
+    if (isCompact) {
+      onDetailsClick?.(user.id);
+    }
+  };
 
   return (
     <article className={clsx(styles.card, className)}>
@@ -145,40 +144,42 @@ export const UserCard = ({
             )}
           </div>
         </div>
-        
         {isCompact && (
-        <div className={styles.likeControl}>
-          <Counter
-            value={likesCount}
-            className={styles.likesCounter}
-            showZero
-          />
+          <div
+            className={clsx(
+              styles.likeControl,
+              !shouldShowLikeCounter && styles.likeControlOnlyButton,
+            )}
+          >
+            {shouldShowLikeCounter && (
+              <Counter
+                value={likesCount}
+                className={styles.likesCounter}
+                showZero
+              />
+            )}
 
-          <IconButton
-            icon="Like"
-            activeIcon="LikeActive"
-            isActive={isLiked}
-            size="m"
-            className={styles.likeButton}
-            onClick={handleLikeToggle}
-            aria-label={
-              isLiked
-                ? "Убрать пользователя из избранного"
-                : "Добавить пользователя в избранное"
-            }
-          />
-        </div>
+            <IconButton
+              icon="Like"
+              activeIcon="LikeActive"
+              isActive={isLiked}
+              size="m"
+              className={styles.likeButton}
+              onClick={handleLikeToggle}
+              aria-label={
+                isLiked
+                  ? "Убрать пользователя из избранного"
+                  : "Добавить пользователя в избранное"
+              }
+            />
+          </div>
         )}
       </header>
       {isDetailed && user.about?.trim() && (
-              <Typography
-                as="p"
-                variant="body1"
-                className={styles.about}
-              >
-                {user.about}
-              </Typography>
-            )}
+        <Typography as="p" variant="body1" className={styles.about}>
+          {user.about}
+        </Typography>
+      )}
       <div className={styles.content}>
         <section className={styles.section}>
           <Typography as="h4" variant="h4">
@@ -236,17 +237,17 @@ export const UserCard = ({
             </Typography>
           )}
         </section>
-          {isCompact && (
-            <Button
-              type="button"
-              variant="primary"
-              size="full"
-              className={styles.detailsButton}
-              onClick={handleDetailsClick}
-            >
-              Подробнее
-            </Button>
-          )}
+        {isCompact && (
+          <Button
+            type="button"
+            variant="primary"
+            size="full"
+            className={styles.detailsButton}
+            onClick={handleDetailsClick}
+          >
+            Подробнее
+          </Button>
+        )}
       </div>
     </article>
   );
