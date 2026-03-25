@@ -26,6 +26,12 @@
     "id": "recommended",
     "title": "Рекомендуем",
     "offerIds": [
+      "offer-drums-ivan",
+      "offer-english-anna",
+      "offer-business-plan-maksim",
+      "offer-yoga-ilona",
+      "offer-time-management-mikhail",
+      "offer-healthy-habits-maria",
       "offer-illustration-viktoria",
       "offer-french-elizaveta",
       "offer-home-plants-viktoria",
@@ -34,7 +40,12 @@
       "offer-meditation-sofia",
       "offer-cooking-ekaterina",
       "offer-spanish-darya",
-      "offer-interview-skills-alla"
+      "offer-interview-skills-alla",
+      "offer-productivity-nikita",
+      "offer-aesthetic-photo-polina",
+      "offer-habits-artem",
+      "offer-writing-alina",
+      "offer-processes-sergey"
     ]
   }
 ]

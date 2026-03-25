@@ -1,9 +1,9 @@
 .container {
   display: flex;
-  padding: 0.75rem;
   flex-wrap: wrap;
-  min-block-size: 3.125rem;
-  background-color: #fff;
+  min-block-size: auto;
+  padding: 0;
+  background-color: transparent;
   inline-size: 100%;
 }
 

@@ -51,6 +51,7 @@ export type MockOffer = {
   title: string;
   categoryId: string;
   subcategoryId: string;
+  createdAt: string;
   description: string;
   gallery: string[];
   likesCount: number;

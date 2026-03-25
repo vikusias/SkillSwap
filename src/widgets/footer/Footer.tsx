@@ -1,8 +1,8 @@
 import { Logo, Typography } from "@shared/ui";
+import clsx from "clsx";
 import React from "react";
 
 import styles from "./Footer.module.css";
-import clsx from "clsx";
 
 const FOOTER_LINKS = [
   { label: "О проекте", href: "#" },
