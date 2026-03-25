@@ -156,19 +156,24 @@ export const CatalogPage = () => {
         />
 
         <main className={styles.sections}>
-          {sections.map((section) => (
-            <CardsSection
+          {sections.map((section, index) => {
+            const isLast = index === sections.length - 1;
+
+            return (
+              <CardsSection
               key={section.title}
               title={section.title}
               items={section.items}
               onLikeToggle={(id, next) =>
                 setLiked((prev) => ({ ...prev, [id]: next }))
               }
+              showActionButton={!isLast}
               onDetailsClick={(id) =>
                 console.log("open user", id)
               }
             />
-          ))}
+            )
+          })}
         </main>
       </div>
       <Footer className={styles.footer}/>
