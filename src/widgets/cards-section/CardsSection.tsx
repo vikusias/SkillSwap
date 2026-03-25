@@ -18,6 +18,7 @@ const MAX_VISIBLE_CARDS = 3;
 export interface CardsSectionItem {
   user: UserCardData;
   isLiked: boolean;
+  isExchangeRequested?: boolean;
 }
 
 export interface CardsSectionProps {
@@ -117,6 +118,7 @@ export const CardsSection = ({
               key={item.user.id}
               user={item.user}
               isLiked={item.isLiked}
+              isExchangeRequested={item.isExchangeRequested}
               avatarSize={avatarSize}
               learningSkillsLimit={learningSkillsLimit}
               onLikeToggle={onLikeToggle}

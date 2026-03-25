@@ -3,6 +3,7 @@ import { FC } from "react";
 
 import styles from "./Button.module.css";
 import { ButtonProps } from "./types";
+import { Loader } from "../loader";
 
 export const Button: FC<ButtonProps> = ({
   children,
@@ -24,16 +25,17 @@ export const Button: FC<ButtonProps> = ({
         [styles.primary]: variant === "primary",
         [styles.secondary]: variant === "secondary",
         [styles.tertiary]: variant === "tertiary",
-        [styles.disabled]: disabled,
+        [styles.disabled]: disabled || Boolean(isLoading),
       },
       className,
     )}
     type={type}
-    disabled={disabled}
+    disabled={disabled || Boolean(isLoading)}
+    aria-busy={isLoading || undefined}
     {...restProps}
   >
     {isLoading ? (
-      <p>здесь должен быть лоадер</p>
+      <Loader size="sm" className={styles.loader} />
     ) : (
       <>
         {leftIcon && leftIcon}

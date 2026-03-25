@@ -1,11 +1,40 @@
-import { userActions, type User as AuthUser } from "@entities/user";
+import {
+  UserCard,
+  type User as AuthUser,
+  type UserCardData,
+  type UserCardId,
+  userActions,
+} from "@entities";
 import {
   ProfilePersonalDataForm,
   type ProfilePersonalDataValue,
 } from "@features/profile-personal-data-form";
 import { Request, MessageText, Like, Idea, User } from "@shared/assets/icons";
-import { cityOptions, genderOptions } from "@shared/mocks";
+import {
+  clearSessionAuthUser,
+  writeSessionAuthUser,
+} from "@shared/lib/session/authSession";
+import {
+  readFavoriteOfferIds,
+  writeFavoriteOfferIds,
+} from "@shared/lib/session/favorites";
+import { readProfileAboutByUserId } from "@shared/lib/profile/about";
+import {
+  getDefaultPassword,
+  readSessionPasswordByUserId,
+  writeSessionPasswordByUserId,
+} from "@shared/lib/session/passwordSession";
+import {
+  cityOptions,
+  genderOptions,
+  getCityById,
+  getOfferById,
+  getSkillCategoryById,
+  getSkillSubcategoryById,
+  getUserById,
+} from "@shared/mocks";
 import { useAppDispatch, useAppSelector } from "@shared/model";
+import { Button, Typography } from "@shared/ui";
 import { Footer } from "@widgets/footer";
 import { Header } from "@widgets/header";
 import {
@@ -13,7 +42,8 @@ import {
   type ProfileSidebarItem,
   type ProfileSidebarItemId,
 } from "@widgets/profile-sidebar";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   areProfilePersonalDataEqual,
@@ -56,10 +86,83 @@ const SIDEBAR_ITEMS: ProfileSidebarItem[] = [
   },
 ];
 
-const HEADER_NAVIGATION_ITEMS = [{ label: "О проекте", href: "/profile" }];
+const HEADER_NAVIGATION_ITEMS = [{ label: "О проекте" }];
+
+const EMPTY_FAVORITES_TEXT =
+  "Вы пока не добавили пользователей в избранное.";
+const EMPTY_SKILLS_TEXT = "У вас пока нет добавленных навыков.";
+const EMPTY_SECTION_TEXT = "Этот раздел пока находится в разработке.";
+
+const resolveProfileTab = (
+  tabValue: string | null,
+): ProfileSidebarItemId => {
+  switch (tabValue) {
+    case "requests":
+    case "exchanges":
+    case "favorites":
+    case "skills":
+    case "personal-data":
+      return tabValue;
+    default:
+      return "personal-data";
+  }
+};
+
+const buildFavoriteCard = (offerId: string): UserCardData | null => {
+  const offer = getOfferById(offerId);
+
+  if (!offer) {
+    return null;
+  }
+
+  const user = getUserById(offer.authorId);
+
+  if (!user) {
+    return null;
+  }
+
+  const city = getCityById(user.cityId)?.title;
+  const teachSkill = getSkillSubcategoryById(offer.subcategoryId);
+  const learningSkills = user.learningSkillIds
+    .map((skillId) => {
+      const skill = getSkillSubcategoryById(skillId);
+
+      if (!skill) {
+        return null;
+      }
+
+      return {
+        id: skill.id,
+        label: skill.title,
+        color: skill.categoryTagColor,
+      };
+    })
+    .filter((skill): skill is NonNullable<typeof skill> => Boolean(skill));
+
+  return {
+    id: offer.id,
+    name: user.name,
+    city,
+    age: user.age,
+    avatarSrc: user.avatarSrc,
+    avatarAlt: `Аватар пользователя ${user.name}`,
+    about: readProfileAboutByUserId(user.id) ?? user.bio,
+    teachSkill: teachSkill
+      ? {
+          id: teachSkill.id,
+          label: teachSkill.title,
+          color: teachSkill.categoryTagColor,
+        }
+      : null,
+    learningSkills,
+    likesCount: offer.likesCount,
+  };
+};
 
 const ProfilePageContent = ({ authData }: { authData: AuthUser }) => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const storageKey = getProfileStorageKey(authData.id);
   const initialValue = useMemo<ProfilePersonalDataValue>(() => {
     const baseValue = createProfilePersonalDataValue(authData, cityOptions);
@@ -81,14 +184,36 @@ const ProfilePageContent = ({ authData }: { authData: AuthUser }) => {
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const [activeItemId, setActiveItemId] =
-    useState<ProfileSidebarItemId>("personal-data");
+    useState<ProfileSidebarItemId>(resolveProfileTab(searchParams.get("tab")));
+  const [isPasswordEditVisible, setIsPasswordEditVisible] = useState(false);
+  const [savedPassword, setSavedPassword] = useState(
+    () => readSessionPasswordByUserId(authData.id) ?? getDefaultPassword(),
+  );
+  const [passwordValue, setPasswordValue] = useState(savedPassword);
+  const [favoriteOfferIds, setFavoriteOfferIds] = useState<Set<string>>(() =>
+    readFavoriteOfferIds(),
+  );
 
   const validationErrors = useMemo(
     () =>
       hasAttemptedSubmit ? validateProfilePersonalData(formValue) : undefined,
     [formValue, hasAttemptedSubmit],
   );
-  const isDirty = !areProfilePersonalDataEqual(formValue, savedValue);
+  const isPasswordDirty =
+    isPasswordEditVisible && passwordValue.trim() !== savedPassword;
+  const isDirty = !areProfilePersonalDataEqual(formValue, savedValue) || isPasswordDirty;
+
+  const favoriteCards = Array.from(favoriteOfferIds)
+    .map(buildFavoriteCard)
+    .filter((card): card is UserCardData => Boolean(card));
+
+  useEffect(() => {
+    const nextTab = resolveProfileTab(searchParams.get("tab"));
+
+    setActiveItemId((previousTab) =>
+      previousTab === nextTab ? previousTab : nextTab,
+    );
+  }, [searchParams]);
 
   const handleChange = (patch: Partial<ProfilePersonalDataValue>) => {
     setFormValue((prevState) => ({
@@ -101,12 +226,25 @@ const ProfilePageContent = ({ authData }: { authData: AuthUser }) => {
     }
   };
 
+  const handlePasswordChange = (nextPassword: string) => {
+    setPasswordValue(nextPassword);
+
+    if (saveMessage) {
+      setSaveMessage("");
+    }
+  };
+
   const handleSubmit = () => {
     const nextErrors = validateProfilePersonalData(formValue);
 
     setHasAttemptedSubmit(true);
 
     if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+
+    if (isPasswordEditVisible && !passwordValue.trim()) {
+      setSaveMessage("Введите пароль");
       return;
     }
 
@@ -126,26 +264,70 @@ const ProfilePageContent = ({ authData }: { authData: AuthUser }) => {
       // Ignore storage errors and still keep the UI in sync.
     }
 
+    const updatedAuthData: AuthUser = {
+      ...authData,
+      email: persistedValue.email,
+      firstName: persistedValue.name,
+      avatar: persistedValue.avatarPreview ?? "",
+      city: resolvedCity,
+    };
+
+    if (isPasswordDirty) {
+      const nextPassword = passwordValue.trim();
+
+      writeSessionPasswordByUserId(authData.id, nextPassword);
+      setSavedPassword(nextPassword);
+      setPasswordValue(nextPassword);
+    }
+
     setSavedValue(persistedValue);
     setFormValue(persistedValue);
     setHasAttemptedSubmit(false);
     setSaveMessage("Данные сохранены");
 
-    dispatch(
-      userActions.setAuthData({
-        ...authData,
-        email: persistedValue.email,
-        firstName: persistedValue.name,
-        avatar: persistedValue.avatarPreview ?? "",
-        city: resolvedCity,
-      }),
-    );
+    dispatch(userActions.setAuthData(updatedAuthData));
+    writeSessionAuthUser(updatedAuthData);
   };
 
   const handleSidebarItemClick = (itemId: ProfileSidebarItemId) => {
-    if (itemId === "personal-data") {
-      setActiveItemId("personal-data");
+    setActiveItemId(itemId);
+    setSearchParams((previousParams) => {
+      const nextParams = new URLSearchParams(previousParams);
+
+      nextParams.set("tab", itemId);
+      return nextParams;
+    });
+  };
+
+  const handleFavoriteToggle = (offerId: UserCardId, nextLiked: boolean) => {
+    const resolvedOfferId = String(offerId);
+
+    setFavoriteOfferIds((previousFavoriteIds) => {
+      const nextFavoriteIds = new Set(previousFavoriteIds);
+
+      if (nextLiked) {
+        nextFavoriteIds.add(resolvedOfferId);
+      } else {
+        nextFavoriteIds.delete(resolvedOfferId);
+      }
+
+      writeFavoriteOfferIds(nextFavoriteIds);
+
+      return nextFavoriteIds;
+    });
+  };
+
+  const handleLogout = () => {
+    dispatch(userActions.logout());
+    clearSessionAuthUser();
+
+    try {
+      window.localStorage.removeItem("token");
+    } catch {
+      // Ignore storage errors and still complete logout flow.
     }
+
+    navigate("/", { replace: true });
   };
 
   return (
@@ -157,6 +339,7 @@ const ProfilePageContent = ({ authData }: { authData: AuthUser }) => {
           avatar: authData.avatar,
         }}
         navigationItems={HEADER_NAVIGATION_ITEMS}
+        onFavoritesClick={() => navigate("/profile?tab=favorites")}
       />
 
       <main className={styles.main}>
@@ -169,16 +352,131 @@ const ProfilePageContent = ({ authData }: { authData: AuthUser }) => {
           />
 
           <section className={styles.formSection}>
-            <ProfilePersonalDataForm
-              value={formValue}
-              errors={validationErrors}
-              genderOptions={genderOptions}
-              cityOptions={cityOptions}
-              isSaveDisabled={!isDirty}
-              saveMessage={saveMessage}
-              onChange={handleChange}
-              onSubmit={handleSubmit}
-            />
+            {activeItemId === "personal-data" && (
+              <ProfilePersonalDataForm
+                value={formValue}
+                errors={validationErrors}
+                genderOptions={genderOptions}
+                cityOptions={cityOptions}
+                isSaveDisabled={!isDirty}
+                saveMessage={saveMessage}
+                onChange={handleChange}
+                onSubmit={handleSubmit}
+                onChangePasswordClick={() =>
+                  setIsPasswordEditVisible((prevState) => !prevState)
+                }
+                isPasswordEditVisible={isPasswordEditVisible}
+                passwordValue={passwordValue}
+                onPasswordValueChange={handlePasswordChange}
+              />
+            )}
+
+            {activeItemId === "skills" && (
+              <div className={styles.tabSection}>
+                <Typography as="h2" variant="h2" className={styles.tabTitle}>
+                  Мои навыки
+                </Typography>
+
+                {authData.offeringSkills.length > 0 ? (
+                  <div className={styles.skillsGrid}>
+                    {authData.offeringSkills.map((skill) => {
+                      const category = getSkillCategoryById(skill.categoryId)?.title;
+                      const subcategory = getSkillSubcategoryById(
+                        skill.subCategoryId,
+                      )?.title;
+
+                      return (
+                        <article key={skill.id} className={styles.skillCard}>
+                          <Typography as="h3" variant="h3">
+                            {skill.name}
+                          </Typography>
+                          <Typography
+                            as="p"
+                            variant="caption"
+                            color="secondary"
+                            className={styles.skillMeta}
+                          >
+                            {[category, subcategory].filter(Boolean).join(" / ")}
+                          </Typography>
+                          <Typography as="p" variant="body1">
+                            {skill.description || "Описание пока не добавлено"}
+                          </Typography>
+
+                          {skill.gallery?.[0] ? (
+                            <img
+                              src={skill.gallery[0]}
+                              alt={`Изображение навыка ${skill.name}`}
+                              className={styles.skillPreview}
+                            />
+                          ) : (
+                            <Typography as="p" variant="caption" color="secondary">
+                              Изображения не добавлены
+                            </Typography>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <Typography as="p" variant="body1" color="secondary">
+                    {EMPTY_SKILLS_TEXT}
+                  </Typography>
+                )}
+              </div>
+            )}
+
+            {activeItemId === "favorites" && (
+              <div className={styles.tabSection}>
+                <Typography as="h2" variant="h2" className={styles.tabTitle}>
+                  Избранное
+                </Typography>
+
+                {favoriteCards.length > 0 ? (
+                  <div className={styles.favoritesGrid}>
+                    {favoriteCards.map((card) => (
+                      <UserCard
+                        key={card.id}
+                        user={card}
+                        isLiked
+                        onLikeToggle={handleFavoriteToggle}
+                        onDetailsClick={(offerId) =>
+                          navigate(`/offers/${String(offerId)}`)
+                        }
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <Typography as="p" variant="body1" color="secondary">
+                    {EMPTY_FAVORITES_TEXT}
+                  </Typography>
+                )}
+              </div>
+            )}
+
+            {activeItemId !== "personal-data" &&
+              activeItemId !== "skills" &&
+              activeItemId !== "favorites" && (
+                <div className={styles.tabSection}>
+                  <Typography as="h2" variant="h2" className={styles.tabTitle}>
+                    {SIDEBAR_ITEMS.find((item) => item.id === activeItemId)?.label}
+                  </Typography>
+                  <Typography as="p" variant="body1" color="secondary">
+                    {EMPTY_SECTION_TEXT}
+                  </Typography>
+                </div>
+              )}
+
+            <div className={styles.sectionActionsBottom}>
+              <Button
+                type="button"
+                variant="tertiary"
+                size="small"
+                className={styles.logoutButton}
+                onClick={handleLogout}
+              >
+                Выйти
+              </Button>
+            </div>
           </section>
         </div>
       </main>

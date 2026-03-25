@@ -1,4 +1,4 @@
-import { Button, IconButton, Typography } from "@shared/ui";
+import { Button, Icon, IconButton, Typography } from "@shared/ui";
 import { Avatar } from "@shared/ui/Avatar";
 import { Counter } from "@shared/ui/Counter";
 import { SkillTag, type SkillTagProps } from "@shared/ui/SkillTag";
@@ -40,6 +40,7 @@ export interface UserCardData {
 export interface UserCardProps {
   user: UserCardData;
   isLiked: boolean;
+  isExchangeRequested?: boolean;
   avatarSize?: number | string;
   learningSkillsLimit?: number;
   showLikesCounter?: boolean;
@@ -85,6 +86,7 @@ const getLearningSkillColor = (
 export const UserCard = ({
   user,
   isLiked,
+  isExchangeRequested = false,
   avatarSize = 100,
   learningSkillsLimit = DEFAULT_LEARNING_SKILLS_LIMIT,
   showLikesCounter = true,
@@ -112,13 +114,15 @@ export const UserCard = ({
   const shouldShowLikeCounter = isCompact && showLikesCounter;
 
   const handleDetailsClick = (): void => {
-    if (isCompact) {
+    if (isCompact && !isExchangeRequested) {
       onDetailsClick?.(user.id);
     }
   };
 
   return (
-    <article className={clsx(styles.card, className)}>
+    <article
+      className={clsx(styles.card, isDetailed && styles.cardDetailed, className)}
+    >
       <header className={styles.header}>
         <div className={styles.profile}>
           <Avatar
@@ -240,12 +244,16 @@ export const UserCard = ({
         {isCompact && (
           <Button
             type="button"
-            variant="primary"
+            variant={isExchangeRequested ? "secondary" : "primary"}
             size="full"
             className={styles.detailsButton}
             onClick={handleDetailsClick}
+            disabled={isExchangeRequested}
+            leftIcon={
+              isExchangeRequested ? <Icon name="Clock" size="m" /> : undefined
+            }
           >
-            Подробнее
+            {isExchangeRequested ? "Обмен предложен" : "Подробнее"}
           </Button>
         )}
       </div>

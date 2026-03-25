@@ -27,7 +27,7 @@ export interface HeaderUser {
 
 export interface HeaderNavItem {
   label: string;
-  href: string;
+  href?: string;
   iconName?: IconName;
 }
 
@@ -65,6 +65,14 @@ const SearchInput = ({ value, onChange }: SearchInputProps) => (
     variant="search"
   />
 );
+
+const cloneNotifications = (
+  notifications: NotificationItem[],
+): NotificationItem[] =>
+  notifications.map((notification) => ({
+    ...notification,
+  }));
+
 export const Header: React.FC<HeaderProps> = ({
   isAuth = false,
   user,
@@ -84,13 +92,18 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isSkillsMenuOpen, setIsSkillsMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [internalNotifications, setInternalNotifications] = useState<
+    NotificationItem[]
+  >(() => cloneNotifications(notifications));
   const [internalSearchValue, setInternalSearchValue] = useState(
     searchValue ?? "",
   );
   const skillsMenuRef = useRef<HTMLDivElement | null>(null);
   const notificationRef = useRef<HTMLDivElement | null>(null);
   const resolvedSearchValue = searchValue ?? internalSearchValue;
-  const hasUnreadNotifications = notifications.some((item) => !item.isRead);
+  const hasUnreadNotifications = internalNotifications.some(
+    (item) => !item.isRead,
+  );
   const hasProfile = Boolean(user?.name || user?.avatar);
 
   useEffect(() => {
@@ -128,6 +141,10 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [isSkillsMenuOpen, notificationsOpen]);
 
+  useEffect(() => {
+    setInternalNotifications(cloneNotifications(notifications));
+  }, [notifications]);
+
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = event.target.value;
 
@@ -141,11 +158,43 @@ export const Header: React.FC<HeaderProps> = ({
   const handleNotificationNavigate = (item: NotificationItem) => {
     if (onNotificationNavigate) {
       onNotificationNavigate(item);
-    } else if (item.href && typeof window !== "undefined") {
-      window.open(item.href, "_self");
     }
 
     setNotificationsOpen(false);
+  };
+
+  const handleReadAllNotifications = () => {
+    setInternalNotifications((previousNotifications) =>
+      previousNotifications.map((notification) => ({
+        ...notification,
+        isRead: true,
+      })),
+    );
+
+    onReadAllNotifications?.();
+  };
+
+  const handleClearViewedNotifications = () => {
+    setInternalNotifications((previousNotifications) =>
+      previousNotifications.filter((notification) => !notification.isRead),
+    );
+
+    onClearViewedNotifications?.();
+  };
+
+  const handleNotificationRead = (id: string) => {
+    setInternalNotifications((previousNotifications) =>
+      previousNotifications.map((notification) =>
+        notification.id === id
+          ? {
+              ...notification,
+              isRead: true,
+            }
+          : notification,
+      ),
+    );
+
+    onNotificationRead?.(id);
   };
 
   return (
@@ -156,14 +205,26 @@ export const Header: React.FC<HeaderProps> = ({
 
       <nav className={styles.navGroup} aria-label="Основная навигация">
         {navigationItems.map((item) => (
-          <Link
-            key={`${item.label}-${item.href}`}
-            to={item.href}
-            className={styles.link}
-          >
-            <span>{item.label}</span>
-            {item.iconName && <Icon name={item.iconName} size={16} />}
-          </Link>
+          item.href ? (
+            <Link
+              key={`${item.label}-${item.href ?? "link"}`}
+              to={item.href}
+              className={styles.link}
+            >
+              <span>{item.label}</span>
+              {item.iconName && <Icon name={item.iconName} size={16} />}
+            </Link>
+          ) : (
+            <button
+              key={`${item.label}-noop`}
+              type="button"
+              className={styles.link}
+              aria-label={`${item.label} временно недоступно`}
+            >
+              <span>{item.label}</span>
+              {item.iconName && <Icon name={item.iconName} size={16} />}
+            </button>
+          )
         ))}
 
         <div ref={skillsMenuRef}>
@@ -216,10 +277,10 @@ export const Header: React.FC<HeaderProps> = ({
                 {notificationsOpen && (
                   <div className={styles.notificationDropdown}>
                     <NotificationWidget
-                      notifications={notifications}
-                      onReadAll={onReadAllNotifications}
-                      onClearViewed={onClearViewedNotifications}
-                      onMarkAsRead={onNotificationRead}
+                      notifications={internalNotifications}
+                      onReadAll={handleReadAllNotifications}
+                      onClearViewed={handleClearViewedNotifications}
+                      onMarkAsRead={handleNotificationRead}
                       onNavigate={handleNotificationNavigate}
                     />
                   </div>
@@ -244,10 +305,16 @@ export const Header: React.FC<HeaderProps> = ({
                     {user.name}
                   </Typography>
                 )}
-                <Avatar
-                  src={user?.avatar}
-                  alt={user?.name ?? "Профиль пользователя"}
-                />
+                <Link
+                  to="/profile"
+                  className={styles.avatarLink}
+                  aria-label="Перейти в профиль"
+                >
+                  <Avatar
+                    src={user?.avatar}
+                    alt={user?.name ?? "Профиль пользователя"}
+                  />
+                </Link>
               </div>
             )}
           </div>

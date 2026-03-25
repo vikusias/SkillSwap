@@ -1,4 +1,5 @@
 import { userActions } from "@entities/user";
+import { readSessionAuthUser } from "@shared/lib/session/authSession";
 import { useAppDispatch } from "@shared/model";
 import { useEffect } from "react";
 
@@ -8,28 +9,11 @@ export const App = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    try {
-      const token = localStorage.getItem("token");
+    const sessionAuthUser = readSessionAuthUser();
 
-      if (!token) {
-        dispatch(userActions.logout());
-        return;
-      }
-
-      dispatch(
-        userActions.setAuthData({
-          id: "1",
-          email: "test@test.com",
-          firstName: "Diana",
-          avatar: "",
-          city: "Moscow",
-          age: 24,
-          likes: 0,
-          learningSkills: [],
-          offeringSkills: [],
-        }),
-      );
-    } catch {
+    if (sessionAuthUser) {
+      dispatch(userActions.setAuthData(sessionAuthUser));
+    } else {
       dispatch(userActions.logout());
     }
   }, [dispatch]);

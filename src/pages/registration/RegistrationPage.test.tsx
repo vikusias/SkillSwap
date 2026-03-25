@@ -6,6 +6,8 @@ import {
   within,
 } from "@testing-library/react";
 
+const navigateMock = jest.fn();
+
 jest.mock("./model", () => {
   const actual = jest.requireActual("./model");
 
@@ -14,6 +16,19 @@ jest.mock("./model", () => {
     buildRegistrationSubmissionPayload: jest.fn(
       actual.buildRegistrationSubmissionPayload,
     ),
+  };
+});
+
+jest.mock("@shared/model", () => ({
+  useAppDispatch: () => jest.fn(),
+}));
+
+jest.mock("react-router-dom", () => {
+  const actual = jest.requireActual("react-router-dom");
+
+  return {
+    ...actual,
+    useNavigate: () => navigateMock,
   };
 });
 
@@ -83,6 +98,12 @@ jest.mock(
         </button>
       </section>
     ),
+    userActions: {
+      setAuthData: (payload: unknown) => ({
+        payload,
+        type: "user/setAuthData",
+      }),
+    },
   }),
   { virtual: true },
 );
@@ -252,6 +273,11 @@ const setDateValue = (label: string, value: string) => {
   });
 };
 
+const formatDateForInput = (date: Date): string =>
+  new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+
 const submitAccountStep = () => {
   const form = screen.getByRole("button", { name: "Далее" }).closest("form");
 
@@ -363,6 +389,7 @@ describe("RegistrationPage", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     fetchMock.mockReset();
+    navigateMock.mockReset();
   });
 
   test("не переходит на шаг 2 с пустым email", async () => {
@@ -433,16 +460,16 @@ describe("RegistrationPage", () => {
   });
 
   test("не переходит на шаг 3 с датой рождения в будущем", async () => {
-    const tomorrow = new Date();
+    const futureDate = new Date();
 
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    futureDate.setFullYear(futureDate.getFullYear() + 1);
 
-    const tomorrowValue = tomorrow.toISOString().slice(0, 10);
+    const futureDateValue = formatDateForInput(futureDate);
 
     render(<RegistrationPage />);
 
     await goToStep2();
-    fillProfileStep({ birthDate: tomorrowValue });
+    fillProfileStep({ birthDate: futureDateValue });
 
     fireEvent.click(screen.getByRole("button", { name: "Продолжить" }));
 
@@ -537,7 +564,7 @@ describe("RegistrationPage", () => {
     expectCurrentStep(3);
   });
 
-  test("показывает review, возвращает на редактирование и затем открывает success без backend-запроса", async () => {
+  test("показывает review, возвращает на редактирование и затем редиректит в каталог без backend-запроса", async () => {
     render(<RegistrationPage />);
 
     await goToStep3();
@@ -588,12 +615,9 @@ describe("RegistrationPage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Готово" }));
 
-    expect(
-      screen.queryByRole("button", { name: "Редактировать" }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Ваше предложение создано" }),
-    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(navigateMock).toHaveBeenCalledWith("/", { replace: true });
+    });
     expect(buildRegistrationSubmissionPayloadMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).not.toHaveBeenCalled();
   });
