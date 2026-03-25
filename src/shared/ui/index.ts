@@ -14,6 +14,7 @@ export { Typography } from "./Typography/Typography";
 export { Avatar } from "./Avatar";
 export { FiltersContainer } from "./FiltersContainer";
 export type { ActiveFilter, FiltersContainerProps } from "./FiltersContainer";
+export { ActiveFiltersBar } from "./ActiveFiltersBar";
 export { ImageGallery } from "./image-gallery";
 export type { ImageGalleryImage, ImageGalleryProps } from "./image-gallery";
 export { Button } from "./Button/Button";

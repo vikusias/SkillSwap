@@ -5,6 +5,7 @@
     "title": "Игра на барабанах",
     "categoryId": "creativity",
     "subcategoryId": "music-sound",
+    "createdAt": "2025-01-05T10:00:00.000Z",
     "description": "Привет! Я играю на барабанах уже больше 10 лет: от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники, ритмике и тому, как уверенно разбирать любимые партии без страха ошибиться.",
     "gallery": [
       "/skills-photo/creative-0.jpg",
@@ -21,6 +22,7 @@
     "title": "Английский язык",
     "categoryId": "languages",
     "subcategoryId": "english",
+    "createdAt": "2025-01-07T10:00:00.000Z",
     "description": "Помогу снять языковой барьер, подтянуть разговорный английский и начать использовать его в работе и поездках. Фокусируюсь на живой речи, понятных объяснениях и регулярной практике.",
     "gallery": [
       "/skills-photo/languages-0.jpg",
@@ -28,7 +30,7 @@
       "/skills-photo/languages-2.jpg"
     ],
     "likesCount": 12,
-    "isLiked": true
+    "isLiked": false
   },
   {
     "id": "offer-business-plan-maksim",
@@ -36,6 +38,7 @@
     "title": "Бизнес-план",
     "categoryId": "business",
     "subcategoryId": "entrepreneurship",
+    "createdAt": "2025-01-09T10:00:00.000Z",
     "description": "Разберём структуру бизнес-плана, финансовую модель и основные блоки презентации идеи. Подойдёт тем, кто хочет упаковать проект в понятный и реалистичный документ.",
     "gallery": [
       "/skills-photo/business-0.jpg",
@@ -51,6 +54,7 @@
     "title": "Йога и медитация",
     "categoryId": "health",
     "subcategoryId": "yoga-meditation",
+    "createdAt": "2025-03-20T10:00:00.000Z",
     "description": "Покажу, как выстроить спокойную домашнюю практику: мягкая разминка, базовые асаны и короткие медитации для восстановления ресурса.",
     "gallery": [
       "/skills-photo/lifestyle-0.jpg",
@@ -66,6 +70,7 @@
     "title": "Тайм-менеджмент",
     "categoryId": "business",
     "subcategoryId": "time-management",
+    "createdAt": "2025-03-21T10:00:00.000Z",
     "description": "Помогу навести порядок в задачах, выстроить личную систему планирования и перестать теряться в приоритетах. Практика без сложных теорий и перегруза.",
     "gallery": [
       "/skills-photo/business-3.jpg",
@@ -81,6 +86,7 @@
     "title": "Питание и ЗОЖ",
     "categoryId": "health",
     "subcategoryId": "nutrition-healthy-lifestyle",
+    "createdAt": "2025-03-22T10:00:00.000Z",
     "description": "Поделюсь простыми привычками, которые помогают поддерживать энергию без жёстких ограничений. Разберём питание, режим и рабочие маленькие шаги.",
     "gallery": [
       "/skills-photo/lifestyle-3.jpg",
@@ -88,7 +94,7 @@
       "/skills-photo/lifestyle-5.jpg"
     ],
     "likesCount": 14,
-    "isLiked": true
+    "isLiked": false
   },
   {
     "id": "offer-illustration-viktoria",
@@ -96,6 +102,7 @@
     "title": "Рисование и иллюстрация",
     "categoryId": "creativity",
     "subcategoryId": "drawing-illustration",
+    "createdAt": "2025-01-12T10:00:00.000Z",
     "description": "Покажу, как собирать выразительные цифровые и ручные скетчи, работать с формой, цветом и композицией без академического занудства.",
     "gallery": [
       "/skills-photo/creative-4.jpg",
@@ -111,6 +118,7 @@
     "title": "Французский язык",
     "categoryId": "languages",
     "subcategoryId": "french",
+    "createdAt": "2025-01-14T10:00:00.000Z",
     "description": "Помогу начать говорить по-французски с нуля или вернуть практику после долгого перерыва. Будем много слушать, повторять и сразу применять фразы.",
     "gallery": [
       "/skills-photo/languages-3.jpg",
@@ -126,6 +134,7 @@
     "title": "Домашние растения",
     "categoryId": "home",
     "subcategoryId": "houseplants",
+    "createdAt": "2025-01-16T10:00:00.000Z",
     "description": "Расскажу, как выбрать неприхотливые растения, выстроить уход и не загубить зелёный уголок в квартире уже через неделю.",
     "gallery": [
       "/skills-photo/home-0.jpg",
@@ -141,6 +150,7 @@
     "title": "Фотография",
     "categoryId": "creativity",
     "subcategoryId": "photography",
+    "createdAt": "2025-01-18T10:00:00.000Z",
     "description": "Помогу понять композицию, свет и работу с моделью. Разберём, как получать выразительные кадры и не теряться в настройках камеры.",
     "gallery": [
       "/skills-photo/creative-7.jpg",
@@ -156,6 +166,7 @@
     "title": "Проектное управление",
     "categoryId": "business",
     "subcategoryId": "project-management",
+    "createdAt": "2025-01-20T10:00:00.000Z",
     "description": "Покажу, как вести проект без хаоса: от целей и ролей до контроля сроков и приоритизации задач. Подойдёт для маленьких команд и личных проектов.",
     "gallery": [
       "/skills-photo/business-6.jpg",
@@ -171,6 +182,7 @@
     "title": "Осознанность",
     "categoryId": "health",
     "subcategoryId": "mindfulness",
+    "createdAt": "2025-01-22T10:00:00.000Z",
     "description": "Поделюсь практиками, которые помогают замедлиться, выровнять внимание и не выгорать от постоянного шума вокруг.",
     "gallery": [
       "/skills-photo/lifestyle-6.jpg",
@@ -186,6 +198,7 @@
     "title": "Приготовление еды",
     "categoryId": "home",
     "subcategoryId": "cooking",
+    "createdAt": "2025-01-24T10:00:00.000Z",
     "description": "Научу быстро собирать вкусные и понятные блюда на каждый день: от планирования покупок до базовых техник и красивой подачи.",
     "gallery": [
       "/skills-photo/home-3.jpg",
@@ -201,6 +214,7 @@
     "title": "Испанский язык",
     "categoryId": "languages",
     "subcategoryId": "spanish",
+    "createdAt": "2025-01-26T10:00:00.000Z",
     "description": "Помогу начать слышать и использовать испанский в реальных ситуациях: знакомство, поездки, бытовое общение и первые короткие диалоги.",
     "gallery": [
       "/skills-photo/languages-2.jpg",
@@ -216,6 +230,7 @@
     "title": "Резюме и собеседование",
     "categoryId": "business",
     "subcategoryId": "resume-interview",
+    "createdAt": "2025-01-28T10:00:00.000Z",
     "description": "Разберём, как упаковать опыт в сильное резюме, подготовиться к интервью и звучать увереннее, не уходя в шаблонные ответы.",
     "gallery": [
       "/skills-photo/business-2.jpg",
@@ -223,7 +238,7 @@
       "/skills-photo/business-1.jpg"
     ],
     "likesCount": 19,
-    "isLiked": true
+    "isLiked": false
   },
 
   
@@ -233,6 +248,7 @@
   "title": "Продуктивность и системы",
   "categoryId": "business",
   "subcategoryId": "time-management",
+  "createdAt": "2025-02-02T10:00:00.000Z",
   "description": "Помогу выстроить простую систему работы с задачами: от приоритизации до регулярного планирования. Без перегрузки инструментами — только то, что реально работает.",
   "gallery": [
     "/skills-photo/business-4.jpg",
@@ -248,6 +264,7 @@
   "title": "Мобильная фотография",
   "categoryId": "creativity",
   "subcategoryId": "photography",
+  "createdAt": "2025-02-05T10:00:00.000Z",
   "description": "Покажу, как снимать эстетичные фото на телефон: работа со светом, ракурсы и простая обработка без сложных программ.",
   "gallery": [
     "/skills-photo/creative-6.jpg",
@@ -263,6 +280,7 @@
   "title": "Привычки и дисциплина",
   "categoryId": "health",
   "subcategoryId": "mindfulness",
+  "createdAt": "2025-03-23T10:00:00.000Z",
   "description": "Разберём, как формировать устойчивые привычки без выгорания: маленькие шаги, система повторений и работа с мотивацией.",
   "gallery": [
     "/skills-photo/lifestyle-5.jpg",
@@ -270,7 +288,7 @@
     "/skills-photo/lifestyle-7.jpg"
   ],
   "likesCount": 13,
-  "isLiked": true
+  "isLiked": false
 },
 {
   "id": "offer-writing-alina",
@@ -278,6 +296,7 @@
   "title": "Креативное письмо",
   "categoryId": "creativity",
   "subcategoryId": "creative-writing",
+  "createdAt": "2025-03-24T10:00:00.000Z",
   "description": "Помогу начать писать тексты без страха чистого листа: идеи, структура и практика коротких форматов.",
   "gallery": [
     "/skills-photo/creative-1.jpg",
@@ -293,6 +312,7 @@
   "title": "Организация процессов",
   "categoryId": "business",
   "subcategoryId": "project-management",
+  "createdAt": "2025-03-25T10:00:00.000Z",
   "description": "Покажу, как упростить рабочие процессы, убрать лишние действия и сделать работу команды более предсказуемой.",
   "gallery": [
     "/skills-photo/business-8.jpg",

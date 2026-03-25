@@ -30,6 +30,15 @@ export const getOffersBySectionId = (sectionId: string) => {
   return section ? getOffersByIds(section.offerIds) : [];
 };
 
+export const getLatestOffers = (limit = offers.length) =>
+  [...offers]
+    .sort(
+      (leftOffer, rightOffer) =>
+        new Date(rightOffer.createdAt).getTime() -
+        new Date(leftOffer.createdAt).getTime(),
+    )
+    .slice(0, limit);
+
 export const getRelatedOffers = (offerId: string, limit = 4) => {
   const currentOffer = getOfferById(offerId);
 

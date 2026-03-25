@@ -6,7 +6,6 @@ import { ProfilePage } from "@pages/profile";
 import { RegistrationPage } from "@pages/registration/RegistrationPage";
 import { ServerErrorPage } from "@pages/server-error/ServerErrorPage";
 import type { ReactElement } from "react";
-import { Navigate } from "react-router-dom";
 
 type RouteConfig = {
   path: string;
@@ -16,11 +15,8 @@ type RouteConfig = {
 };
 
 export const routes: RouteConfig[] = [
-  { path: "/",
-    element: <CatalogPage /> },
-    
-  { path: "/login",
-    element: <LoginPage /> },
+  { path: "/", element: <CatalogPage /> },
+  { path: "/login", element: <LoginPage /> },
   {
     path: "/register",
     element: <RegistrationPage />,
