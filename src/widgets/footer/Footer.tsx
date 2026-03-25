@@ -2,6 +2,7 @@ import { Logo, Typography } from "@shared/ui";
 import React from "react";
 
 import styles from "./Footer.module.css";
+import clsx from "clsx";
 
 const FOOTER_LINKS = [
   { label: "О проекте", href: "#" },
@@ -12,8 +13,12 @@ const FOOTER_LINKS = [
   { label: "Пользовательское соглашение", href: "#" },
 ];
 
-export const Footer: React.FC = () => (
-  <footer className={styles.footer}>
+type FooterProps = {
+  className?: string;
+};
+
+export const Footer: React.FC<FooterProps> = ({ className }) => (
+  <footer className={clsx(styles.footer, className)}>
     <div className={styles.content}>
       {/* Логотип */}
       <div className={styles.logoSection}>

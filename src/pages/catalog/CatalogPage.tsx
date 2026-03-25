@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Header from "@/widgets/header/Header";
+import { Footer } from "@/widgets/footer/Footer";
 import { FilterSidebar, Filters } from "@/widgets/filter-sidebar/FilterSidebar";
 import { CardsSection, CardsSectionItem } from "@/widgets/cards-section/CardsSection";
 
@@ -170,6 +171,7 @@ export const CatalogPage = () => {
           ))}
         </main>
       </div>
+      <Footer className={styles.footer}/>
     </div>
   );
 };
