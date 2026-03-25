@@ -224,5 +224,82 @@
     ],
     "likesCount": 19,
     "isLiked": true
-  }
+  },
+
+  
+  {
+  "id": "offer-productivity-nikita",
+  "authorId": "nikita",
+  "title": "Продуктивность и системы",
+  "categoryId": "business",
+  "subcategoryId": "time-management",
+  "description": "Помогу выстроить простую систему работы с задачами: от приоритизации до регулярного планирования. Без перегрузки инструментами — только то, что реально работает.",
+  "gallery": [
+    "/skills-photo/business-4.jpg",
+    "/skills-photo/business-6.jpg",
+    "/skills-photo/business-7.jpg"
+  ],
+  "likesCount": 11,
+  "isLiked": false
+},
+{
+  "id": "offer-aesthetic-photo-polina",
+  "authorId": "polina",
+  "title": "Мобильная фотография",
+  "categoryId": "creativity",
+  "subcategoryId": "photography",
+  "description": "Покажу, как снимать эстетичные фото на телефон: работа со светом, ракурсы и простая обработка без сложных программ.",
+  "gallery": [
+    "/skills-photo/creative-6.jpg",
+    "/skills-photo/creative-2.jpg",
+    "/skills-photo/creative-5.jpg"
+  ],
+  "likesCount": 9,
+  "isLiked": false
+},
+{
+  "id": "offer-habits-artem",
+  "authorId": "artem",
+  "title": "Привычки и дисциплина",
+  "categoryId": "health",
+  "subcategoryId": "mindfulness",
+  "description": "Разберём, как формировать устойчивые привычки без выгорания: маленькие шаги, система повторений и работа с мотивацией.",
+  "gallery": [
+    "/skills-photo/lifestyle-5.jpg",
+    "/skills-photo/lifestyle-6.jpg",
+    "/skills-photo/lifestyle-7.jpg"
+  ],
+  "likesCount": 13,
+  "isLiked": true
+},
+{
+  "id": "offer-writing-alina",
+  "authorId": "alina",
+  "title": "Креативное письмо",
+  "categoryId": "creativity",
+  "subcategoryId": "creative-writing",
+  "description": "Помогу начать писать тексты без страха чистого листа: идеи, структура и практика коротких форматов.",
+  "gallery": [
+    "/skills-photo/creative-1.jpg",
+    "/skills-photo/creative-7.jpg",
+    "/skills-photo/creative-3.jpg"
+  ],
+  "likesCount": 7,
+  "isLiked": false
+},
+{
+  "id": "offer-processes-sergey",
+  "authorId": "sergey",
+  "title": "Организация процессов",
+  "categoryId": "business",
+  "subcategoryId": "project-management",
+  "description": "Покажу, как упростить рабочие процессы, убрать лишние действия и сделать работу команды более предсказуемой.",
+  "gallery": [
+    "/skills-photo/business-8.jpg",
+    "/skills-photo/business-3.jpg",
+    "/skills-photo/business-0.jpg"
+  ],
+  "likesCount": 10,
+  "isLiked": false
+}
 ]

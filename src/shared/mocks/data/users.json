@@ -153,5 +153,57 @@
     "avatarSrc": "/avatars/avatar_11_f.jpg",
     "bio": "Интересуюсь карьерным ростом и тем, как уверенно рассказывать о себе и своих навыках.",
     "learningSkillIds": ["time-management", "mindfulness", "english"]
-  }
+  },
+
+  
+  {
+  "id": "nikita",
+  "name": "Никита",
+  "cityId": "tyumen",
+  "age": 27,
+  "genderId": "male",
+  "avatarSrc": "/avatars/avatar_5_m.jpg",
+  "bio": "Люблю структурировать знания и находить простые решения для сложных задач.",
+  "learningSkillIds": ["time-management", "project-management", "english"]
+},
+{
+  "id": "polina",
+  "name": "Полина",
+  "cityId": "kaliningrad",
+  "age": 25,
+  "genderId": "female",
+  "avatarSrc": "/avatars/avatar_12_f.jpg",
+  "bio": "Вдохновляюсь визуальной эстетикой и ищу баланс между работой и отдыхом.",
+  "learningSkillIds": ["mindfulness", "photography", "english"]
+},
+{
+  "id": "artem",
+  "name": "Артём",
+  "cityId": "rostov-on-don",
+  "age": 32,
+  "genderId": "male",
+  "avatarSrc": "/avatars/avatar_6_m.jpg",
+  "bio": "Интересуюсь продуктивностью и тем, как выстраивать устойчивые привычки.",
+  "learningSkillIds": ["time-management", "coaching", "mindfulness"]
+},
+{
+  "id": "alina",
+  "name": "Алина",
+  "cityId": "chelyabinsk",
+  "age": 29,
+  "genderId": "female",
+  "avatarSrc": "/avatars/avatar_13_f.jpg",
+  "bio": "Люблю учиться через практику и делиться опытом в дружелюбной атмосфере.",
+  "learningSkillIds": ["english", "creative-writing", "mindfulness"]
+},
+{
+  "id": "sergey",
+  "name": "Сергей",
+  "cityId": "voronezh",
+  "age": 35,
+  "genderId": "male",
+  "avatarSrc": "/avatars/avatar_7_m.jpg",
+  "bio": "Ценю понятные процессы, спокойную работу и развитие через системность.",
+  "learningSkillIds": ["project-management", "english", "time-management"]
+}
 ]
