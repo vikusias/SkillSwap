@@ -58,3 +58,10 @@
   background-color: rgb(255 255 255 / 60%);
   text-align: center;
 }
+
+.lazyLoader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}

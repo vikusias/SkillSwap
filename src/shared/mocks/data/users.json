@@ -5,7 +5,7 @@
     "cityId": "saint-petersburg",
     "age": 34,
     "genderId": "male",
-    "avatarSrc": "/avatars/avatar_1_m.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0001.png",
     "bio": "Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое.",
     "learningSkillIds": [
       "time-management",
@@ -20,9 +20,13 @@
     "cityId": "kazan",
     "age": 26,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_1_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0002.jpg",
     "bio": "Помогаю разговориться на английском и люблю учиться у людей с разным опытом.",
-    "learningSkillIds": ["time-management", "mindfulness", "personal-brand"]
+    "learningSkillIds": [
+      "time-management",
+      "mindfulness",
+      "personal-brand"
+    ]
   },
   {
     "id": "maksim",
@@ -30,9 +34,13 @@
     "cityId": "moscow",
     "age": 23,
     "genderId": "male",
-    "avatarSrc": "/avatars/avatar_2_m.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0003.jpg",
     "bio": "Увлекаюсь продуктовым мышлением и учусь упаковывать идеи в понятные стратегии.",
-    "learningSkillIds": ["time-management", "yoga-meditation", "coaching"]
+    "learningSkillIds": [
+      "time-management",
+      "yoga-meditation",
+      "coaching"
+    ]
   },
   {
     "id": "ilona",
@@ -40,9 +48,13 @@
     "cityId": "yekaterinburg",
     "age": 33,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_2_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0004.jpg",
     "bio": "Верю, что маленькие ритуалы и привычки меняют качество жизни сильнее больших обещаний.",
-    "learningSkillIds": ["time-management", "mindfulness", "project-management"]
+    "learningSkillIds": [
+      "time-management",
+      "mindfulness",
+      "project-management"
+    ]
   },
   {
     "id": "mikhail",
@@ -50,9 +62,13 @@
     "cityId": "novosibirsk",
     "age": 29,
     "genderId": "male",
-    "avatarSrc": "/avatars/avatar_3_m.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0005.jpg",
     "bio": "Систематизирую хаос, люблю понятные процессы и спокойный рабочий ритм.",
-    "learningSkillIds": ["english", "mindfulness", "creative-writing"]
+    "learningSkillIds": [
+      "english",
+      "mindfulness",
+      "creative-writing"
+    ]
   },
   {
     "id": "maria",
@@ -60,9 +76,13 @@
     "cityId": "krasnodar",
     "age": 21,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_3_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0006.jpg",
     "bio": "Ищу обмены, где можно совместить заботу о себе, энергию и живое общение.",
-    "learningSkillIds": ["time-management", "yoga-meditation", "english"]
+    "learningSkillIds": [
+      "time-management",
+      "yoga-meditation",
+      "english"
+    ]
   },
   {
     "id": "viktoria-kemerovo",
@@ -70,9 +90,13 @@
     "cityId": "kemerovo",
     "age": 30,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_4_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0007.jpg",
     "bio": "Люблю атмосферные визуалы и людей, которые умеют объяснять сложное простыми словами.",
-    "learningSkillIds": ["time-management", "yoga-meditation", "english"]
+    "learningSkillIds": [
+      "time-management",
+      "yoga-meditation",
+      "english"
+    ]
   },
   {
     "id": "elizaveta",
@@ -80,9 +104,13 @@
     "cityId": "vladivostok",
     "age": 25,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_5_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0008.jpg",
     "bio": "Изучаю языки и культурные различия, а в обмен люблю делиться практикой и дисциплиной.",
-    "learningSkillIds": ["time-management", "mindfulness", "photography"]
+    "learningSkillIds": [
+      "time-management",
+      "mindfulness",
+      "photography"
+    ]
   },
   {
     "id": "viktoria-sochi",
@@ -90,9 +118,13 @@
     "cityId": "sochi",
     "age": 31,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_6_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0009.jpg",
     "bio": "Собираю вокруг себя спокойные и эстетичные практики для дома и жизни.",
-    "learningSkillIds": ["time-management", "yoga-meditation", "english"]
+    "learningSkillIds": [
+      "time-management",
+      "yoga-meditation",
+      "english"
+    ]
   },
   {
     "id": "elena",
@@ -100,9 +132,13 @@
     "cityId": "krasnoyarsk",
     "age": 28,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_7_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0010.jpg",
     "bio": "Фотография для меня — способ замечать свет, детали и настроение в обычных моментах.",
-    "learningSkillIds": ["english", "mindfulness", "creative-writing"]
+    "learningSkillIds": [
+      "english",
+      "mindfulness",
+      "creative-writing"
+    ]
   },
   {
     "id": "konstantin",
@@ -110,9 +146,13 @@
     "cityId": "irkutsk",
     "age": 36,
     "genderId": "male",
-    "avatarSrc": "/avatars/avatar_4_m.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0011.jpg",
     "bio": "Люблю выстраивать процессы так, чтобы команде было легче работать и расти.",
-    "learningSkillIds": ["mindfulness", "creative-writing", "english"]
+    "learningSkillIds": [
+      "mindfulness",
+      "creative-writing",
+      "english"
+    ]
   },
   {
     "id": "sofia",
@@ -120,9 +160,13 @@
     "cityId": "abakan",
     "age": 24,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_8_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0012.jpg",
     "bio": "Интересуюсь мягкими практиками восстановления и визуальной культурой.",
-    "learningSkillIds": ["time-management", "english", "photography"]
+    "learningSkillIds": [
+      "time-management",
+      "english",
+      "photography"
+    ]
   },
   {
     "id": "ekaterina",
@@ -130,9 +174,13 @@
     "cityId": "perm",
     "age": 33,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_9_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0013.jpg",
     "bio": "Обожаю готовить, разбирать рецепты по шагам и искать вдохновение в простых вещах.",
-    "learningSkillIds": ["time-management", "mindfulness", "english"]
+    "learningSkillIds": [
+      "time-management",
+      "mindfulness",
+      "english"
+    ]
   },
   {
     "id": "darya",
@@ -140,9 +188,13 @@
     "cityId": "yaroslavl",
     "age": 26,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_10_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0014.jpg",
     "bio": "Люблю языки, новые маршруты и обучающие форматы, где можно быстро применять знания.",
-    "learningSkillIds": ["project-management", "mindfulness", "english"]
+    "learningSkillIds": [
+      "project-management",
+      "mindfulness",
+      "english"
+    ]
   },
   {
     "id": "alla",
@@ -150,60 +202,82 @@
     "cityId": "arkhangelsk",
     "age": 22,
     "genderId": "female",
-    "avatarSrc": "/avatars/avatar_11_f.jpg",
+    "avatarSrc": "/avatars/pexels-avatar-0015.jpg",
     "bio": "Интересуюсь карьерным ростом и тем, как уверенно рассказывать о себе и своих навыках.",
-    "learningSkillIds": ["time-management", "mindfulness", "english"]
+    "learningSkillIds": [
+      "time-management",
+      "mindfulness",
+      "english"
+    ]
   },
-
-  
   {
-  "id": "nikita",
-  "name": "Никита",
-  "cityId": "tyumen",
-  "age": 27,
-  "genderId": "male",
-  "avatarSrc": "/avatars/avatar_5_m.jpg",
-  "bio": "Люблю структурировать знания и находить простые решения для сложных задач.",
-  "learningSkillIds": ["time-management", "project-management", "english"]
-},
-{
-  "id": "polina",
-  "name": "Полина",
-  "cityId": "kaliningrad",
-  "age": 25,
-  "genderId": "female",
-  "avatarSrc": "/avatars/avatar_12_f.jpg",
-  "bio": "Вдохновляюсь визуальной эстетикой и ищу баланс между работой и отдыхом.",
-  "learningSkillIds": ["mindfulness", "photography", "english"]
-},
-{
-  "id": "artem",
-  "name": "Артём",
-  "cityId": "rostov-on-don",
-  "age": 32,
-  "genderId": "male",
-  "avatarSrc": "/avatars/avatar_6_m.jpg",
-  "bio": "Интересуюсь продуктивностью и тем, как выстраивать устойчивые привычки.",
-  "learningSkillIds": ["time-management", "coaching", "mindfulness"]
-},
-{
-  "id": "alina",
-  "name": "Алина",
-  "cityId": "chelyabinsk",
-  "age": 29,
-  "genderId": "female",
-  "avatarSrc": "/avatars/avatar_13_f.jpg",
-  "bio": "Люблю учиться через практику и делиться опытом в дружелюбной атмосфере.",
-  "learningSkillIds": ["english", "creative-writing", "mindfulness"]
-},
-{
-  "id": "sergey",
-  "name": "Сергей",
-  "cityId": "voronezh",
-  "age": 35,
-  "genderId": "male",
-  "avatarSrc": "/avatars/avatar_7_m.jpg",
-  "bio": "Ценю понятные процессы, спокойную работу и развитие через системность.",
-  "learningSkillIds": ["project-management", "english", "time-management"]
-}
+    "id": "nikita",
+    "name": "Никита",
+    "cityId": "tyumen",
+    "age": 27,
+    "genderId": "male",
+    "avatarSrc": "/avatars/pexels-avatar-0016.jpg",
+    "bio": "Люблю структурировать знания и находить простые решения для сложных задач.",
+    "learningSkillIds": [
+      "time-management",
+      "project-management",
+      "english"
+    ]
+  },
+  {
+    "id": "polina",
+    "name": "Полина",
+    "cityId": "kaliningrad",
+    "age": 25,
+    "genderId": "female",
+    "avatarSrc": "/avatars/pexels-avatar-0017.jpg",
+    "bio": "Вдохновляюсь визуальной эстетикой и ищу баланс между работой и отдыхом.",
+    "learningSkillIds": [
+      "mindfulness",
+      "photography",
+      "english"
+    ]
+  },
+  {
+    "id": "artem",
+    "name": "Артём",
+    "cityId": "rostov-on-don",
+    "age": 32,
+    "genderId": "male",
+    "avatarSrc": "/avatars/pexels-avatar-0018.jpg",
+    "bio": "Интересуюсь продуктивностью и тем, как выстраивать устойчивые привычки.",
+    "learningSkillIds": [
+      "time-management",
+      "coaching",
+      "mindfulness"
+    ]
+  },
+  {
+    "id": "alina",
+    "name": "Алина",
+    "cityId": "chelyabinsk",
+    "age": 29,
+    "genderId": "female",
+    "avatarSrc": "/avatars/pexels-avatar-0019.jpg",
+    "bio": "Люблю учиться через практику и делиться опытом в дружелюбной атмосфере.",
+    "learningSkillIds": [
+      "english",
+      "creative-writing",
+      "mindfulness"
+    ]
+  },
+  {
+    "id": "sergey",
+    "name": "Сергей",
+    "cityId": "voronezh",
+    "age": 35,
+    "genderId": "male",
+    "avatarSrc": "/avatars/pexels-avatar-0020.png",
+    "bio": "Ценю понятные процессы, спокойную работу и развитие через системность.",
+    "learningSkillIds": [
+      "project-management",
+      "english",
+      "time-management"
+    ]
+  }
 ]
